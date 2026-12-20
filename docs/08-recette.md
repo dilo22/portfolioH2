@@ -42,6 +42,6 @@ Accueil (chapitres 0 à ∞, desktop et 390 × 844), table de conception (deskto
 1. **Poids du HTML de l'accueil** : 551 Ko non compressés (le monde est un SVG en ligne). Acceptable compressé, mais à surveiller ; piste : sortir les gravures en fichiers SVG externes mis en cache.
 2. **CLS de `/laboratoire/` en desktop** : 0,08, sous le seuil de 0,1 mais le plus élevé du site.
 3. **Contenus manquants** : nombreuses notes « À compléter » (voir `07-contenus-a-fournir.md`). `showDrafts` est encore à `true`.
-4. **Photos** : identité et contexte à confirmer (voir `06-assets-et-prompts.md`).
+4. **Photos** : identité confirmée ; lieu et date encore à préciser (voir `06-assets-et-prompts.md`).
 5. **Salut scout** : la représentation reste en attente de validation par le mouvement.
 6. **Non testé** : Safari et Firefox réels, lecteurs d'écran (NVDA, VoiceOver), appareils mobiles physiques, `astro check` (paquet `@astrojs/check` non installé).

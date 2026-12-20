@@ -4,7 +4,7 @@
 
 Toutes ont été regardées une à une. Règle appliquée : **rien de publié qui montre un tiers identifiable**, a fortiori un enfant ou une personne en situation de handicap, sans autorisation écrite. Les métadonnées EXIF (dont GPS) ont été retirées des copies.
 
-> Hypothèse à confirmer : la personne seule sur les photos retenues est HIBA Hedil.
+> Confirmé par HIBA Hedil (20 décembre 2026) : la personne seule sur les photos retenues, c'est lui.
 
 ### Publiées (12) — `src/assets/origines/`
 

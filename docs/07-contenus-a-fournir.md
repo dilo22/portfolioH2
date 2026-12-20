@@ -6,7 +6,8 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 - [ ] **CV en PDF** → `public/cv/`, puis `contact.cv` dans `site.ts`
 - [ ] **URL LinkedIn**
-- [ ] **Confirmer** que la personne sur les 12 photos publiées est bien moi, et le contexte de chacune (lieu, date) — notes « À compléter » sous chaque photo
+- [x] Confirmer que la personne sur les 12 photos publiées est bien moi
+- [ ] Contexte de chaque photo (lieu, date) — notes « À compléter » sous chaque photo
 - [ ] **Portrait photographique** (Qui suis-je) — ou décider de garder le portrait multiple seul
 - [ ] **Salut scout tunisien** : valeurs, devise et représentation à faire valider par le mouvement avant publication
 - [ ] **Projet ON** : ma part personnelle dans chaque décision (coordination, planning, arbitrages, relation commanditaire), difficultés humaines, ce que j'en retire
