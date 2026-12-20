@@ -58,7 +58,9 @@ export const objets: Objet[] = [
     influence:
       "Le pilotage de projet, je l'ai d'abord pratiqué sous une tente : un programme, un budget, des autorisations, un groupe à faire avancer ensemble. Chaque projet de groupe que je coordonne aujourd'hui prolonge ce rôle.",
     medias: [
-      { alt: "Photographie d'un campement scout", attendu: "Campement ou activité de groupe — sans enfants identifiables, ou avec autorisation écrite" },
+      { src: "origines/scout-camp-2019.jpg", alt: "En uniforme scout, béret et foulard, devant la banderole d'un campement d'été daté de 2019", legende: "Campement d'été 2019, en uniforme et foulard." },
+      { src: "origines/colis-local-scout.jpg", alt: "Denrées alimentaires réparties en colis sur des tables, dans une salle ornée d'un emblème scout", legende: "Colis alimentaires préparés dans un local scout.", attendu: "Date et contexte de l'action à préciser" },
+      { src: "origines/plateaux-repas.jpg", alt: "Longue table dressée de plateaux-repas : soupe, salade, briks, fruits", legende: "Une table de repas partagés.", attendu: "Date et contexte à préciser" },
       { alt: "Le foulard scout, photographié comme un objet de collection", attendu: "Photo du foulard seul, sur fond neutre" },
     ],
   },
@@ -85,14 +87,17 @@ export const objets: Objet[] = [
     actions: [
       "Animer dans des contextes très différents, du jardin d'enfants à l'événement associatif.",
       "Proposer des animations bénévoles, notamment pour des personnes porteuses de trisomie 21.",
-      "Suivre une première session de formation BAFA, où les formateurs ont souligné mon investissement et mon implication.",
+      "Suivre la formation générale BAFA (24 octobre – 4 novembre 2022), validée avec un avis favorable. Appréciation de l'organisme de formation : « Investi, Hedil a su se mettre en avant dès le début du stage. À l'aise face à un groupe, il a su jouer des personnages crédibles afin d'accompagner ses activités. »",
     ],
     competences: ["Compréhension des publics", "Capacité d'adaptation", "Créativité", "Aisance devant un public", "Sens de l'humour"],
     influence:
       "Animer, c'est lire une salle en temps réel. C'est la même compétence qui sert à construire un persona, à choisir un ton de campagne ou à sentir qu'un jury décroche.",
     citation: "La compétence dont je suis le plus fier : l'animation. Elle raconte mon évolution.",
     medias: [
-      { alt: "Moi en animation, costume et nez rouge", attendu: "Photo de moi en animation — cadrer pour qu'aucun enfant ne soit identifiable" },
+      { src: "origines/maquillage-clown.jpg", alt: "Gros plan d'un visage maquillé en clown, nez rouge peint et perruque verte bouclée", legende: "Maquillé pour une animation.", attendu: "Lieu et date de l'animation à préciser" },
+      { src: "origines/mascottes.jpg", alt: "Deux costumes de mascotte, un lapin rose et un écureuil, en soirée", legende: "En mascotte, pendant une animation.", attendu: "Contexte à préciser ; préciser lequel des deux costumes je porte" },
+      { src: "origines/pirate-2022.jpg", alt: "Assis sur une marche, costumé en pirate : tricorne, dreadlocks, sabre", legende: "En pirate, 3 novembre 2022.", attendu: "Contexte de la photo à préciser (pendant la formation BAFA ?)" },
+      { src: "origines/costume-escalier.jpg", alt: "Assis sur des marches, en costume rouge et maquillage blanc de clown, perruque verte", legende: "Un personnage, en costume complet.", attendu: "Contexte à préciser (animation, soirée, tournage ?)" },
     ],
   },
   {
@@ -119,7 +124,10 @@ export const objets: Objet[] = [
       "Une soutenance est une scène : un texte, un rythme, un public à convaincre. Le théâtre m'a appris à défendre une idée sans la réciter.",
     citation: "Le trac ? Mon meilleur ami !",
     medias: [
-      { alt: "Moi sur scène pendant un monologue", attendu: "Photo ou extrait vidéo du monologue du 8 octobre 2026 (lien Drive à transformer en vidéo hébergée)" },
+      { src: "origines/monologue-2026.jpg", alt: "Seul sur un plateau nu devant un rideau noir, pendant un monologue", legende: "Monologue au club de théâtre de la fac, 8 octobre 2026 (image extraite de la vidéo)." },
+      { src: "origines/micro-chapeau.jpg", alt: "Chapeau blanc, micro à la main, en train de dire un texte", legende: "Dire un texte au micro.", attendu: "Événement et date à préciser (soirée de poésie ?)" },
+      { src: "origines/decor-theatre.jpg", alt: "Accroupi, seul, dans un décor de théâtre fait de draps blancs suspendus", legende: "Dans un décor de draps suspendus.", attendu: "Pièce et date à préciser" },
+      { src: "origines/scene-maison-jeunes.jpg", alt: "Debout sur une petite scène, en t-shirt, les mains ouvertes en parlant", legende: "Sur scène, en pleine réplique.", attendu: "Lieu et date à préciser (maison de jeunesse ?)" },
     ],
   },
   {
@@ -188,6 +196,9 @@ export const objets: Objet[] = [
     competences: ["Conception numérique", "Identité visuelle", "Transmission", "Sens du détail"],
     influence:
       "Le laboratoire (H³) en est la suite directe — et ce site aussi : une identité conçue, dessinée et développée par la même personne.",
-    medias: [{ alt: "Affiche « Photoshop online courses »", src: "labo/affiches/poster-01.jpg", legende: "Affiche de la formation Photoshop en ligne, 2020." }],
+    medias: [
+      { alt: "Affiche « Photoshop online courses »", src: "labo/affiches/poster-01.jpg", legende: "Affiche de la formation Photoshop en ligne, 2020." },
+      { src: "origines/formation-photoshop-2020.jpg", alt: "Écran partagé de Photoshop : une affiche en cours de montage, panneau des calques ouvert", legende: "Pendant la formation Photoshop en visioconférence, 26 décembre 2020. Capture recadrée sur l'écran partagé : les participants n'apparaissent pas." },
+    ],
   },
 ];
