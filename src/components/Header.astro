@@ -134,7 +134,7 @@ const path = Astro.url.pathname;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { fermer(); btn.focus(); } });
   }
   // Réglage « réduire les animations » : mémorisé, et respecte la préférence du système par défaut.
-  const mvt = document.querySelector<HTMLButtonElement>("[data-mouvement]");
+  const mvt = document.querySelector<HTMLButtonElement>("button[data-mouvement]");
   if (mvt) {
     mvt.hidden = false;
     const maj = () => mvt.setAttribute("aria-pressed", String(document.documentElement.dataset.mouvement === "reduit"));

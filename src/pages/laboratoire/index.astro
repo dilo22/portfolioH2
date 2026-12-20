@@ -34,7 +34,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   <section class="cadre carte-atlas" data-vue="carte" aria-labelledby="t-carte">
     <h2 id="t-carte" class="sr-only">Carte des projets</h2>
     <div class="planche">
-      <svg viewBox={`0 0 ${ATLAS_L} ${ATLAS_H}`} role="img" aria-labelledby="t-svg" data-atlas>
+      <svg viewBox={`0 0 ${ATLAS_L} ${ATLAS_H}`} role="group" aria-labelledby="t-svg" data-atlas>
         <title id="t-svg">Graphe des quinze projets : {atlas.aretes.length} liens fondés sur des technologies communes{isoles.length ? `, ${isoles.length} projet(s) sans voisin` : ""}. La même information est disponible en liste.</title>
         <g class="aretes">
           {atlas.aretes.map((e) => {
