@@ -62,3 +62,39 @@ print(f"export const LOGO_BOX = {{ x: {x0}, y: {y0}, w: {x1 - x0}, h: {y1 - y0} 
 print(f'export const hibaStem = "{chemin(hiba)}";')
 print(f'export const hedilStem = "{chemin(hedil)}";')
 print(f'export const liaison = "{chemin(liaison)}";')
+
+# ---- Géométrie dérivée, utilisée par le monde de l'accueil ----
+# Axe de la traverse (le « sentier ») : centre de la liaison colonne par colonne.
+axe, prev = [], 700
+for x in range(440, 876, 6):
+    col = np.nonzero(liaison[:, x])[0]
+    if not len(col):
+        continue
+    runs = np.split(col, np.nonzero(np.diff(col) > 1)[0] + 1)
+    best = min(runs, key=lambda r: abs(r.mean() - prev))
+    if abs(best.mean() - prev) > 40 and axe:
+        break
+    prev = best.mean()
+    axe.append((x, round(float(prev), 1), int(len(best))))
+print("/** Axe de la traverse : [x, y, épaisseur] tous les 6 unités. */")
+print("export const axeTraverse: [number, number, number][] = " + str([list(a) for a in axe]) + ";")
+
+# Étoiles de l'exposant : points du squelette de la « ² », ordonnés le long du tracé.
+from skimage.morphology import skeletonize
+deux = exposant & (yy < 505) & (xx > 860)
+sk = np.argwhere(skeletonize(deux))
+# point de départ : l'extrémité la plus à gauche (la boucle haute du 2)
+start = sk[np.argmin(sk[:, 1])]
+choisis = [start]
+for _ in range(13):
+    d = np.min([np.hypot(*(sk - c).T) for c in choisis], axis=0)
+    choisis.append(sk[np.argmax(d)])
+# ordonner par plus proche voisin
+reste_ = [tuple(c) for c in choisis[1:]]
+ordre_ = [tuple(choisis[0])]
+while reste_:
+    last = np.array(ordre_[-1])
+    k = min(range(len(reste_)), key=lambda i: np.hypot(*(np.array(reste_[i]) - last)))
+    ordre_.append(reste_.pop(k))
+print("/** Étoiles posées sur le squelette de l'exposant (y, x → [x, y]). */")
+print("export const etoilesExposant: [number, number][] = " + str([[int(c[1]), int(c[0])] for c in ordre_]) + ";")
