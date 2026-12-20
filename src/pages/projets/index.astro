@@ -1,0 +1,89 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import T from "../../components/T.astro";
+import Media from "../../components/Media.astro";
+import { projets } from "../../data/projets";
+import { labo } from "../../data/labo";
+const autres = labo.filter((x) => ["dilopass", "facturation", "airfind", "myqr"].includes(x.id));
+---
+<Base title="H² — De l'idée à l'action" description="Études de cas de HIBA Hedil : problématique, démarche, décisions, rôle personnel, résultats vérifiables et enseignements. Projet ON, Le Port des Créateurs et autres projets.">
+  <PageHead k="2" label="De l'idée à l'action" titre="Comment une idée<br /><em>devient un projet.</em>">
+    <p>
+      Des études de cas, pas des vitrines : la question de départ, les décisions, les difficultés, ce que j'ai fait moi et ce que l'équipe a fait,
+      ce qui est réalisé et ce qui ne l'est pas encore.
+    </p>
+  </PageHead>
+
+  <section class="cas cadre" aria-label="Études de cas">
+    {projets.map((p, i) => (
+      <article class:list={["cas-item", { secondaire: !p.complet }]}>
+        <a href={`/projets/${p.slug}/`} class="cas-lien">
+          <span class="cas-n mono">Cas {String(i + 1).padStart(2, "0")}</span>
+          <h2 class="cas-titre display">{p.titre}</h2>
+          <p class="cas-sous display">{p.sousTitre}</p>
+          <dl class="cas-meta">
+            <div><dt class="mono texte-2">Année</dt><dd><T v={p.annee} /></dd></div>
+            <div><dt class="mono texte-2">Rôle</dt><dd><T v={p.role} /></dd></div>
+            <div><dt class="mono texte-2">Cadre</dt><dd>{p.cadre}</dd></div>
+          </dl>
+          <p class="cas-resume">{p.resume}</p>
+          <span class="lien-fleche">{p.complet ? "Lire l'étude de cas" : "Voir l'étude en cours"}</span>
+        </a>
+        {p.couverture && <div class="cas-visuel"><Media m={p.couverture} sizes="(min-width: 900px) 33vw, 100vw" /></div>}
+      </article>
+    ))}
+  </section>
+
+  <section class="autres section-s" aria-labelledby="autres-titre">
+    <div class="cadre">
+      <div class="autres-tete">
+        <h2 id="autres-titre" class="display">Autres projets</h2>
+        <p class="texte-2">Des projets de développement menés pendant ma licence d'informatique et en autonomie. Fiches détaillées dans le <a href="/laboratoire/">laboratoire</a>.</p>
+      </div>
+      <ul class="autres-liste">
+        {autres.map((x) => (
+          <li>
+            <span class="display autres-nom">{x.titre}</span>
+            <span class="autres-note">{x.note}</span>
+            <span class="autres-liens">
+              {x.code && <a class="mono" href={x.code}>Code<span class="sr-only"> de {x.titre} sur GitHub</span></a>}
+              {x.demo && <a class="mono" href={x.demo}>Démo<span class="sr-only"> de {x.titre}</span></a>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="ajout mono texte-2">Ajouter une étude de cas : une entrée dans <code>src/data/projets.ts</code>, la page se crée toute seule.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cas { padding-block: clamp(2rem, 5vw, 4rem); }
+  .cas-item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--encre); align-items: start; row-gap: 2rem; }
+  .cas-lien { grid-column: 1 / span 7; text-decoration: none; display: block; }
+  .cas-n { color: var(--accent-texte); }
+  .cas-titre { font-size: var(--t-geant); line-height: 0.8; margin: 0.5rem 0 1rem; letter-spacing: -0.04em; transition: letter-spacing 0.6s var(--ease); }
+  .cas-lien:hover .cas-titre { letter-spacing: -0.015em; }
+  .secondaire .cas-titre { font-size: var(--t-xxl); }
+  .cas-sous { font-size: var(--t-l); font-style: italic; margin-bottom: 2rem; }
+  .cas-meta { display: grid; grid-template-columns: 1fr 1.2fr 2fr; gap: var(--gouttiere); padding-block: 1rem; border-block: 1px solid var(--filet); margin-bottom: 1.5rem; }
+  .cas-meta dd { margin: 0.25rem 0 0; font-size: var(--t-s); }
+  .cas-resume { max-width: 60ch; }
+  .cas-visuel { grid-column: 9 / span 4; }
+
+  .autres { background: var(--papier); }
+  .autres-tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .autres-tete h2 { font-size: var(--t-xl); }
+  .autres-tete p { max-width: 50ch; margin: 0; }
+  .autres-liste { list-style: none; border-top: 1px solid var(--encre); }
+  .autres-liste li { display: grid; grid-template-columns: 14rem 1fr auto; gap: var(--gouttiere); align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--filet); }
+  .autres-nom { font-size: var(--t-l); }
+  .autres-liens { display: flex; gap: 1rem; }
+  .ajout { margin-top: 2rem; text-transform: none; }
+  @media (max-width: 900px) {
+    .cas-lien, .cas-visuel { grid-column: 1 / -1; }
+    .cas-meta { grid-template-columns: 1fr; }
+    .autres-liste li { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import T from "../components/T.astro";
+import Exp from "../components/Exp.astro";
+import { site, contact, liens } from "../data/site";
+import { parcours, forces, chantiers } from "../data/profil";
+import { projets } from "../data/projets";
+import { labo } from "../data/labo";
+const on = projets[0];
+const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "facturation"].includes(x.id));
+---
+<Base title="L'essentiel en 60 secondes" description="HIBA Hedil en une page : profil, projet phare, compétences, parcours et contact.">
+  <div class="cadre ess">
+    <header class="ess-tete">
+      <p class="mono accent">L'essentiel · lecture 60 s · imprimable</p>
+      <h1 class="display ess-nom">{site.author}</h1>
+      <p class="ess-pitch">
+        Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), après une licence d'informatique.
+        Direction de projet, conception de dispositifs numériques, médiation, prise de parole. Candidat au master CIMPN.
+      </p>
+      <p class="ess-actions" data-no-print>
+        <a class="bouton plein" href={`mailto:${contact.email}`}>{contact.email}</a>
+        {contact.cv ? <a class="bouton" href={contact.cv} download>CV (PDF)</a> : <T v={contact.cvTodo} />}
+        <button class="bouton" type="button" onclick="window.print()">Imprimer</button>
+      </p>
+    </header>
+
+    <div class="ess-g">
+      <section class="bloc bloc-large" aria-labelledby="e1">
+        <h2 id="e1" class="mono">Projet phare</h2>
+        <p class="display ess-projet">ON — <em>{on.sousTitre}</em></p>
+        <p>Dispositif d'inclusion numérique pour la Métropole TPM (commande du Conseil de développement), agence étudiante Com'Osé, 6 personnes. <strong>Mon rôle : direction de projet.</strong></p>
+        <ul class="tirets">
+          <li>Diagnostic sourcé, personas, benchmark, entretien avec un reconditionneur.</li>
+          <li>Trois volets : collecte et Kits ON, ateliers « Escales », tutoriels « La Balise ».</li>
+          <li>Deux sites en ligne, un outil interne prototypé, budget de pilote estimé selon trois scénarios.</li>
+          <li>Première soutenance : idée validée (11/12/2026). Entretien réalisé avec un reconditionneur ; deux rendez-vous programmés en janvier 2027.</li>
+        </ul>
+        <a class="lien-fleche" href="/projets/projet-on/">Étude de cas complète</a>
+      </section>
+
+      <section class="bloc" aria-labelledby="e2">
+        <h2 id="e2" class="mono">Ce que je sais faire</h2>
+        <dl class="savoir">
+          <div><dt>Piloter</dt><dd>Coordination d'équipe, planning, budget, relation commanditaire et partenaires.</dd></div>
+          <div><dt>Concevoir</dt><dd>Diagnostic, personas, parcours, dispositifs, identités visuelles.</dd></div>
+          <div><dt>Développer</dt><dd>Web, Python, C/C++, bases de données ; voir <a href="/laboratoire/">H³</a>.</dd></div>
+          <div><dt>Transmettre</dt><dd>Animation de groupes, formation, théâtre, soutenances.</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloc" aria-labelledby="e3">
+        <h2 id="e3" class="mono">Parcours</h2>
+        <ol class="mini-frise">{parcours.map((p) => <li><span class="mono"><T v={p.quand} /></span> {p.quoi}{p.ou && typeof p.ou === "string" && <span class="texte-2"> — {p.ou}</span>}</li>)}</ol>
+      </section>
+
+      <section class="bloc" aria-labelledby="e4">
+        <h2 id="e4" class="mono">Forces</h2>
+        <ul class="tirets">{forces.map((f) => <li>{f}</li>)}</ul>
+        <h2 class="mono ess-sous">Je travaille</h2>
+        <ul class="tirets">{chantiers.map((c) => <li>{c.titre}</li>)}</ul>
+      </section>
+
+      <section class="bloc" aria-labelledby="e5">
+        <h2 id="e5" class="mono">Code (sélection)</h2>
+        <ul class="tirets">{code.map((x) => <li><a href={x.code}>{x.titre}</a> — {x.note}</li>)}</ul>
+      </section>
+
+      <section class="bloc" aria-labelledby="e6">
+        <h2 id="e6" class="mono">Pour aller plus loin</h2>
+        <ul class="tirets">
+          <li><a href="/origines/"><Exp k="0" /> Les origines</a> — scoutisme, animation, scène, engagement</li>
+          <li><a href="/qui-suis-je/"><Exp k="1" /> Qui suis-je ?</a></li>
+          {liens.filter((l) => l.href).map((l) => <li><a href={l.href!}>{l.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ess { padding-block: clamp(2rem, 5vw, 4rem); }
+  .ess-tete { border-bottom: 1px solid var(--encre); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .ess-nom { font-size: var(--t-xxl); margin: 0.75rem 0 1rem; }
+  .ess-pitch { font-size: var(--t-l); line-height: 1.35; max-width: 52ch; }
+  .ess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.5rem; }
+  .ess-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gouttiere); }
+  .bloc { border-top: 1px solid var(--encre); padding-top: 1rem; font-size: var(--t-s); }
+  .bloc .mono { margin-bottom: 1rem; color: var(--accent-texte); }
+  .bloc-large { grid-column: span 2; grid-row: span 2; font-size: var(--t-m); }
+  .ess-projet { font-size: var(--t-xl); line-height: 1.05; margin-bottom: 1rem; }
+  .tirets { list-style: none; display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+  .tirets li { padding-left: 1rem; position: relative; }
+  .tirets li::before { content: "—"; position: absolute; left: 0; color: var(--texte-2); }
+  .savoir > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--filet); }
+  .savoir dt { font-family: var(--f-display); font-size: var(--t-m); font-style: italic; }
+  .savoir dd { margin: 0; }
+  .mini-frise { list-style: none; display: grid; gap: 0.5rem; }
+  .mini-frise .mono { display: block; color: var(--texte-2); }
+  .ess-sous { margin-top: 1.5rem; }
+  :global(.hx) { font-family: var(--f-display); }
+  @media (max-width: 900px) { .ess-g { grid-template-columns: 1fr; } .bloc-large { grid-column: auto; grid-row: auto; } }
+  @media print { .ess-g { grid-template-columns: 1fr 1fr; } .bloc-large { grid-column: span 2; } }
+</style>

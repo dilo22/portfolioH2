@@ -1,0 +1,8 @@
+---
+/** Affiche un texte, ou une note « À compléter » si la donnée manque. */
+import { isTodo, type Txt } from "../data/types";
+import { site } from "../data/site";
+interface Props { v: Txt | undefined | null }
+const { v } = Astro.props;
+---
+{v == null ? null : isTodo(v) ? (site.showDrafts ? <span class="draft">{v.todo}</span> : null) : <Fragment set:text={v} />}

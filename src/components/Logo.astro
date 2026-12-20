@@ -1,0 +1,25 @@
+---
+/**
+ * Le logo H², en trois formes :
+ *  .l-hiba   — demi-fût haut-gauche
+ *  .l-hedil  — demi-fût bas-droit
+ *  .l-liaison — le trait continu qui relie et devient l'exposant
+ */
+import { LOGO_VIEWBOX, liaison, hibaStem, hedilStem } from "../lib/logo";
+interface Props { titre?: string; class?: string; decoratif?: boolean }
+const { titre = "H², logo de HIBA Hedil", class: cls, decoratif = false } = Astro.props;
+---
+<svg class:list={["logo", cls]} viewBox={LOGO_VIEWBOX} role={decoratif ? undefined : "img"} aria-hidden={decoratif ? "true" : undefined} aria-label={decoratif ? undefined : titre} focusable="false">
+  <path class="l-hiba" d={hibaStem} />
+  <path class="l-hedil" d={hedilStem} />
+  <path class="l-liaison" d={liaison} />
+</svg>
+
+<style>
+  /* Pilotage par variables : le parent règle couleurs, opacités et déplacements. */
+  .logo { overflow: visible; }
+  .logo path { transition: fill 0.5s, opacity 0.5s, transform 0.8s var(--ease); }
+  .l-hiba { fill: var(--c-hiba, var(--c-logo, currentColor)); opacity: var(--o-hiba, 1); transform: var(--t-hiba, none); }
+  .l-hedil { fill: var(--c-hedil, var(--c-logo, currentColor)); opacity: var(--o-hedil, 1); transform: var(--t-hedil, none); }
+  .l-liaison { fill: var(--c-liaison, var(--c-logo, currentColor)); opacity: var(--o-liaison, 1); transform: var(--t-liaison, none); }
+</style>

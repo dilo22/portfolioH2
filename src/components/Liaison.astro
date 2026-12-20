@@ -1,0 +1,236 @@
+---
+/**
+ * LA LIAISON — interaction signature.
+ * Chaque chaîne d'expérience est tracée avec la courbe du logo : le même geste
+ * qui, dans H², relie le fût de HIBA à celui de Hedil, relie ici un vécu à une réalisation.
+ * Alternatives : liste des chaînes (boutons), récits lisibles sans JS, version texte complète.
+ */
+import { chaines, colonnes } from "../data/liens";
+
+const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const cols = colonnes.map((_, c) => {
+  const seen = new Map<string, string[]>();
+  for (const ch of chaines) {
+    const l = ch.etapes[c];
+    seen.set(l, [...(seen.get(l) ?? []), ch.id]);
+  }
+  return [...seen.entries()].map(([label, ids]) => ({ id: `${c}-${slug(label)}`, label, chains: ids }));
+});
+const data = chaines.map((ch) => ({ id: ch.id, nodes: ch.etapes.map((l, c) => `${c}-${slug(l)}`) }));
+interface Props { titre?: string; niveau?: 2 | 3 }
+const { titre = "Tout est lié.", niveau = 2 } = Astro.props;
+const H = `h${niveau}` as "h2" | "h3";
+---
+<section class="liaison inverse" data-liaison aria-labelledby="liaison-titre">
+  <div class="cadre">
+    <div class="li-tete grille">
+      <p class="mono li-kicker">Interaction — la liaison</p>
+      <H id="liaison-titre" class="display li-titre">{titre}</H>
+      <p class="li-mode">
+        Choisissez une expérience, une compétence ou une réalisation : la courbe du logo trace le chemin qui les relie.
+        Chaque chaîne se lit comme une multiplication.
+      </p>
+    </div>
+
+    <div class="li-scene" data-scene>
+      <svg class="li-traits" data-traits aria-hidden="true" focusable="false"></svg>
+      <div class="li-cols">
+        {cols.map((nodes, c) => (
+          <div class="li-col" role="group" aria-labelledby={`li-col-${c}`}>
+            <p class="mono li-col-t" id={`li-col-${c}`}><span>0{c + 1}</span> {colonnes[c]}</p>
+            <ul>
+              {nodes.map((n) => (
+                <li>
+                  <button type="button" class="li-noeud" data-node={n.id} data-chains={n.chains.join(" ")} aria-pressed="false">
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="li-bas grille">
+      <div class="li-chaines" role="group" aria-label="Parcourir les chaînes">
+        <p class="mono texte-2">Les chaînes</p>
+        <ul>
+          {chaines.map((ch, i) => (
+            <li>
+              <button type="button" class="li-ch" data-chain={ch.id} aria-pressed={i === 0 ? "true" : "false"}>
+                <span class="mono">{String(i + 1).padStart(2, "0")}</span> {ch.etapes[0]} <span aria-hidden="true">→</span> {ch.etapes[3]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="li-recits" aria-live="polite">
+        {chaines.map((ch) => (
+          <article class="li-r" data-recit={ch.id}>
+            <p class="li-formule display">
+              {ch.etapes.slice(0, 3).map((e, i) => (
+                <>
+                  <span class="li-f">{e}</span>{" "}
+                  <span class="li-op" aria-label={i < 2 ? "multiplié par" : "égale"}>{i < 2 ? "×" : "="}</span>{" "}
+                </>
+              ))}
+              <strong class="li-f li-res">{ch.etapes[3]}</strong>
+            </p>
+            <p class="li-texte">{ch.recit}</p>
+            {ch.lien && <a class="lien-fleche" href={ch.lien}>Voir la preuve</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ data }}>
+  // (script inline : les données de chaînes sont injectées au build)
+  window.__liaison = data;
+</script>
+
+<script>
+  type Ch = { id: string; nodes: string[] };
+  for (const root of document.querySelectorAll<HTMLElement>("[data-liaison]")) {
+    const data: Ch[] = (window as any).__liaison;
+    const scene = root.querySelector<HTMLElement>("[data-scene]")!;
+    const svg = root.querySelector<SVGSVGElement>("[data-traits]")!;
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>("[data-node]")];
+    const chBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-chain]")];
+    const recits = [...root.querySelectorAll<HTMLElement>("[data-recit]")];
+    const NS = "http://www.w3.org/2000/svg";
+    let selected: string[] = [data[0].id];
+    let activeNode: string | null = null;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function draw() {
+      svg.replaceChildren();
+      const box = scene.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      const pos = (id: string) => {
+        const el = nodes.find((n) => n.dataset.node === id)!;
+        const r = el.getBoundingClientRect();
+        return { l: r.left - box.left, r: r.right - box.left, y: r.top - box.top + r.height / 2 };
+      };
+      for (const ch of data) {
+        for (let i = 0; i < 3; i++) {
+          const a = pos(ch.nodes[i]), b = pos(ch.nodes[i + 1]);
+          const x1 = a.r + 6, x2 = b.l - 6, dx = x2 - x1;
+          // Courbe en S, tangentes horizontales — le geste du trait de H².
+          const d = `M${x1},${a.y} C${x1 + dx * 0.62},${a.y} ${x2 - dx * 0.62},${b.y} ${x2},${b.y}`;
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", d);
+          p.dataset.chain = ch.id;
+          p.style.setProperty("--i", String(i));
+          svg.append(p);
+        }
+      }
+      paint(false);
+    }
+
+    function paint(animate = true) {
+      const on = new Set(selected);
+      for (const p of svg.querySelectorAll<SVGPathElement>("path")) {
+        const actif = on.has(p.dataset.chain!);
+        p.classList.toggle("on", actif);
+        if (actif && animate && !reduce) {
+          const L = p.getTotalLength();
+          p.style.strokeDasharray = `${L}`;
+          p.style.strokeDashoffset = `${L}`;
+          p.getBoundingClientRect();
+          p.style.strokeDashoffset = "0";
+        } else { p.style.strokeDasharray = ""; p.style.strokeDashoffset = ""; }
+      }
+      const actifs = new Set(data.filter((c) => on.has(c.id)).flatMap((c) => c.nodes));
+      for (const n of nodes) {
+        n.classList.toggle("on", actifs.has(n.dataset.node!));
+        n.setAttribute("aria-pressed", String(n.dataset.node === activeNode));
+      }
+      for (const b of chBtns) b.setAttribute("aria-pressed", String(on.has(b.dataset.chain!)));
+      for (const r of recits) r.hidden = !on.has(r.dataset.recit!);
+    }
+
+    function preview(ids: string[] | null) {
+      const on = new Set(ids ?? []);
+      for (const p of svg.querySelectorAll<SVGPathElement>("path")) p.classList.toggle("apercu", on.has(p.dataset.chain!));
+    }
+
+    nodes.forEach((n) => {
+      const ids = n.dataset.chains!.split(" ");
+      n.addEventListener("click", () => { activeNode = n.dataset.node!; selected = ids; paint(); });
+      n.addEventListener("pointerenter", () => preview(ids));
+      n.addEventListener("pointerleave", () => preview(null));
+      n.addEventListener("focus", () => preview(ids));
+      n.addEventListener("blur", () => preview(null));
+    });
+    chBtns.forEach((b) => b.addEventListener("click", () => { activeNode = null; selected = [b.dataset.chain!]; paint(); }));
+
+    root.classList.add("li-js");
+    draw();
+    new ResizeObserver(() => draw()).observe(scene);
+    document.fonts?.ready.then(draw);
+  }
+</script>
+
+<style>
+  .liaison { padding-block: clamp(4rem, 9vw, 8rem); overflow: hidden; }
+  .li-tete { row-gap: 1rem; margin-bottom: clamp(2rem, 5vw, 4rem); align-items: end; }
+  .li-kicker { grid-column: 1 / -1; color: var(--vermillon-clair); }
+  .li-titre { grid-column: 1 / span 7; font-size: var(--t-xxl); }
+  .li-mode { grid-column: 9 / span 4; color: var(--texte-2); margin: 0; }
+
+  .li-scene { position: relative; }
+  .li-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .li-traits :global(path) { fill: none; stroke: #4a4844; stroke-width: 1; transition: stroke 0.3s, stroke-width 0.3s, opacity 0.3s; }
+  .li-traits :global(path.apercu) { stroke: #8d887d; stroke-width: 1.5; }
+  .li-traits :global(path.on) {
+    stroke: var(--vermillon); stroke-width: 2.25;
+    transition: stroke-dashoffset 0.7s var(--ease) calc(var(--i) * 0.22s), stroke 0.3s;
+  }
+  .li-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 7rem); position: relative; }
+  .li-col-t { color: var(--texte-2); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--filet); }
+  .li-col-t span { color: var(--vermillon-clair); }
+  .li-col ul { list-style: none; display: grid; gap: 0.35rem; }
+  .li-noeud {
+    display: inline-block; text-align: left; background: var(--fond); border: 1px solid transparent; cursor: pointer;
+    padding: 0.4rem 0.6rem; margin-left: -0.6rem; min-height: 40px;
+    font-family: var(--f-display); font-size: clamp(1.05rem, 0.8rem + 0.8vw, 1.6rem); line-height: 1.15; color: var(--texte-2);
+    transition: color 0.25s, border-color 0.25s, background 0.25s;
+  }
+  .li-noeud:hover { color: var(--texte); border-color: var(--filet); }
+  .li-noeud.on { color: var(--texte); }
+  .li-noeud[aria-pressed="true"] { border-color: var(--vermillon); }
+  .li-col:last-child .li-noeud.on { color: var(--vermillon-clair); font-style: italic; }
+
+  .li-bas { margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--filet); row-gap: 2rem; }
+  .li-chaines { grid-column: 1 / span 4; }
+  .li-chaines ul { list-style: none; margin-top: 0.75rem; display: grid; }
+  .li-ch {
+    width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--filet); cursor: pointer;
+    padding: 0.7rem 0; min-height: 44px; font-size: var(--t-s); color: var(--texte-2);
+  }
+  .li-ch .mono { margin-right: 0.5rem; }
+  .li-ch:hover, .li-ch[aria-pressed="true"] { color: var(--texte); }
+  .li-ch[aria-pressed="true"] .mono { color: var(--vermillon-clair); }
+  .li-recits { grid-column: 6 / span 7; display: grid; gap: 2.5rem; align-content: start; min-width: 0; }
+  .li-formule { font-size: clamp(1.4rem, 0.9rem + 1.5vw, 2.4rem); line-height: 1.15; margin-bottom: 1rem; overflow-wrap: break-word; }
+  .li-f { white-space: nowrap; }
+  .li-op { color: var(--vermillon-clair); font-family: var(--f-texte); font-weight: 300; margin: 0 0.3em; }
+  .li-res { font-weight: 400; font-style: italic; color: var(--vermillon-clair); }
+  .li-texte { max-width: 52ch; color: var(--texte-2); font-size: var(--t-l); line-height: 1.4; }
+
+  /* Sans JS : la scène est inutile, les récits restent tous lisibles. */
+  .liaison:not(.li-js) .li-scene, .liaison:not(.li-js) .li-chaines { display: none; }
+  .liaison:not(.li-js) .li-recits { grid-column: 1 / -1; }
+
+  @media (max-width: 860px) {
+    .li-titre, .li-mode { grid-column: 1 / -1; }
+    .li-scene { display: none; }
+    .li-chaines, .li-recits { grid-column: 1 / -1; }
+    .li-bas { margin-top: 0; }
+    .li-formule { display: grid; gap: 0.1rem; position: relative; padding-left: 1.25rem; border-left: 2px solid var(--vermillon); }
+    .li-op { margin: 0; font-size: 0.7em; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import { puissances, site } from "../data/site";
+import Exp from "./Exp.astro";
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="cadre barre">
+    <a href="/" class="marque" aria-label="H², accueil — HIBA Hedil">
+      <svg viewBox="0 0 604 566" aria-hidden="true" focusable="false"><use href="/h2.svg#h2" /></svg>
+      <span class="marque-nom">{site.author}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">
+      <span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span>
+    </button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        {puissances.map((p) => {
+          const actif = path.startsWith(p.href);
+          return (
+            <li>
+              <a href={p.href} aria-current={actif ? "page" : undefined}>
+                <Exp k={p.key} />
+                <span class="nav-label">{p.court}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <a class="rapide" href="/essentiel/" aria-current={path.startsWith("/essentiel") ? "page" : undefined}>
+        <span class="rapide-t">L'essentiel</span><span class="rapide-d">60 s</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--ivoire) 94%, transparent);
+    -webkit-backdrop-filter: saturate(1.2) blur(6px); backdrop-filter: saturate(1.2) blur(6px);
+    border-bottom: 1px solid var(--filet);
+    color: var(--encre);
+  }
+  .barre { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
+  .marque { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; flex-shrink: 0; }
+  .marque svg { width: 2.1rem; height: auto; fill: var(--encre); transition: transform 0.5s var(--ease); }
+  .marque:hover svg { transform: rotate(-4deg) scale(1.05); }
+  .marque-nom { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; }
+  .nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+  .nav ul { list-style: none; display: flex; gap: clamp(0.75rem, 2vw, 2rem); }
+  .nav ul a {
+    display: flex; align-items: baseline; gap: 0.45rem; text-decoration: none; padding: 0.6rem 0; position: relative;
+  }
+  .nav :global(.hx) { font-family: var(--f-display); font-size: 1.35rem; line-height: 1; }
+  .nav-label { font-size: var(--t-s); font-stretch: 90%; }
+  .nav ul a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 2px; background: var(--vermillon);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+  }
+  .nav ul a:hover::after, .nav ul a[aria-current="page"]::after { transform: scaleX(1); }
+  .rapide {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.35rem 0.8rem;
+    background: var(--encre); color: var(--ivoire); text-decoration: none;
+    font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .rapide-d { color: var(--vermillon-clair); }
+  .rapide:hover { background: var(--vermillon); color: var(--encre); }
+  .rapide:hover .rapide-d { color: var(--encre); }
+  .menu-btn { display: none; }
+
+  @media (max-width: 980px) and (min-width: 721px) {
+    .marque-nom { display: none; }
+    .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 720px) {
+    .menu-btn {
+      display: none; margin-left: auto; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 0.25rem;
+      background: none; border: 0; cursor: pointer; font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase;
+    }
+    :global(.js) .menu-btn { display: inline-flex; }
+    .menu-ico { width: 1.5rem; height: 0.6rem; border-block: 1.5px solid currentColor; transition: transform 0.3s var(--ease); }
+    .menu-btn[aria-expanded="true"] .menu-ico { transform: rotate(-12deg) scaleX(0.8); }
+    .marque-nom { display: inline; }
+    .barre { flex-wrap: wrap; }
+    .nav { width: 100%; flex-direction: column; align-items: stretch; gap: 1rem; padding-bottom: 1.5rem; }
+    :global(.js) .nav { display: none; }
+    :global(.js) .nav.ouvert { display: flex; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav ul li { border-top: 1px solid var(--filet); }
+    .nav ul a { padding: 0.9rem 0; }
+    .nav :global(.hx) { font-size: 2rem; min-width: 3.5rem; }
+    .nav-label { font-size: var(--t-l); }
+    .rapide { justify-content: center; min-height: 48px; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const nav = document.getElementById("nav-principale");
+  btn?.addEventListener("click", () => {
+    const o = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!o));
+    nav?.classList.toggle("ouvert", !o);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") {
+      btn.setAttribute("aria-expanded", "false"); nav?.classList.remove("ouvert"); btn.focus();
+    }
+  });
+</script>

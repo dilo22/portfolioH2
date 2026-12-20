@@ -1,0 +1,7 @@
+---
+/** « H » + exposant, tel qu'il apparaît dans la navigation. */
+interface Props { k: string; class?: string }
+const { k, class: cls } = Astro.props;
+const e = k === "inf" ? "∞" : k;
+---
+<span class:list={["hx", cls]}><span aria-hidden="true">H<sup class:list={["exp", { inf: k === "inf" }]}>{e}</sup></span><span class="sr-only">H puissance {k === "inf" ? "infini" : k}</span></span>

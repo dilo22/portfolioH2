@@ -1,0 +1,31 @@
+---
+/** En-tête de page : la puissance en très grand, le libellé explicite, le titre. */
+interface Props { k: string; label: string; titre: string; inverse?: boolean }
+const { k, label, titre, inverse = false } = Astro.props;
+const e = k === "inf" ? "∞" : k;
+---
+<header class:list={["ph", { inverse }]}>
+  <div class="cadre grille ph-g">
+    <p class="ph-h display" aria-hidden="true">H<span class:list={["ph-exp", { inf: k === "inf" }]}>{e}</span></p>
+    <div class="ph-t">
+      <p class="mono ph-label"><span class="sr-only">Section H puissance {k === "inf" ? "infini" : k} — </span>{label}</p>
+      <h1 class="display ph-titre" set:html={titre} />
+      <div class="ph-intro"><slot /></div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .ph { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--texte); }
+  .ph-g { align-items: end; row-gap: 1.5rem; }
+  .ph-h { grid-column: 1 / span 5; font-size: var(--t-geant); line-height: 0.78; margin: 0; letter-spacing: -0.05em; }
+  .ph-exp { font-size: 0.5em; vertical-align: 0.82em; color: var(--vermillon); margin-left: 0.02em; }
+  .ph-exp.inf { font-family: Georgia, serif; font-size: 0.4em; }
+  .ph-t { grid-column: 6 / span 7; }
+  .ph-label { margin-bottom: 1rem; color: var(--accent-texte); }
+  .ph-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
+  .ph-titre :global(em) { font-style: italic; }
+  .ph-intro { max-width: 56ch; font-size: var(--t-l); line-height: 1.4; color: var(--texte-2); }
+  .ph-intro :global(p:last-child) { margin: 0; }
+  @media (max-width: 860px) { .ph-h, .ph-t { grid-column: 1 / -1; } }
+</style>

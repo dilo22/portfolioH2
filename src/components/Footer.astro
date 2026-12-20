@@ -1,0 +1,51 @@
+---
+import { site, contact, liens, puissances } from "../data/site";
+import Exp from "./Exp.astro";
+const annee = new Date().getFullYear();
+---
+<footer class="site-footer inverse">
+  <div class="cadre grille pied">
+    <div class="pied-sig">
+      <p class="display pied-titre">La créativité<br />à la puissance <span class="h-v">H</span>.</p>
+      <a class="lien-fleche" href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+    <nav class="pied-nav" aria-label="Plan du site">
+      <p class="mono texte-2">Plan</p>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        {puissances.map((p) => <li><a href={p.href}><Exp k={p.key} /> {p.label}</a></li>)}
+        <li><a href="/essentiel/">L'essentiel en 60 s</a></li>
+      </ul>
+    </nav>
+    <div class="pied-liens">
+      <p class="mono texte-2">Ailleurs</p>
+      <ul>
+        {liens.filter((l) => l.href).map((l) => <li><a href={l.href!} rel="me noopener">{l.label}</a></li>)}
+        <li><a href="/accessibilite/">Accessibilité</a></li>
+      </ul>
+    </div>
+    <p class="pied-mentions mono texte-2">
+      © {annee} {site.author} — identité, design et développement : {site.author}. Les photographies de tiers ne sont publiées qu'avec leur accord.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+  .pied { row-gap: 3rem; }
+  .pied-sig { grid-column: 1 / span 6; }
+  .pied-titre { font-size: var(--t-xl); margin-bottom: 1.5rem; }
+  .pied-titre .h-v { color: var(--vermillon); }
+  .pied-nav { grid-column: 8 / span 3; }
+  .pied-liens { grid-column: 11 / span 2; }
+  .pied ul { list-style: none; display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+  .pied ul a { text-decoration: none; }
+  .pied ul a:hover { text-decoration: underline; }
+  .pied :global(.hx) { font-family: var(--f-display); }
+  .pied-mentions { grid-column: 1 / -1; border-top: 1px solid var(--filet); padding-top: 1.5rem; text-transform: none; }
+  @media (max-width: 900px) {
+    .pied-sig { grid-column: 1 / -1; }
+    .pied-nav { grid-column: 1 / span 7; }
+    .pied-liens { grid-column: 8 / span 5; }
+  }
+</style>

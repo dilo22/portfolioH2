@@ -1,0 +1,77 @@
+---
+/**
+ * Dessins d'objets façon planche d'inventaire. Trait encre, un seul détail
+ * vermillon par objet : l'élément qui « relie » (bague du foulard, câble du micro…).
+ */
+interface Props { g: "foulard" | "nez" | "micro" | "carnet" | "carton" | "ordinateur"; class?: string }
+const { g, class: cls } = Astro.props;
+---
+<svg class:list={["glyph", cls]} viewBox="0 0 160 160" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  {g === "foulard" && (
+    <>
+      <path d="M22 30 L138 30 L80 132 Z" stroke-dasharray="2 4" opacity=".55" />
+      <path d="M22 30 C40 34 58 52 72 78 M34 26 C52 34 66 52 76 74" />
+      <path d="M138 30 C120 34 102 52 88 78 M126 26 C108 34 94 52 84 74" />
+      <path d="M22 30 Q28 24 34 26 M138 30 Q132 24 126 26" />
+      <ellipse class="v" cx="80" cy="84" rx="12" ry="8" stroke-width="3" />
+      <path d="M73 92 C70 108 66 124 60 142 M87 92 C90 108 94 124 100 142 M60 142 L70 138 M100 142 L90 138" />
+    </>
+  )}
+  {g === "nez" && (
+    <>
+      <path d="M18 84 C18 50 142 50 142 84" stroke-dasharray="1 5" />
+      <circle class="v vf" cx="80" cy="88" r="34" />
+      <path d="M62 74 C66 66 74 62 82 62" stroke="var(--ivoire)" stroke-width="3" opacity=".9" />
+      <path d="M46 88 L18 84 M114 88 L142 84" />
+      <path d="M30 128 L130 128 M30 124 L30 132 M130 124 L130 132" opacity=".6" />
+      <text x="80" y="146" text-anchor="middle" fill="currentColor" stroke="none" font-family="var(--f-mono)" font-size="7">Ø 68</text>
+    </>
+  )}
+  {g === "micro" && (
+    <>
+      <rect x="62" y="14" width="36" height="58" rx="18" />
+      <path d="M62 32 H98 M62 40 H98 M62 48 H98 M62 56 H98" opacity=".7" />
+      <path d="M68 72 L72 96 H88 L92 72" />
+      <path d="M72 96 V104 H88 V96" />
+      <path class="v" d="M80 104 C80 128 40 118 36 136 C33 148 54 150 70 146" stroke-width="2.4" />
+    </>
+  )}
+  {g === "carnet" && (
+    <>
+      <path d="M36 22 H124 V146 H36 Z" />
+      <path d="M44 22 V146" opacity=".5" />
+      {[34, 48, 62, 76, 90, 104, 118].map((y) => <path d={`M52 ${y} H112`} opacity=".45" />)}
+      <path d="M54 46 H76 M54 60 H70 M54 74 H82 M54 88 H66" stroke-width="2" />
+      <path d="M96 46 H110 M100 60 H110 M94 74 H110 M102 88 H110" stroke-width="2" />
+      <path d="M54 110 H110" stroke-width="1.4" />
+      <path d="M94 118 H110" stroke-width="3" />
+      <path class="v" d="M102 146 V158 L96 152 L90 158 V146" stroke-width="2" />
+      {[30, 48, 66, 84, 102, 120, 138].map((y) => <circle cx="36" cy={y} r="2.5" />)}
+    </>
+  )}
+  {g === "carton" && (
+    <>
+      <path d="M80 30 L140 56 L80 82 L20 56 Z" />
+      <path d="M20 56 V112 L80 138 V82 M140 56 V112 L80 138" />
+      <path class="v" d="M50 43 L110 69" stroke-width="7" stroke-linecap="butt" />
+      <path class="v" d="M110 69 V125" stroke-width="7" stroke-linecap="butt" />
+      <path d="M32 96 L60 108 M32 104 L52 112" opacity=".55" />
+      <path d="M96 110 l8 -4 l8 4 M104 106 v14" opacity=".7" />
+    </>
+  )}
+  {g === "ordinateur" && (
+    <>
+      <path d="M34 34 H126 V100 H34 Z" />
+      <path d="M22 108 H138 L146 120 H14 Z" />
+      <path d="M70 114 H90" />
+      <path d="M44 48 H74 M44 58 H96 M50 68 H86 M50 78 H70" opacity=".6" />
+      <rect class="v vf" x="72" y="74" width="6" height="10" />
+    </>
+  )}
+</svg>
+
+<style>
+  .glyph { width: 100%; height: auto; overflow: visible; }
+  .glyph :global(.v) { stroke: var(--vermillon); }
+  .glyph :global(.vf) { fill: var(--vermillon); stroke: none; }
+</style>

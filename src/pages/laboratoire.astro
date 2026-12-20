@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Media from "../components/Media.astro";
+import T from "../components/T.astro";
+import { labo, categories, laboTodo } from "../data/labo";
+const presentes = categories.filter((c) => labo.some((x) => x.cat === c));
+---
+<Base title="H³ — Le laboratoire" description="Développement web, applications, programmation, identités visuelles, affiches, prototypes : les expérimentations et productions de HIBA Hedil." classe="page-labo">
+  <PageHead k="3" label="Le laboratoire" titre="La chambre<br /><em>noire.</em>" inverse>
+    <p>Ici, rien n'est encore une étude de cas. Du code, des logos, des affiches, des prototypes : ce que je fabrique pour apprendre, pour d'autres, ou pour voir si ça tient.</p>
+  </PageHead>
+
+  <section class="labo inverse" aria-label="Productions">
+    <div class="cadre">
+      <div class="filtres" role="group" aria-label="Filtrer par discipline" data-filtres hidden>
+        <button type="button" aria-pressed="true" data-f="tout">Tout <span class="mono">{labo.length}</span></button>
+        {presentes.map((c) => (
+          <button type="button" aria-pressed="false" data-f={c}>{c} <span class="mono">{labo.filter((x) => x.cat === c).length}</span></button>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-compte></p>
+      <T v={laboTodo} />
+
+      <ol class="planche" data-planche>
+        {labo.map((x, i) => (
+          <li class:list={["piece", x.format ?? "sans-image"]} data-cat={x.cat}>
+            {x.img ? (
+              <div class="piece-img">
+                <Media m={{ src: x.img, alt: x.imgAlt ?? `${x.titre} — capture` }} sizes="(min-width: 1100px) 25vw, (min-width: 700px) 45vw, 100vw" />
+              </div>
+            ) : (
+              <div class="piece-vide display" aria-hidden="true">{x.titre.slice(0, 2)}</div>
+            )}
+            <div class="piece-txt">
+              <p class="mono piece-n"><span>{String(i + 1).padStart(3, "0")}</span> <span>{x.cat}</span></p>
+              <h2 class="display piece-titre">{x.titre}</h2>
+              <p class="piece-note">{x.note} {x.annee && <T v={x.annee} />}</p>
+              {x.outils && <p class="mono piece-outils">{x.outils.join(" · ")}</p>}
+              {(x.code || x.demo) && (
+                <p class="piece-liens">
+                  {x.code && <a class="mono" href={x.code}>Code<span class="sr-only"> de {x.titre}</span> ↗</a>}
+                  {x.demo && <a class="mono" href={x.demo}>Démo<span class="sr-only"> de {x.titre}</span> ↗</a>}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-filtres]");
+  const items = [...document.querySelectorAll<HTMLElement>("[data-planche] > li")];
+  const compte = document.querySelector<HTMLElement>("[data-compte]");
+  if (bar) {
+    bar.hidden = false;
+    const btns = [...bar.querySelectorAll<HTMLButtonElement>("button")];
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const f = b.dataset.f!;
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      let n = 0;
+      for (const it of items) { const ok = f === "tout" || it.dataset.cat === f; it.hidden = !ok; if (ok) n++; }
+      if (compte) compte.textContent = `${n} pièce${n > 1 ? "s" : ""} affichée${n > 1 ? "s" : ""}`;
+    }));
+  }
+</script>
+
+<style>
+  :global(.page-labo) { background: var(--encre); }
+  :global(.page-labo .ph) { border-bottom-color: #3a3936; }
+  .labo { padding-block: 2rem clamp(4rem, 8vw, 7rem); }
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; position: sticky; top: var(--header-h); z-index: 5; background: var(--encre); padding-block: 0.75rem; }
+  .filtres button {
+    min-height: 40px; padding: 0.4rem 0.8rem; background: none; border: 1px solid #3a3936; color: var(--texte-2); cursor: pointer; font-size: var(--t-s);
+  }
+  .filtres button .mono { margin-left: 0.3rem; }
+  .filtres button:hover { color: var(--ivoire); border-color: var(--ivoire); }
+  .filtres button[aria-pressed="true"] { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); }
+
+  .planche { list-style: none; columns: 4 16rem; column-gap: var(--gouttiere); }
+  .piece { break-inside: avoid; margin-bottom: 2.5rem; }
+  .piece[hidden] { display: none; }
+  .piece-img { position: relative; overflow: hidden; background: #222; }
+  .piece-img :global(.media) { background: #222; }
+  .piece-img :global(img) { transition: transform 0.8s var(--ease), filter 0.6s; filter: grayscale(0.25) contrast(1.02); }
+  .piece:hover .piece-img :global(img) { transform: scale(1.03); filter: none; }
+  .piece.carre .piece-img :global(img) { aspect-ratio: 1; object-fit: contain; background: #fff; }
+  .piece-vide { aspect-ratio: 4/3; display: grid; place-items: center; border: 1px dashed #4a4844; font-size: 5rem; color: var(--vermillon); font-style: italic; }
+  .piece-txt { padding-top: 0.75rem; border-top: 1px solid #3a3936; margin-top: 0.75rem; }
+  .piece-n { display: flex; justify-content: space-between; color: var(--texte-2); }
+  .piece-n span:first-child { color: var(--vermillon-clair); }
+  .piece-titre { font-size: var(--t-l); margin: 0.4rem 0; }
+  .piece-note { font-size: var(--t-s); color: var(--texte-2); margin-bottom: 0.5rem; }
+  .piece-outils { color: var(--texte-2); }
+  .piece-liens { display: flex; gap: 1rem; margin: 0.5rem 0 0; }
+  .piece-liens a { text-decoration: none; border-bottom: 1px solid var(--vermillon); padding-bottom: 0.1rem; }
+  .piece-liens a:hover { color: var(--vermillon-clair); }
+</style>

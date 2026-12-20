@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+---
+<Base title="Page introuvable">
+  <section class="cadre p404">
+    <div class="p404-logo"><Logo decoratif /></div>
+    <div>
+      <p class="mono accent">Erreur 404</p>
+      <h1 class="display">Le trait s'est interrompu.</h1>
+      <p>Cette page n'existe pas, ou plus. Le reste, lui, est toujours relié.</p>
+      <a class="lien-fleche" href="/">Retour à l'accueil</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .p404 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; min-height: 70vh; padding-block: 3rem; }
+  .p404-logo { --c-logo: var(--encre); --c-liaison: var(--vermillon); --o-liaison: 1; --t-hiba: translate(-8%, -10%) rotate(-6deg); --t-hedil: translate(10%, 8%) rotate(5deg); }
+  .p404 h1 { font-size: var(--t-xxl); margin: 1rem 0; }
+  @media (max-width: 760px) { .p404 { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,7 @@
+---
+/** Note éditoriale visible uniquement quand site.showDrafts = true. */
+import { site } from "../data/site";
+interface Props { valider?: boolean }
+const { valider = false } = Astro.props;
+---
+{site.showDrafts && <span class:list={["draft", { valider }]}><slot /></span>}

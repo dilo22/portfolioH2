@@ -1,0 +1,128 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Draft from "../components/Draft.astro";
+import T from "../components/T.astro";
+import { contact, liens } from "../data/site";
+const horizons = [
+  { t: "Piloter des projets numériques", d: "Coordonner une équipe, un budget, des partenaires et un calendrier pour qu'une idée tienne dans le réel — ce que le projet ON m'a fait toucher du doigt." },
+  { t: "Innover là où le numérique exclut", d: "Concevoir des dispositifs qui rendent le numérique accessible : médiation, inclusion, culture, services publics." },
+  { t: "Relier les métiers", d: "Faire dialoguer développeurs, designers, communicants et publics : parler les deux langues, informatique et communication." },
+];
+---
+<Base title="H∞ — La suite" description="Ambitions, master CIMPN, collaborations possibles, CV et contact de HIBA Hedil.">
+  <PageHead k="inf" label="La suite" titre="La puissance<br /><em>qui reste à écrire.</em>">
+    <p>Ce que je veux construire après, avec qui, et comment me joindre.</p>
+  </PageHead>
+
+  <section class="horizons section" aria-labelledby="horizons-titre">
+    <div class="cadre grille">
+      <div class="h-intro">
+        <h2 id="horizons-titre" class="display">Prochaine étape : le master CIMPN.</h2>
+        <p>
+          Communication, Innovation et Management des projets numériques, à Ingémédia. C'est le prolongement logique d'un parcours qui relie déjà
+          le code, la communication et l'encadrement de groupes : apprendre à piloter des projets plus grands, avec plus de monde, et plus de rigueur.
+        </p>
+        <Draft valider>Texte d'ambition proposé : à personnaliser (secteurs, structures, métiers visés)</Draft>
+      </div>
+      <ol class="h-liste">
+        {horizons.map((h, i) => (
+          <li data-reveal>
+            <span class="mono accent">∞.{i + 1}</span>
+            <h3 class="display">{h.t}</h3>
+            <p>{h.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact inverse section" aria-labelledby="contact-titre">
+    <div class="cadre grille contact-g">
+      <div class="c-gauche">
+        <h2 id="contact-titre" class="display c-titre">Écrivez-moi.</h2>
+        <p class="c-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <button type="button" class="bouton" data-copier={contact.email}>Copier l'adresse</button>
+        <p class="sr-only" aria-live="polite" data-copie-statut></p>
+        <dl class="c-infos">
+          {contact.showPhone && <div><dt class="mono texte-2">Téléphone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></dd></div>}
+          <div><dt class="mono texte-2">Ville</dt><dd>{contact.ville}</dd></div>
+          <div><dt class="mono texte-2">CV</dt><dd>{contact.cv ? <a href={contact.cv} download>Télécharger le CV (PDF)</a> : <T v={contact.cvTodo} />}</dd></div>
+          <div><dt class="mono texte-2">Réseaux</dt><dd><ul class="c-reseaux">{liens.map((l) => <li>{l.href ? <a href={l.href} rel="me noopener">{l.label}</a> : <span>{l.label} <T v={{ todo: l.todo ?? "à renseigner" }} /></span>}</li>)}</ul></dd></div>
+        </dl>
+      </div>
+
+      <form class="c-form" action={`mailto:${contact.email}`} method="post" enctype="text/plain" data-form>
+        <p class="mono texte-2">Ou laissez un message — il s'ouvrira dans votre messagerie, rien n'est stocké.</p>
+        <div class="champ">
+          <label for="f-nom">Votre nom</label>
+          <input id="f-nom" name="nom" type="text" autocomplete="name" required />
+        </div>
+        <div class="champ">
+          <label for="f-objet">Objet</label>
+          <select id="f-objet" name="objet">
+            <option>Candidature — master CIMPN</option>
+            <option>Stage ou alternance</option>
+            <option>Projet ou collaboration</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="6" required></textarea>
+        </div>
+        <button class="bouton plein-clair" type="submit">Préparer le message</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>("[data-copier]");
+  const st = document.querySelector<HTMLElement>("[data-copie-statut]");
+  b?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copier!); b.textContent = "Adresse copiée"; if (st) st.textContent = "Adresse e-mail copiée"; }
+    catch { b.textContent = "Copie impossible : sélectionnez l'adresse"; }
+    setTimeout(() => (b.textContent = "Copier l'adresse"), 2500);
+  });
+  const form = document.querySelector<HTMLFormElement>("[data-form]");
+  form?.addEventListener("submit", (e) => {
+    if (!form.checkValidity()) return;
+    e.preventDefault();
+    const d = new FormData(form);
+    const to = form.action.replace(/^mailto:/, "");
+    const subject = `${d.get("objet")} — ${d.get("nom")}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(String(d.get("message")))}`;
+  });
+</script>
+
+<style>
+  .horizons .grille { row-gap: 3rem; }
+  .h-intro { grid-column: 1 / span 5; }
+  .h-intro h2 { font-size: var(--t-xl); margin-bottom: 1.5rem; }
+  .h-liste { grid-column: 7 / span 6; list-style: none; border-top: 1px solid var(--encre); }
+  .h-liste li { padding: 1.5rem 0; border-bottom: 1px solid var(--filet); display: grid; grid-template-columns: 3.5rem 1fr; column-gap: 1rem; }
+  .h-liste h3 { font-size: var(--t-l); margin-bottom: 0.5rem; }
+  .h-liste p { grid-column: 2; color: var(--texte-2); margin: 0; }
+
+  .contact-g { row-gap: 3rem; }
+  .c-gauche { grid-column: 1 / span 6; }
+  .c-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
+  .c-mail { font-family: var(--f-display); font-size: clamp(1.3rem, 0.8rem + 2vw, 2.4rem); overflow-wrap: anywhere; }
+  .c-mail a { text-decoration-color: var(--vermillon); }
+  .c-infos { margin-top: 2.5rem; border-top: 1px solid var(--filet); }
+  .c-infos > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--filet); }
+  .c-infos dd { margin: 0; }
+  .c-reseaux { list-style: none; display: grid; gap: 0.3rem; }
+  .c-form { grid-column: 8 / span 5; display: grid; gap: 1.25rem; align-content: start; }
+  .champ { display: grid; gap: 0.4rem; }
+  .champ label { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.05em; }
+  .champ input, .champ select, .champ textarea {
+    font: inherit; color: var(--ivoire); background: transparent; border: 0; border-bottom: 1px solid #77736a; padding: 0.6rem 0; min-height: 44px; border-radius: 0;
+  }
+  .champ select option { color: var(--encre); }
+  .champ input:focus, .champ select:focus, .champ textarea:focus { outline: none; border-bottom-color: var(--vermillon-clair); box-shadow: 0 1px 0 var(--vermillon-clair); }
+  .plein-clair { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); justify-self: start; }
+  .plein-clair:hover { background: var(--vermillon); border-color: var(--vermillon); color: var(--encre); }
+  @media (max-width: 900px) { .h-intro, .h-liste, .c-gauche, .c-form { grid-column: 1 / -1; } }
+</style>

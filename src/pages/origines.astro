@@ -1,0 +1,153 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Glyph from "../components/Glyph.astro";
+import T from "../components/T.astro";
+import Media from "../components/Media.astro";
+import Liaison from "../components/Liaison.astro";
+import { objets } from "../data/origines";
+const rubriques = [
+  ["contexte", "Contexte"],
+  ["role", "Mon rôle"],
+  ["responsabilites", "Responsabilités"],
+  ["difficultes", "Difficultés rencontrées"],
+  ["actions", "Actions réalisées"],
+  ["competences", "Compétences développées"],
+  ["influence", "Ce que cela a changé"],
+] as const;
+---
+<Base title="H⁰ — Les origines" description="Scoutisme, animation, théâtre, poésie, gestion, engagement solidaire, premières créations graphiques : six objets, six expériences qui ont construit les compétences de HIBA Hedil.">
+  <PageHead k="0" label="Les origines" titre="Six objets<br /><em>qui parlent.</em>">
+    <p>
+      Avant les études de communication, il y a eu un foulard, un nez rouge, un micro, un carnet, un carton et un ordinateur.
+      Ce ne sont pas des loisirs : c'est là que j'ai appris à encadrer, à transmettre, à gérer et à m'engager.
+      Chaque objet est conservé ici comme une pièce d'archive, avec sa fiche.
+    </p>
+  </PageHead>
+
+  <!-- La réserve : vue d'ensemble -->
+  <section class="reserve" aria-labelledby="reserve-titre">
+    <div class="cadre">
+      <div class="reserve-tete">
+        <h2 id="reserve-titre" class="mono">La réserve — 6 pièces</h2>
+        <p class="mono texte-2">Sélectionnez une pièce pour ouvrir sa fiche</p>
+      </div>
+      <ul class="vitrine">
+        {objets.map((o) => (
+          <li>
+            <a class="cartel" href={`#${o.id}`}>
+              <span class="cartel-inv mono">{o.inv}</span>
+              <span class="cartel-objet"><Glyph g={o.glyph} /></span>
+              <span class="cartel-nom display">{o.objet}</span>
+              <span class="cartel-titre">{o.titre}</span>
+              <span class="cartel-matiere mono texte-2">Matière : {o.matiere}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Les fiches -->
+  {objets.map((o, i) => (
+    <article id={o.id} class:list={["fiche", { miroir: i % 2 === 1 }]} aria-labelledby={`${o.id}-titre`}>
+      <div class="cadre grille fiche-g">
+        <aside class="fiche-objet">
+          <div class="fiche-sticky">
+            <p class="mono fiche-inv">Inv. {o.inv}</p>
+            <div class="fiche-glyph"><Glyph g={o.glyph} /></div>
+            <p class="display fiche-nom">{o.objet}</p>
+            <p class="mono texte-2"><T v={o.periode} /></p>
+          </div>
+        </aside>
+        <div class="fiche-corps">
+          <h2 id={`${o.id}-titre`} class="display fiche-titre">{o.titre}</h2>
+          <p class="fiche-accroche">{o.accroche}</p>
+          {o.citation && <blockquote class="fiche-citation"><p>« {o.citation} »</p></blockquote>}
+          <dl class="inventaire">
+            {rubriques.map(([key, label], n) => (
+              <div class:list={["rub", `rub-${key}`]}>
+                <dt><span class="mono rub-n">{String(n + 1).padStart(2, "0")}</span> <span class="mono">{label}</span></dt>
+                <dd>
+                  {key === "competences" ? (
+                    <ul class="comp">{o.competences.map((c) => <li>{c}</li>)}</ul>
+                  ) : Array.isArray(o[key]) ? (
+                    <ul class="puces">{(o[key] as any[]).map((x) => <li><T v={x} /></li>)}</ul>
+                  ) : (
+                    <p><T v={o[key] as any} /></p>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div class="fiche-medias">
+            {o.medias.map((m) => <Media m={m} sizes="(min-width: 900px) 30vw, 100vw" ratio={m.src ? undefined : "4/3"} />)}
+          </div>
+          <p class="fiche-nav">
+            <a class="mono" href="#reserve-titre">↑ Retour à la réserve</a>
+            {objets[i + 1] && <a class="lien-fleche" href={`#${objets[i + 1].id}`}>Pièce suivante : {objets[i + 1].objet}</a>}
+          </p>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <Liaison titre="Ce que ces objets sont devenus." />
+</Base>
+
+<style>
+  .reserve { background: var(--papier); padding-block: clamp(3rem, 6vw, 5rem); }
+  .reserve-tete { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+  .vitrine { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--encre); border-left: 1px solid var(--encre); }
+  .vitrine li { border-right: 1px solid var(--encre); border-bottom: 1px solid var(--encre); }
+  .cartel {
+    display: grid; grid-template-rows: auto 1fr auto auto auto; height: 100%; gap: 0.4rem;
+    padding: 1.25rem 1.25rem 1.5rem; text-decoration: none; background: var(--ivoire); transition: background 0.3s;
+  }
+  .cartel-objet { display: block; width: min(60%, 11rem); margin: 0.75rem auto 1.25rem; transition: transform 0.6s var(--ease); }
+  .cartel:hover .cartel-objet, .cartel:focus-visible .cartel-objet { transform: translateY(-6px) rotate(-3deg) scale(1.04); }
+  .cartel:hover { background: #fff; }
+  .cartel-nom { font-size: var(--t-l); line-height: 1.1; }
+  .cartel-titre { font-size: var(--t-s); }
+  .cartel-matiere { text-transform: none; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--filet); }
+
+  .fiche { padding-block: clamp(4rem, 9vw, 8rem); border-bottom: 1px solid var(--filet); }
+  .fiche-g { row-gap: 2rem; }
+  .fiche-objet { grid-column: 1 / span 4; }
+  .fiche-corps { grid-column: 6 / span 7; }
+  .miroir .fiche-objet { grid-column: 9 / span 4; grid-row: 1; }
+  .miroir .fiche-corps { grid-column: 1 / span 7; grid-row: 1; }
+  .fiche-sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .fiche-inv { color: var(--accent-texte); }
+  .fiche-glyph { width: min(100%, 18rem); margin: 1.5rem 0; }
+  .fiche-nom { font-size: var(--t-xl); line-height: 1; margin-bottom: 0.5rem; font-style: italic; }
+  .fiche-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
+  .fiche-accroche { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; max-width: 40ch; }
+  .fiche-citation { margin: 2rem 0; padding: 0; font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; color: var(--accent-texte); }
+  .inventaire { margin: 2.5rem 0; border-top: 1px solid var(--encre); }
+  .rub { display: grid; grid-template-columns: minmax(10rem, 0.35fr) 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--filet); }
+  .rub dt { display: flex; gap: 0.6rem; align-items: baseline; }
+  .rub-n { color: var(--accent-texte); }
+  .rub dd { margin: 0; }
+  .rub dd p { margin: 0; }
+  .puces { list-style: none; display: grid; gap: 0.5rem; }
+  .puces li { padding-left: 1.1rem; position: relative; }
+  .puces li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 1px; background: currentColor; }
+  .comp { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
+  .comp li { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.2; }
+  .comp li + li::before { content: "×"; font-family: var(--f-texte); font-weight: 300; color: var(--vermillon-texte); margin: 0 0.5rem; }
+  .rub-influence { border-bottom: 0; background: var(--encre); color: var(--ivoire); padding: 1.25rem; margin-top: 1rem; }
+  .rub-influence .rub-n, .rub-influence dt { color: var(--vermillon-clair); }
+  .rub-influence dd { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; }
+  .fiche-medias { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--gouttiere); }
+  .fiche-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+
+  @media (max-width: 900px) {
+    .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fiche-objet, .miroir .fiche-objet, .fiche-corps, .miroir .fiche-corps { grid-column: 1 / -1; grid-row: auto; }
+    .fiche-sticky { position: static; display: grid; grid-template-columns: 6rem 1fr; column-gap: 1rem; align-items: center; }
+    .fiche-glyph { grid-row: 1 / span 3; grid-column: 1; margin: 0; }
+    .rub { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+  @media (max-width: 520px) { .vitrine { grid-template-columns: 1fr; } }
+</style>

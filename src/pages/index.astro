@@ -1,0 +1,314 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import Exp from "../components/Exp.astro";
+import Liaison from "../components/Liaison.astro";
+import Media from "../components/Media.astro";
+import { site, puissances, couples, contact } from "../data/site";
+import { projets } from "../data/projets";
+const on = projets.find((p) => p.slug === "projet-on")!;
+---
+<Base>
+  <!-- ============ 1. OUVERTURE ============ -->
+  <section class="hero cadre" aria-labelledby="hero-titre">
+    <div class="hero-logo">
+      <p class="paire paire-a mono" aria-hidden="true"><span class="paire-mot" data-a>{couples[0][0]}</span></p>
+      <Logo class="logo-hero" titre="H² — le logo : deux demi-fûts reliés par un seul trait qui devient l'exposant" />
+      <button class="multiplier" type="button" data-multiplier aria-describedby="paire-live">
+        <span aria-hidden="true">×</span>
+        <span class="sr-only">Multiplier : afficher un autre couple</span>
+      </button>
+      <p class="paire paire-b mono" aria-hidden="true"><span class="paire-mot" data-b>{couples[0][1]}</span></p>
+      <p id="paire-live" class="sr-only" aria-live="polite" data-live>{couples[0][0]} multiplié par {couples[0][1]}</p>
+    </div>
+
+    <div class="hero-texte">
+      <p class="mono hero-kicker">H² — portfolio de {site.author}</p>
+      <h1 id="hero-titre" class="display hero-titre">La créativité à la puissance <span class="h-accent">H</span>.</h1>
+      <p class="hero-manifeste">Je ne suis pas une somme de compétences.<br /><em>Je suis leur multiplication.</em></p>
+      <p class="hero-qui">
+        Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), arrivé par l'informatique.
+        Je conçois et pilote des projets numériques — et je viens de diriger <a href="/projets/projet-on/">ON</a>, un dispositif d'inclusion numérique pour la Métropole TPM.
+      </p>
+      <div class="hero-acces">
+        <a class="bouton plein" href="#le-trait">Explorer le récit</a>
+        <a class="bouton" href="/essentiel/">Accès rapide — 60 s</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LE TRAIT ============ -->
+  <section id="le-trait" class="trait" aria-labelledby="trait-titre">
+    <div class="cadre grille">
+      <div class="trait-figure" data-trait-fig data-step="0" aria-hidden="true">
+        <div class="trait-sticky">
+          <Logo decoratif class="logo-trait" />
+          <span class="note note-a mono"><b>A</b> HIBA</span>
+          <span class="note note-b mono"><b>B</b> Hedil</span>
+          <span class="note note-c mono"><b>C</b> la liaison</span>
+        </div>
+      </div>
+      <div class="trait-texte">
+        <p class="mono texte-2">Lecture du logo</p>
+        <h2 id="trait-titre" class="display trait-titre">Un H, mais pas tout à fait.</h2>
+        <div class="etape" data-etape="1">
+          <p class="etape-n mono">A</p>
+          <p class="etape-t">En haut à gauche, un demi-fût qui ne touche plus le sol. C'est <strong>HIBA</strong> : le nom, l'héritage, ce qui vient d'avant.</p>
+        </div>
+        <div class="etape" data-etape="2">
+          <p class="etape-n mono">B</p>
+          <p class="etape-t">En bas à droite, un demi-fût qui ne touche plus le ciel. C'est <strong>Hedil</strong> : la personne, ce qui se construit.</p>
+        </div>
+        <div class="etape" data-etape="3">
+          <p class="etape-n mono">C</p>
+          <p class="etape-t">Entre les deux, <strong>un seul trait</strong>. Il part du sol, traverse la lettre, et devient l'exposant. Rien dans H² n'est posé à côté : tout est relié par le même geste.</p>
+        </div>
+        <div class="etape" data-etape="4">
+          <p class="etape-n mono">=</p>
+          <p class="etape-t">C'est ainsi que je travaille. Le scoutisme, la scène, le code, l'engagement : séparés, ce sont des fragments. <em>Reliés, ils se multiplient.</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. LES PUISSANCES ============ -->
+  <section class="index-p" aria-labelledby="index-titre">
+    <div class="cadre">
+      <div class="index-tete">
+        <h2 id="index-titre" class="mono">Cinq puissances, un parcours</h2>
+        <p class="texte-2">Chaque partie élève la précédente : d'où je viens, qui je suis, ce que je fais, ce que je cherche, et ce qui vient.</p>
+      </div>
+      <ol class="index-liste">
+        {puissances.map((p) => (
+          <li>
+            <a href={p.href} class="index-ligne">
+              <Exp k={p.key} class="index-h" />
+              <span class="index-label display">{p.label}</span>
+              <span class="index-resume">{p.resume}</span>
+              <span class="index-fleche" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 4. À LA UNE ============ -->
+  <section class="une" aria-labelledby="une-titre">
+    <div class="cadre grille une-g">
+      <div class="une-texte" data-reveal>
+        <p class="mono"><Exp k="2" /> Étude de cas · {on.annee}</p>
+        <h2 id="une-titre" class="une-titre display"><span class="une-on">ON</span><span class="une-sous">{on.sousTitre}</span></h2>
+        <p class="chapeau">{on.resume}</p>
+        <dl class="une-meta">
+          <div><dt class="mono texte-2">Mon rôle</dt><dd>Direction de projet</dd></div>
+          <div><dt class="mono texte-2">Équipe</dt><dd>Agence étudiante Com'Osé, 6 personnes</dd></div>
+          <div><dt class="mono texte-2">Commanditaire</dt><dd>Conseil de développement de la Métropole TPM</dd></div>
+        </dl>
+        <a class="lien-fleche" href="/projets/projet-on/">Lire l'étude de cas</a>
+      </div>
+      <div class="une-visuel" data-reveal>
+        <Media m={on.couverture!} sizes="(min-width: 900px) 40vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. LA LIAISON ============ -->
+  <Liaison />
+
+  <!-- ============ 6. ACCÈS RAPIDE ============ -->
+  <section class="rapide-s section-s" aria-labelledby="rapide-titre">
+    <div class="cadre grille">
+      <h2 id="rapide-titre" class="display rapide-titre">Pressé ?</h2>
+      <div class="rapide-col">
+        <p class="mono texte-2">Le profil</p>
+        <p>Double culture informatique × communication. Direction de projet, conception, médiation, prise de parole. Candidat au master CIMPN d'Ingémédia.</p>
+      </div>
+      <div class="rapide-col">
+        <p class="mono texte-2">À voir d'abord</p>
+        <ul class="rapide-liste">
+          <li><a href="/projets/projet-on/">Projet ON — étude de cas</a></li>
+          <li><a href="/laboratoire/">Le laboratoire — code et design</a></li>
+          <li><a href="/qui-suis-je/#chantiers">Ce que je travaille encore</a></li>
+        </ul>
+      </div>
+      <div class="rapide-col">
+        <p class="mono texte-2">Contact</p>
+        <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <a class="bouton plein" href="/essentiel/">L'essentiel en 60 s</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ couples }}>
+  window.__couples = couples;
+</script>
+<script>
+  // Interaction « multiplier » : chaque pression révèle un autre couple.
+  const couples: [string, string][] = (window as any).__couples;
+  const btn = document.querySelector<HTMLButtonElement>("[data-multiplier]");
+  const a = document.querySelector<HTMLElement>("[data-a]");
+  const b = document.querySelector<HTMLElement>("[data-b]");
+  const live = document.querySelector<HTMLElement>("[data-live]");
+  let i = 0;
+  btn?.addEventListener("click", () => {
+    i = (i + 1) % couples.length;
+    for (const el of [a, b]) el?.classList.add("sort");
+    setTimeout(() => {
+      if (a) a.textContent = couples[i][0];
+      if (b) b.textContent = couples[i][1];
+      if (live) live.textContent = `${couples[i][0]} multiplié par ${couples[i][1]}`;
+      for (const el of [a, b]) { el?.classList.remove("sort"); el?.classList.add("entre"); }
+      requestAnimationFrame(() => requestAnimationFrame(() => { for (const el of [a, b]) el?.classList.remove("entre"); }));
+    }, 220);
+    btn.classList.remove("pulse"); void btn.offsetWidth; btn.classList.add("pulse");
+  });
+
+  // Lecture du logo : l'étape visible pilote la figure (sans détourner le défilement).
+  const fig = document.querySelector<HTMLElement>("[data-trait-fig]");
+  const etapes = document.querySelectorAll<HTMLElement>("[data-etape]");
+  if (fig && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        fig.dataset.step = (e.target as HTMLElement).dataset.etape!;
+        etapes.forEach((x) => x.classList.toggle("actif", x === e.target));
+      }
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    etapes.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  /* ---------- Ouverture ---------- */
+  .hero {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gouttiere);
+    min-height: calc(100svh - var(--header-h)); align-items: center; padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .hero-logo { grid-column: 1 / span 6; position: relative; padding-block: 2.5rem; }
+  .hero-logo :global(.logo-hero) { width: 100%; max-height: 72svh; margin-inline: auto; }
+  .hero-logo { --c-logo: var(--encre); --c-liaison: var(--vermillon); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-logo :global(.l-hiba) { animation: tombe 0.9s var(--ease) both; }
+    .hero-logo :global(.l-hedil) { animation: monte 0.9s var(--ease) both; }
+    .hero-logo :global(.l-liaison) {
+      -webkit-mask-image: linear-gradient(35deg, #000 45%, transparent 55%); mask-image: linear-gradient(35deg, #000 45%, transparent 55%);
+      -webkit-mask-size: 300% 300%; mask-size: 300% 300%;
+      animation: trace 1.3s var(--ease) 0.35s both;
+    }
+  }
+  @keyframes tombe { from { transform: translate(-3%, -4%); opacity: 0; } }
+  @keyframes monte { from { transform: translate(3%, 4%); opacity: 0; } }
+  @keyframes trace { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 100%; mask-position: 0 100%; } }
+
+  .paire { position: absolute; margin: 0; font-size: clamp(0.75rem, 0.6rem + 0.4vw, 0.95rem); overflow: hidden; }
+  .paire-a { top: 0; left: 0; }
+  .paire-b { bottom: 0; right: 0; text-align: right; }
+  .paire-a::after, .paire-b::before { content: ""; display: inline-block; width: 3rem; height: 1px; background: currentColor; vertical-align: middle; margin: 0 0.6rem; }
+  .paire-mot { display: inline-block; transition: transform 0.22s var(--ease), opacity 0.22s; }
+  .paire-mot:global(.sort) { transform: translateY(-110%); opacity: 0; }
+  .paire-mot:global(.entre) { transform: translateY(110%); opacity: 0; transition: none; }
+
+  .multiplier {
+    position: absolute; left: 42%; top: 50%; transform: translate(-50%, -50%);
+    width: 4.5rem; height: 4.5rem; display: grid; place-items: center; cursor: pointer;
+    background: var(--ivoire); border: 1px solid var(--encre); border-radius: 50%;
+    font-family: var(--f-texte); font-weight: 200; font-size: 2.6rem; line-height: 1; color: var(--encre);
+    transition: transform 0.4s var(--ease), background 0.2s, color 0.2s;
+  }
+  .multiplier:hover { background: var(--encre); color: var(--ivoire); transform: translate(-50%, -50%) rotate(90deg); }
+  .multiplier:global(.pulse) { animation: pulse 0.5s var(--ease); }
+  @keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.15) rotate(45deg); } }
+
+  .hero-texte { grid-column: 8 / span 5; }
+  .hero-kicker { margin-bottom: 1.5rem; }
+  .hero-titre { font-size: clamp(3rem, 1.5rem + 5vw, 6.5rem); margin-bottom: 1.75rem; }
+  .hero-titre .h-accent { color: var(--vermillon); }
+  .hero-manifeste { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.25; margin-bottom: 1.5rem; }
+  .hero-manifeste em { color: var(--accent-texte); }
+  .hero-qui { color: var(--texte-2); max-width: 46ch; }
+  .hero-acces { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  /* ---------- Le trait ---------- */
+  .trait { padding-block: clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--encre); }
+  .trait-figure { grid-column: 1 / span 6; }
+  .trait-sticky { position: sticky; top: calc(var(--header-h) + 8vh); padding: 2rem; }
+  .trait-sticky { --c-logo: var(--encre); }
+  [data-step="1"] .trait-sticky { --c-hiba: var(--vermillon); --o-hedil: .12; --o-liaison: .12; }
+  [data-step="2"] .trait-sticky { --c-hedil: var(--vermillon); --o-hiba: .12; --o-liaison: .12; }
+  [data-step="3"] .trait-sticky { --c-liaison: var(--vermillon); --o-hiba: .12; --o-hedil: .12; }
+  [data-step="4"] .trait-sticky { --c-liaison: var(--vermillon); --t-hiba: translate(-4%, -4%); --t-hedil: translate(4%, 4%); }
+  .note { position: absolute; font-size: var(--t-xs); transition: color 0.4s; display: flex; gap: 0.4rem; align-items: center; }
+  .note b { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid currentColor; border-radius: 50%; font-weight: 500; }
+  .note-a { top: 6%; left: 0; }
+  .note-b { bottom: 0; right: 14%; }
+  .note-c { top: 38%; right: 0; }
+  [data-step="1"] .note-a, [data-step="2"] .note-b, [data-step="3"] .note-c { color: var(--vermillon-texte); }
+
+  .trait-texte { grid-column: 8 / span 5; }
+  .trait-titre { font-size: var(--t-xl); margin: 1rem 0 30vh; }
+  .etape { min-height: 55vh; display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-content: start; opacity: 0.35; transition: opacity 0.5s; }
+  .etape:last-child { min-height: 40vh; }
+  .etape.actif, :global(html:not(.js)) .etape { opacity: 1; }
+  .etape-n { margin: 0.4rem 0 0; color: var(--vermillon-texte); }
+  .etape-t { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; }
+  .etape-t em { color: var(--accent-texte); }
+  @media (prefers-reduced-motion: reduce) { .etape { opacity: 1; } }
+
+  /* ---------- Index des puissances ---------- */
+  .index-p { padding-block: clamp(4rem, 8vw, 7rem); background: var(--papier); }
+  .index-tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .index-tete p { max-width: 46ch; margin: 0; }
+  .index-liste { list-style: none; border-top: 1px solid var(--encre); }
+  .index-liste li { border-bottom: 1px solid var(--encre); }
+  .index-ligne {
+    display: grid; grid-template-columns: 7rem minmax(0, 1.1fr) minmax(0, 1fr) 2rem; gap: var(--gouttiere); align-items: center;
+    padding: clamp(1rem, 2.5vw, 1.75rem) 0; text-decoration: none; position: relative; isolation: isolate;
+  }
+  .index-ligne::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--marge)); background: var(--encre); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform 0.45s var(--ease); }
+  .index-ligne:hover, .index-ligne:focus-visible { color: var(--ivoire); }
+  .index-ligne:hover::before, .index-ligne:focus-visible::before { transform: scaleY(1); }
+  .index-ligne :global(.index-h) { font-family: var(--f-display); font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); line-height: 1; transition: transform 0.45s var(--ease); transform-origin: left center; }
+  .index-ligne:hover :global(.index-h) { transform: scale(1.25); }
+  .index-ligne:hover :global(.exp) { color: var(--vermillon); }
+  .index-label { font-size: var(--t-xl); line-height: 1; }
+  .index-resume { font-size: var(--t-s); color: inherit; opacity: 0.8; }
+  .index-fleche { font-size: 1.5rem; transition: transform 0.3s var(--ease); }
+  .index-ligne:hover .index-fleche { transform: translateX(0.4rem); color: var(--vermillon-clair); }
+
+  /* ---------- À la une ---------- */
+  .une { padding-block: clamp(4rem, 10vw, 8rem); }
+  .une-g { align-items: center; row-gap: 3rem; }
+  .une-texte { grid-column: 1 / span 6; }
+  .une-titre { display: grid; margin: 1rem 0 1.5rem; }
+  .une-on { font-size: var(--t-geant); line-height: 0.8; letter-spacing: -0.04em; color: #1e22aa; }
+  .une-sous { font-size: var(--t-xl); font-style: italic; line-height: 1; }
+  .une-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; padding-top: 1rem; border-top: 1px solid var(--filet); }
+  .une-meta dd { margin: 0.25rem 0 0; font-size: var(--t-s); }
+  .une-visuel { grid-column: 8 / span 5; transform: rotate(1.5deg); box-shadow: 0 1px 0 var(--filet); }
+
+  /* ---------- Accès rapide ---------- */
+  .rapide-s { border-top: 1px solid var(--encre); }
+  .rapide-s .grille { row-gap: 2rem; }
+  .rapide-titre { grid-column: 1 / span 3; font-size: var(--t-xl); font-style: italic; }
+  .rapide-col { grid-column: span 3; }
+  .rapide-liste { list-style: none; display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+  .rapide-col .mono { margin-bottom: 0.75rem; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; row-gap: 1rem; }
+    .hero-logo { grid-column: 2 / span 10; }
+    .hero-texte { grid-column: 1 / -1; }
+    .trait-figure { grid-column: 1 / -1; position: sticky; top: var(--header-h); z-index: 1; background: var(--ivoire); }
+    .trait-sticky { position: static; padding: 0.75rem 15%; }
+    .trait-texte { grid-column: 1 / -1; }
+    .trait-titre { margin-bottom: 4rem; }
+    .etape { min-height: 40vh; }
+    .index-ligne { grid-template-columns: 4.5rem 1fr 1.5rem; }
+    .index-resume { grid-column: 2; grid-row: 2; }
+    .index-fleche { grid-row: 1; grid-column: 3; }
+    .une-texte, .une-visuel { grid-column: 1 / -1; }
+    .une-meta { grid-template-columns: 1fr; }
+    .rapide-titre, .rapide-col { grid-column: 1 / -1; }
+  }
+</style>

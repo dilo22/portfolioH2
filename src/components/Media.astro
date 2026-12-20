@@ -1,0 +1,32 @@
+---
+/**
+ * Affiche un média de src/assets, optimisé (WebP, tailles multiples, lazy).
+ * Sans `src` : un emplacement réservé, décrivant la photo attendue.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { MediaSlot } from "../data/types";
+import { site } from "../data/site";
+interface Props { m: MediaSlot; sizes?: string; eager?: boolean; class?: string; ratio?: string; zoom?: boolean }
+const { m, sizes = "(min-width: 1000px) 50vw, 100vw", eager = false, class: cls, ratio, zoom = false } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.{jpg,jpeg,png,webp}");
+const loader = m.src ? all[`/src/assets/${m.src}`] : undefined;
+if (m.src && !loader) throw new Error(`Média introuvable : src/assets/${m.src}`);
+const img = loader ? (await loader()).default : null;
+---
+{img ? (
+  <figure class:list={["media", cls]}>
+    {zoom ? (
+      <a href={img.src} class="media-zoom" aria-label={`${m.alt} — ouvrir en grand format`}>
+        <Image src={img} alt={m.alt} widths={[480, 800, 1200].filter((w) => w <= img.width)} sizes={sizes} format="webp" quality={80} loading={eager ? "eager" : "lazy"} decoding="async" />
+      </a>
+    ) : (
+      <Image src={img} alt={m.alt} widths={[480, 800, 1200, 1600].filter((w) => w <= img.width)} sizes={sizes} format="webp" quality={80} loading={eager ? "eager" : "lazy"} decoding="async" style={ratio ? `aspect-ratio:${ratio};object-fit:cover` : undefined} />
+    )}
+    {m.legende && <figcaption>{m.legende}</figcaption>}
+  </figure>
+) : site.showDrafts ? (
+  <figure class:list={["media media-vide", cls]} style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+    <figcaption><span class="mono">Photographie à fournir</span><br />{m.attendu ?? m.alt}</figcaption>
+  </figure>
+) : null}
