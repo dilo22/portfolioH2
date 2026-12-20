@@ -2,6 +2,6 @@
 import type { Who } from "../data/types";
 interface Props { who: Who }
 const { who } = Astro.props;
-const label = { moi: "Ma contribution", equipe: "Travail collectif", partage: "Co-construit" }[who];
+const label = { moi: "Moi", equipe: "Nous", partage: "Co-construit" }[who];
 ---
 <span class="qui" data-who={who}>{label}</span>

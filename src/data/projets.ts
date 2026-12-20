@@ -65,7 +65,6 @@ const on: Projet = {
   cadre: "L3 Information-Communication, Ingémédia · Agence étudiante Com'Osé (groupe 5) · Commande du Conseil de développement de la Métropole TPM",
   role: "Direction de projet",
   tags: ["Inclusion numérique", "Pilotage de projet", "Diagnostic territorial", "Design de service", "Sites web", "Partenariats"],
-  couleur: "#1E22AA",
   resume:
     "Un dispositif d'inclusion numérique pour les habitants de la Métropole Toulon Provence Méditerranée en situation de précarité économique : collecter et redistribuer du matériel, accompagner en petits groupes, rendre autonome grâce à des tutoriels locaux.",
   liens: [
