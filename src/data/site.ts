@@ -15,7 +15,7 @@ export const site = {
   description:
     "H² — portfolio de HIBA Hedil : licence d'informatique, L3 Information-Communication à Ingémédia (Université de Toulon). Direction de projet, développement, création graphique, scène, scoutisme et engagement associatif.",
   /** Passez à false avant la mise en ligne pour masquer toutes les notes « À compléter ». */
-  showDrafts: true,
+  showDrafts: false,
 };
 
 export const contact = {
@@ -25,7 +25,7 @@ export const contact = {
   showPhone: true,
   ville: "Toulon",
   /** Déposez le PDF dans public/cv/ puis renseignez le chemin. */
-  cv: null as string | null,
+  cv: "/cv/CV-Hedil-HIBA.pdf",
   cvTodo: todo("Déposer le CV (PDF) dans public/cv/ et renseigner contact.cv"),
 };
 
