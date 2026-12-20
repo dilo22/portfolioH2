@@ -6,7 +6,7 @@ const annee = new Date().getFullYear();
 <footer class="site-footer inverse">
   <div class="cadre grille pied">
     <div class="pied-sig">
-      <p class="display pied-titre">La créativité<br />à la puissance <span class="h-v">H</span>.</p>
+      <p class="display pied-titre">Pour me connaître, il faut y regarder de plus <em>près</em></p>
       <a class="lien-fleche" href={`mailto:${contact.email}`}>{contact.email}</a>
     </div>
     <nav class="pied-nav" aria-label="Plan du site">
@@ -21,6 +21,7 @@ const annee = new Date().getFullYear();
       <p class="mono texte-2">Ailleurs</p>
       <ul>
         {liens.filter((l) => l.href).map((l) => <li><a href={l.href!} rel="me noopener">{l.label}</a></li>)}
+        <li><a href="/references/">Références et secrets du site</a></li>
         <li><a href="/accessibilite/">Accessibilité</a></li>
       </ul>
     </div>

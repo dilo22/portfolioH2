@@ -9,10 +9,11 @@ export const site = {
   author: "HIBA Hedil",
   url: "https://h2.dilo.homes",
   locale: "fr_FR",
-  signature: "La créativité à la puissance H",
+  signature: "Pour me connaître, il faut y regarder de plus près",
   manifeste: "Je ne suis pas une somme de compétences. Je suis leur multiplication.",
+  final: "Maintenant, vous savez ce qui me relie",
   description:
-    "H² — portfolio de HIBA Hedil : étudiant en Information-Communication à Ingémédia (Université de Toulon), passé par l'informatique. Pilotage de projets numériques, conception, médiation, création.",
+    "H² — portfolio de HIBA Hedil : licence d'informatique, L3 Information-Communication à Ingémédia (Université de Toulon). Direction de projet, développement, création graphique, scène, scoutisme et engagement associatif.",
   /** Passez à false avant la mise en ligne pour masquer toutes les notes « À compléter ». */
   showDrafts: true,
 };
@@ -37,11 +38,11 @@ export const liens: Lien[] = [
 
 /** Navigation par puissances — libellés explicites obligatoires. */
 export const puissances = [
-  { exp: "⁰", key: "0", href: "/origines/", label: "Les origines", court: "Origines", resume: "Ce qui m'a construit avant les études : scoutisme, animation, scène, engagement." },
+  { exp: "⁰", key: "0", href: "/origines/", label: "Les origines", court: "Origines", resume: "Le cabinet de curiosités : six objets, six expériences qui m'ont construit." },
   { exp: "¹", key: "1", href: "/qui-suis-je/", label: "Qui suis-je ?", court: "Qui suis-je", resume: "Personnalité, parcours, manière de penser — et ce que je travaille encore." },
-  { exp: "²", key: "2", href: "/projets/", label: "De l'idée à l'action", court: "Projets", resume: "Trois sites web en ligne : La Balise, le site Projet ON et l'outil ON gère." },
-  { exp: "³", key: "3", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Projets de développement d'un côté, création graphique de l'autre." },
-  { exp: "∞", key: "inf", href: "/la-suite/", label: "La suite", court: "La suite", resume: "Ambitions, collaborations possibles, CV et contact." },
+  { exp: "²", key: "2", href: "/projets/", label: "Les projets", court: "Projets", resume: "La table de conception : le projet ON, que je dirige au sein de Com'Osé, et ses trois sites." },
+  { exp: "³", key: "3", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "L'atlas des quinze projets de développement, et la chambre noire de la création graphique." },
+  { exp: "∞", key: "inf", href: "/la-suite/", label: "La suite", court: "La suite", resume: "L'observatoire : le master CIMPN, les ambitions, et le contact." },
 ] as const;
 
 /** Les couples que H² multiplie (accueil). */

@@ -8,9 +8,9 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 const root = new URL("..", import.meta.url).pathname;
 const src = readFileSync(root + "src/lib/logo.ts", "utf8");
 const get = (n) => src.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
-const [liaison, hiba, hedil] = ["liaison", "hibaStem", "hedilStem"].map(get);
+const [vb, liaison, hiba, hedil] = ["LOGO_VIEWBOX", "liaison", "hibaStem", "hedilStem"].map(get);
 const font = (p) => "data:font/woff2;base64," + readFileSync(root + "node_modules/" + p).toString("base64");
-const logo = (c = "#171717", v = "#D93824") => `<svg viewBox="0 0 604 566"><path fill="${c}" d="${hiba}"/><path fill="${c}" d="${hedil}"/><path fill="${v}" d="${liaison}"/></svg>`;
+const logo = (c = "#171717", v = "#D93824") => `<svg viewBox="${vb}"><path fill="${c}" d="${hiba}"/><path fill="${c}" d="${hedil}"/><path fill="${v}" d="${liaison}"/></svg>`;
 const og = `<html><head><style>
 @font-face{font-family:B;src:url(${font("@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2")})}
 @font-face{font-family:B;font-style:italic;src:url(${font("@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2")})}
@@ -22,7 +22,7 @@ body{margin:0;width:1200px;height:630px;background:#F1EFE6;color:#171717;display
 h1{font-weight:400;font-size:86px;line-height:.95;margin:0 0 28px;letter-spacing:-.02em}h1 span{color:#D93824}
 p{font-size:30px;margin:0;line-height:1.2}
 .b{position:absolute;left:0;right:0;bottom:0;height:14px;background:#171717}
-</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — HIBA Hedil</div><h1>La créativité à la puissance <span>H</span>.</h1><p><i>Je ne suis pas une somme de compétences. Je suis leur multiplication.</i></p></div><div class="b"></div></body></html>`;
+</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — portfolio</div><h1>HIBA Hedil</h1><p><i>« Pour me connaître, il faut y regarder de plus <span style="color:#C1301D">près</span> »</i></p></div><div class="b"></div></body></html>`;
 const icon = (s) => `<html><body style="margin:0;width:${s}px;height:${s}px;background:#F1EFE6;display:grid;place-items:center"><div style="width:${s * 0.72}px">${logo()}</div></body></html>`;
 const b = await chromium.launch();
 const shot = async (html, w, h, out) => {

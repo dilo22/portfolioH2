@@ -1,0 +1,7 @@
+---
+/** Note de marge : un exposant discret qui renvoie à /references/. */
+import { ref } from "../data/references";
+interface Props { id: string }
+const r = ref(Astro.props.id);
+---
+<sup class="ref"><a href={`/references/#${r.id}`} data-note={`${r.auteur} — ${r.concept}`}><span class="sr-only">Référence </span>{r.n}<span class="sr-only"> : {r.auteur}, {r.concept}</span></a></sup>

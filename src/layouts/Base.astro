@@ -55,10 +55,16 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="H² — La créativité à la puissance H. HIBA Hedil." />
+    <meta property="og:image:alt" content="H² — HIBA Hedil. Pour me connaître, il faut y regarder de plus près." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement; d.classList.add("js");
+        var m = null; try { m = localStorage.getItem("h2-mouvement"); } catch (e) {}
+        d.dataset.mouvement = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduit" : "plein");
+      })();
+    </script>
   </head>
   <body class={classe}>
     <a class="skip" href="#contenu">Aller au contenu</a>
@@ -67,15 +73,5 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
-    <script>
-      // Révélation douce, sans jamais masquer le contenu si JS ou l'observateur manque.
-      const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); }
-        }, { rootMargin: "0px 0px -8% 0px" });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach((el) => el.classList.add("vu"));
-    </script>
   </body>
 </html>
