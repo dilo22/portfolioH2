@@ -3,7 +3,7 @@
 ## Plan du site
 
 ```
-/                          Le monde de H² — 7 chapitres + révélation finale
+/                          Le monde de H² — paysage, 7 étapes chronologiques + révélation finale
 /origines/                 H⁰ Cabinet de curiosités : 6 objets, 6 fiches d'inventaire, photos réelles
 /qui-suis-je/              H¹ Portrait multiple (7 silhouettes superposées), parcours, méthode
 /projets/                  H² Table de conception (+ mode index, #index)
@@ -46,7 +46,9 @@ docs/              cette documentation
 ## Le monde de l'accueil
 
 - Cinq plans SVG superposés en 3D CSS (`.plan[data-plan=0..4]`) partagent un même `viewBox` caméra.
-- La caméra suit des points de vue (`src/lib/monde/poi.ts`) ; les transitions utilisent le zoom optimal de van Wijk & Nuij (2003).
+- La caméra suit des points de vue (`src/lib/monde/poi.ts`) ; les transitions utilisent le zoom optimal de van Wijk & Nuij (2003), et la caméra affichée rejoint sa cible avec un amortissement (zoom en échelle logarithmique) pour lisser la molette.
+- `poi.ts` définit aussi les stations et le sentier (sol → scène → échelle → tablier → « ² ») ; `monde.ts` redessine la part parcourue et place le marcheur.
+- `src/lib/monde/salut.ts` : le salut scout vectorisé depuis `src/assets/logo/salut-source.png` (dessin fourni).
 - Niveaux de détail : variables CSS `--lod-*` calculées selon la largeur visible ; classe `.profond` quand on est très près.
 - Sans JavaScript ou avec mouvement réduit : les chapitres restent lisibles en texte, dans l'ordre.
 

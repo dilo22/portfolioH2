@@ -1,11 +1,15 @@
-/** Les séquences de l'accueil (« Le monde de H² »). Partagées par la carte du menu et la page. */
+/**
+ * Les étapes de l'accueil (« Le monde de H² »), dans l'ordre réel du parcours.
+ * Partagées par la carte du menu et la page.
+ */
 export const chapitres = [
   { id: "paysage", n: "0", titre: "Le paysage", fil: "un sentier" },
-  { id: "plus-court-chemin", n: "1", titre: "Le plus court chemin", fil: "une arête de graphe" },
-  { id: "entre-les-lignes", n: "2", titre: "Entre les lignes", fil: "une liaison entre deux personnes, puis une onde" },
-  { id: "autre-cote-du-decor", n: "3", titre: "De l'autre côté du décor", fil: "une guinde de théâtre" },
-  { id: "faire-des-liens", n: "4", titre: "Faire des liens", fil: "un nœud" },
-  { id: "autre-cote-de-la-table", n: "5", titre: "De l'autre côté de la table", fil: "un geste qui circule" },
-  { id: "carnet", n: "6", titre: "Le carnet de préparation", fil: "une ligne manuscrite, puis une dépendance entre deux tâches" },
-  { id: "revelation", n: "∞", titre: "Ce qui me relie", fil: "la traverse du logo H²" },
+  { id: "scoutisme", n: "1", titre: "Faire des liens", fil: "un nœud" },
+  { id: "organisations", n: "2", titre: "De l'autre côté de la table", fil: "un geste qui circule" },
+  { id: "animation", n: "3", titre: "Le premier métier", fil: "le fil des ballons" },
+  { id: "poesie", n: "4", titre: "À voix haute", fil: "le câble du micro" },
+  { id: "theatre", n: "5", titre: "De l'autre côté du décor", fil: "une guinde de théâtre" },
+  { id: "informatique", n: "6", titre: "Le plus court chemin", fil: "une arête de graphe" },
+  { id: "communication", n: "7", titre: "Entre les lignes", fil: "la voix entre deux personnes" },
+  { id: "revelation", n: "∞", titre: "Ce qui me relie", fil: "la liaison du logo H²" },
 ] as const;

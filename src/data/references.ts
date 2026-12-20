@@ -49,7 +49,7 @@ const refs: Omit<Reference, "n">[] = [
     nature: "fait",
     explication: "En 1736, Euler montre qu'on ne peut pas traverser les sept ponts de Königsberg une seule fois chacun : c'est l'acte de naissance de la théorie des graphes. Sa formule des polyèdres, V − E + F = 2, vaut aussi pour tout graphe planaire connexe.",
     source: "L. Euler, « Solutio problematis ad geometriam situs pertinentis », Commentarii academiae scientiarum Petropolitanae, t. 8, 1741 (présenté en 1736) ; « Elementa doctrinae solidorum », Novi Commentarii, t. 4, 1758.",
-    ou: "Accueil : le pont du paysage, et l'annotation de la toile d'araignée.",
+    ou: "Accueil : le pont du paysage, sous lequel pendent les onze projets reliés par leurs points communs.",
     pourquoi: "La théorie des graphes commence par un pont. Le paysage de l'accueil aussi.",
   },
   {
@@ -109,7 +109,7 @@ const refs: Omit<Reference, "n">[] = [
     nature: "citation",
     explication: "Premier axiome de la communication : tout comportement, même le silence, a valeur de message. Formule de la traduction française usuelle.",
     source: "P. Watzlawick, J. H. Beavin, D. D. Jackson, Pragmatics of Human Communication, Norton, 1967 ; trad. fr. Une logique de la communication, Seuil, 1972.",
-    ou: "Accueil, séquence communication, lorsque les deux profils sont à distance maximale.",
+    ou: "Accueil, séquence « Entre les lignes », à distance publique.",
     pourquoi: "Même à distance publique, quelque chose passe encore.",
   },
   {
@@ -129,7 +129,7 @@ const refs: Omit<Reference, "n">[] = [
     nature: "fait",
     explication: "Superstition répandue dans le théâtre français : le mot « corde » ne se prononce pas sur scène. On parle de guindes, de fils, de drisses ou de commandes. L'origine la plus souvent avancée renvoie aux marins qui manœuvraient autrefois les décors.",
     source: "Superstition documentée dans les ouvrages et lexiques du spectacle vivant ; origine non établie avec certitude.",
-    ou: "Accueil, « De l'autre côté du décor » : le mot n'y apparaît jamais.",
+    ou: "Accueil, « De l'autre côté du décor » : l'échelle qui monte de la scène au pont, et le mot qui n'y apparaît jamais.",
     pourquoi: "Le fil rouge y devient une guinde. Je respecte les usages du plateau.",
   },
   {
@@ -183,23 +183,13 @@ const refs: Omit<Reference, "n">[] = [
     pourquoi: "Même la caméra prend le plus court chemin.",
   },
   {
-    id: "gantt",
-    auteur: "Henry L. Gantt",
-    concept: "Le diagramme de Gantt",
-    nature: "fait",
-    explication: "Représentation des tâches d'un projet sur une échelle de temps, mise au point par Henry L. Gantt dans les années 1910.",
-    source: "W. Clark, The Gantt Chart: A Working Tool of Management, Ronald Press, 1922.",
-    ou: "Accueil, « Le carnet de préparation » : une frise des jalons réels du projet ON.",
-    pourquoi: "La frise ne montre que des dates attestées. Ce n'est pas le planning interne de l'équipe, qui reste à documenter.",
-  },
-  {
     id: "salut",
     auteur: "Scoutisme",
     concept: "Le salut scout",
     nature: "personnel",
-    explication: "Le salut et ses significations propres à mon mouvement scout tunisien seront présentés uniquement après validation des informations.",
+    explication: "Le geste du salut est gravé sur le poteau du camp, d'après un dessin que j'ai fourni. Ses significations propres à mon mouvement scout tunisien seront présentées uniquement après validation des informations.",
     source: "À valider avec mon mouvement.",
-    ou: "Accueil, « Faire des liens ».",
+    ou: "Accueil, « Faire des liens » : le poteau gravé, à côté du feu de camp.",
     pourquoi: "Je ne veux pas décrire un symbole à partir d'une source générique.",
   },
 ];

@@ -1,27 +1,28 @@
 ---
 /** Étude interactive du monogramme H² : chaque calque se lit séparément. */
-import { LOGO_VIEWBOX, hibaStem, hedilStem, liaison, etoilesExposant } from "../lib/logo";
+import { LOGO_VIEWBOX, hibaStem, hedilTete, hedilPied, liaison, axeTraverse, axeDeux } from "../lib/logo";
+const trajet = [...axeTraverse.map(([x, y]) => [x, y]), ...axeDeux].filter((_, i) => i % 6 === 0);
 import Ref from "./Ref.astro";
 const calques = [
-  { id: "profils", label: "Les deux profils", texte: "Le bord intérieur de chaque fût dessine un visage, entre y 376 et y 600. Les deux profils se regardent : HIBA à gauche, Hedil à droite." },
-  { id: "liaison", label: "La liaison", texte: "Un seul trait part du pied du fût gauche (x 437), monte en traversant la lettre et devient l'exposant. Il est le seul élément en vermillon." },
-  { id: "coupe", label: "La coupe", texte: "Le fût droit est entaillé là où la liaison le traverse : c'est cette coupe qui crée l'entrelacs, le trait passe à travers la lettre au lieu de s'y poser." },
-  { id: "mesures", label: "Les proportions", texte: "Fûts de 79 unités de large, empattements de 224, hauteur 570 du sommet des fûts au sol : les cotes sont celles du fichier vectoriel." },
+  { id: "profils", label: "Les deux profils", texte: "Le bord intérieur de chaque fût dessine un visage, entre y 376 et y 628. Les deux profils se regardent : HIBA à gauche, Hedil à droite." },
+  { id: "liaison", label: "La liaison", texte: "Le trait naît du fût gauche comme une branche (x 433, y 676), traverse la lettre et devient la « ² » d'un seul tenant : le pied du 2 est la fin du trait. Il est le seul élément en vermillon." },
+  { id: "coupe", label: "La coupe", texte: "En passant, la liaison sépare la tête du fût droit de son pied : le profil B repose sur le trait. Ce qui relie est aussi ce qui porte." },
+  { id: "mesures", label: "Les proportions", texte: "Fûts de 76 unités de large, empattements de 225, hauteur 570 du sommet des fûts au sol : les cotes sont celles du fichier vectoriel." },
 ];
 ---
 <figure class="etude-logo" data-etude>
   <svg viewBox={LOGO_VIEWBOX} role="img" aria-labelledby="t-etude">
     <title id="t-etude">Le monogramme H², avec ses calques de lecture</title>
     <g class="c-mesures">
-      <path d="M358 300V960M437 300V960M698 300V960M778 300V960M282 376H1034M282 946H1034M282 600H900" />
-      <text x="360" y="296">x 358</text><text x="439" y="296">437</text><text x="700" y="296">698</text><text x="780" y="296">778</text>
-      <text x="286" y="372">y 376</text><text x="286" y="942">y 946</text><text x="286" y="596">y 600</text>
+      <path d="M358 300V960M433 300V960M703 300V960M778 300V960M282 376H1034M282 946H1034M282 628H900" />
+      <text x="360" y="296">x 358</text><text x="435" y="296">433</text><text x="705" y="296">703</text><text x="780" y="296">778</text>
+      <text x="286" y="372">y 376</text><text x="286" y="942">y 946</text><text x="286" y="624">y 628</text>
     </g>
-    <path d={hibaStem} class="fut" /><path d={hedilStem} class="fut" />
+    <path d={hibaStem} class="fut" /><path d={hedilTete} class="fut tete" /><path d={hedilPied} class="fut" />
     <g class="c-profils"><circle cx="470" cy="470" r="70" /><circle cx="668" cy="470" r="70" /><path d="M470 470H668" /><text x="440" y="362">profil A</text><text x="636" y="362">profil B</text></g>
-    <g class="c-coupe"><circle cx="740" cy="585" r="34" /><path d="M772 600l60 40" /><text x="836" y="650">coupe</text></g>
+    <g class="c-coupe"><circle cx="738" cy="600" r="40" /><path d="M776 614l56 36" /><text x="836" y="660">coupe</text></g>
     <path d={liaison} class="liaison" />
-    <g class="c-liaison"><circle cx="437" cy="698" r="10" /><text x="452" y="730">départ x 437</text>{etoilesExposant.map(([x, y]) => <circle cx={x} cy={y} r="3" class="pt" />)}</g>
+    <g class="c-liaison"><circle cx="434" cy="680" r="10" /><text x="448" y="720">départ x 433</text>{trajet.map(([x, y]) => <circle cx={x} cy={y} r="3" class="pt" />)}</g>
   </svg>
   <figcaption>
     <p class="mono">Étude — le monogramme H²<Ref id="h2" /></p>
@@ -52,6 +53,8 @@ const calques = [
   .fut { fill: #F1EFE6; }
   .liaison { fill: #D93824; }
   :global(.voir-liaison) .liaison { fill: #E8452F; }
+  .tete { transition: transform 0.6s var(--ease); }
+  :global(.voir-coupe) .tete { transform: translate(-6px, -14px); }
   .c-mesures, .c-profils, .c-coupe, .c-liaison { opacity: 0; transition: opacity 0.4s; fill: none; stroke: #CFCBC0; stroke-width: 1; }
   .c-mesures path { stroke-dasharray: 3 6; stroke: #77736a; }
   text { font: 13px var(--f-mono); fill: #CFCBC0; stroke: none; }

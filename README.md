@@ -17,7 +17,7 @@ Projet indépendant de dilo.homes, qui n'est ni modifié ni remplacé. Déploiem
 
 Le logo H² cache deux profils dans ses fûts. Le site applique la même règle, sur trois niveaux de lecture : **Comprendre** (l'essentiel, en une minute), **Explorer** (le monde, la table, l'atlas), **Déchiffrer** (notes de marge et références cachées, toutes listées sur `/references/`).
 
-L'accueil est un seul paysage gravé, parcouru par une caméra en sept chapitres. Un fil vermillon change de nature à chaque chapitre : sentier, arête de graphe, onde, guinde, nœud, geste, ligne de carnet. Il redevient à la fin la traverse du logo : « Maintenant, vous savez ce qui me relie ».
+L'accueil est un seul paysage gravé, parcouru par une caméra le long d'un sentier vermillon, dans l'ordre réel du parcours : scoutisme, organisations, animation, poésie, théâtre, licence d'informatique, licence d'information-communication. Le sentier finit dans la « ² » ; au dernier chapitre, le logo entier apparaît et reste : « Maintenant, vous savez ce qui me relie ».
 
 ## Documentation
 

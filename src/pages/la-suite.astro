@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Draft from "../components/Draft.astro";
 import T from "../components/T.astro";
 import { contact, liens } from "../data/site";
+import { LOGO_BOX, hibaStem, hedilTete, hedilPied, liaison } from "../lib/logo";
 /** Fond étoilé : positions fixes (aucun hasard au rendu). */
 let graine = 7;
 const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
@@ -15,6 +16,26 @@ const astres = [
   { x: 520, y: 250, r: 3.5, label: "Peut-être le vôtre", href: "#contact", aria: "Étoile inconnue : peut-être votre projet — aller au contact", inconnu: true, ax: 0, ay: 28, anchor: "middle" },
 ];
 const constellation = "M180 120L300 70L390 160L270 230L180 120";
+const infos: Record<string, string> = {
+  "Master CIMPN": "La prochaine étape : Communication, Innovation et Management des projets numériques, à Ingémédia.",
+  "Piloter": "Coordonner une équipe, un budget, des partenaires et un calendrier.",
+  "Innover là où le numérique exclut": "Médiation, inclusion, culture, services publics : un numérique qui n'oublie personne.",
+  "Relier les métiers": "Parler les deux langues, informatique et communication, pour faire dialoguer les équipes.",
+  "Peut-être le vôtre": "Une étoile sans nom : votre projet, votre équipe, votre structure. Cliquez pour m'écrire.",
+};
+/* La lunette pivote autour de ce point ; les coordonnées affichées sont celles de la planche dessinée. */
+const PIVOT = { x: 104, y: 372 };
+const coord = (x: number, y: number) => {
+  const alt = Math.round((Math.atan2(PIVOT.y - y, x - PIVOT.x) * 180) / Math.PI);
+  const az = Math.round(90 + ((x - 320) / 320) * 90);
+  return { alt, az };
+};
+/* Grille céleste : almucantars (cercles d'égale hauteur) et verticaux, centrés sous l'horizon */
+const grille = [120, 200, 280, 360].map((r) => `M${320 - r} 420A${r} ${r} 0 0 1 ${320 + r} 420`).join("")
+  + [-60, -30, 0, 30, 60].map((a) => { const t = ((a - 90) * Math.PI) / 180; return `M320 420L${(320 + Math.cos(t) * 380).toFixed(1)} ${(420 + Math.sin(t) * 380).toFixed(1)}`; }).join("");
+/* Silhouette de H² posée sur l'horizon */
+const echelle = 0.1;
+const silX = 470, silY = 388 - LOGO_BOX.h * echelle;
 const horizons = [
   { t: "Piloter des projets numériques", d: "Coordonner une équipe, un budget, des partenaires et un calendrier pour qu'une idée tienne dans le réel." },
   { t: "Innover là où le numérique exclut", d: "Concevoir des dispositifs qui rendent le numérique accessible : médiation, inclusion, culture, services publics." },
@@ -32,19 +53,32 @@ const horizons = [
       <svg class="ciel" viewBox="0 0 640 420" role="group" aria-label="Carte du ciel : quatre ambitions et une étoile inconnue">
         <g class="fond" aria-hidden="true">
           {etoilesFond.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
-          <path d="M40 380 Q320 300 600 380" class="horizon" />
-          <path d="M70 402l46 -42l10 8l-44 40ZM104 372l-18 34M104 372l20 34M98 362l8 -8" class="lunette" />
-          <text x="132" y="400" class="cote">lunette — 21 h, plein sud</text>
+        </g>
+        <path d={grille} class="grille" aria-hidden="true" />
+        <g aria-hidden="true">
+          <g transform={`translate(${silX} ${silY}) scale(${echelle}) translate(${-LOGO_BOX.x} ${-LOGO_BOX.y})`} class="silhouette">
+            <path d={hibaStem} /><path d={hedilTete} /><path d={hedilPied} /><path d={liaison} class="sil-liaison" />
+          </g>
+          <path d="M0 388 Q320 360 640 388 L640 420 L0 420Z" class="sol-nuit" />
+          <path d="M0 388 Q320 360 640 388" class="horizon" />
+          <g class="lunette" data-lunette style={`transform-origin:${PIVOT.x}px ${PIVOT.y}px`}>
+            <path d={`M${PIVOT.x - 10} ${PIVOT.y - 4}h58v8h-58ZM${PIVOT.x + 48} ${PIVOT.y - 5.5}h8v11h-8Z`} class="tube" />
+          </g>
+          <path d={`M${PIVOT.x} ${PIVOT.y}l-18 30M${PIVOT.x} ${PIVOT.y}l18 30M${PIVOT.x} ${PIVOT.y}v30`} class="pied" />
+          <circle cx={PIVOT.x} cy={PIVOT.y} r="2.4" class="pivot" />
+          <text x={PIVOT.x + 30} y="412" class="cote" data-lecture>lunette — en attente d'une étoile</text>
         </g>
         <path d={constellation} class="trait-c" aria-hidden="true" />
         {astres.map((e) => (
-          <a href={e.href} class:list={["astre", { inconnu: e.inconnu }]} aria-label={e.aria}>
+          <a href={e.href} class:list={["astre", { inconnu: e.inconnu }]} aria-label={e.aria} data-x={e.x} data-y={e.y} data-alt={coord(e.x, e.y).alt} data-az={coord(e.x, e.y).az} data-info={infos[e.label]} data-nom={e.label}>
             {e.inconnu ? <circle cx={e.x} cy={e.y} r="9" class="halo-c" /> : null}
             <path d={`M${e.x} ${e.y - e.r * 2.4}L${e.x + e.r * 0.5} ${e.y - e.r * 0.5}L${e.x + e.r * 2.4} ${e.y}L${e.x + e.r * 0.5} ${e.y + e.r * 0.5}L${e.x} ${e.y + e.r * 2.4}L${e.x - e.r * 0.5} ${e.y + e.r * 0.5}L${e.x - e.r * 2.4} ${e.y}L${e.x - e.r * 0.5} ${e.y - e.r * 0.5}Z`} class="branches" />
             <text x={e.x + (e.ax ?? 12)} y={e.y + (e.ay ?? 4)} text-anchor={e.anchor ?? "start"}>{e.label}</text>
           </a>
         ))}
       </svg>
+      <p class="obs-info" data-info-sortie aria-live="polite">Survolez ou parcourez les étoiles au clavier : la lunette les vise.</p>
+      <p class="obs-note mono">Coordonnées de la planche dessinée, pas du ciel réel.</p>
     </div>
   </section>
 
@@ -111,6 +145,22 @@ const horizons = [
 </Base>
 
 <script>
+  /* La lunette vise l'étoile survolée ou atteinte au clavier */
+  const lunette = document.querySelector<SVGGElement>("[data-lunette]");
+  const lecture = document.querySelector<SVGTextElement>("[data-lecture]");
+  const infoSortie = document.querySelector<HTMLElement>("[data-info-sortie]");
+  const viser = (a: SVGAElement) => {
+    const alt = Number(a.dataset.alt), az = Number(a.dataset.az);
+    lunette?.style.setProperty("transform", `rotate(${-alt}deg)`);
+    if (lecture) lecture.textContent = `az ${az}° · alt ${alt}° — ${a.dataset.nom}`;
+    if (infoSortie) infoSortie.textContent = a.dataset.info || "";
+    document.querySelectorAll(".astre.vise").forEach((x) => x.classList.remove("vise"));
+    a.classList.add("vise");
+  };
+  document.querySelectorAll<SVGAElement>(".astre").forEach((a) => {
+    a.addEventListener("pointerenter", () => viser(a));
+    a.addEventListener("focus", () => viser(a));
+  });
   const b = document.querySelector<HTMLButtonElement>("[data-copier]");
   const st = document.querySelector<HTMLElement>("[data-copie-statut]");
   b?.addEventListener("click", async () => {
@@ -137,8 +187,25 @@ const horizons = [
   .obs-texte p:last-child { color: #CFCBC0; max-width: 40ch; }
   .ciel { width: 100%; height: auto; overflow: visible; }
   .fond circle { fill: #F1EFE6; opacity: 0.55; }
-  .horizon { fill: none; stroke: #5C5850; }
-  .lunette { fill: none; stroke: #8A857A; stroke-width: 1.4; }
+  .horizon { fill: none; stroke: #8A857A; }
+  .sol-nuit { fill: #171717; }
+  .grille { fill: none; stroke: #F1EFE6; stroke-opacity: 0.12; stroke-dasharray: 1 3; }
+  .silhouette path { fill: #2E2C28; }
+  .silhouette .sil-liaison { fill: #D93824; fill-opacity: 0.75; }
+  .lunette { transform: rotate(-30deg); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .tube { fill: #171717; stroke: #CFCBC0; stroke-width: 1.2; }
+  .pied { fill: none; stroke: #8A857A; stroke-width: 1.4; }
+  .pivot { fill: #CFCBC0; }
+  .astre.vise .branches { fill: #E8452F; }
+  .inconnu.vise .branches { fill: none; stroke-width: 2; }
+  .obs-info { grid-column: 2; min-height: 3em; color: #CFCBC0; margin: 0.5rem 0 0; font-family: var(--f-display); font-style: italic; font-size: var(--t-m); }
+  .obs-note { grid-column: 2; color: #8A857A; text-transform: none; letter-spacing: 0; margin: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mouvement="reduit"])) .fond { animation: derive-ciel 180s ease-in-out infinite alternate; transform-origin: 320px 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lunette { transition: none; } }
+  :global(html[data-mouvement="reduit"]) .lunette { transition: none; }
+  @keyframes derive-ciel { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
   .cote { font: 10px var(--f-mono); fill: #8A857A; }
   .trait-c { fill: none; stroke: #F1EFE6; stroke-opacity: 0.45; stroke-dasharray: 2 5; }
   .astre { text-decoration: none; }
@@ -152,7 +219,7 @@ const horizons = [
   .halo-c { fill: none; stroke: #E8452F; stroke-opacity: 0.5; stroke-dasharray: 1 4; animation: tourne 40s linear infinite; transform-origin: 520px 250px; }
   @keyframes tourne { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .halo-c { animation: none; } }
-  @media (max-width: 900px) { .obs-g { grid-template-columns: 1fr; } .astre text { font-size: 20px; } .obs-titre { min-height: 1.96em; } }
+  @media (max-width: 900px) { .obs-g { grid-template-columns: 1fr; } .obs-info, .obs-note { grid-column: 1; } .astre text { font-size: 20px; } .obs-titre { min-height: 1.96em; } }
   .horizons .grille { row-gap: 3rem; }
   .h-intro { grid-column: 1 / span 5; }
   .h-intro h2 { font-size: var(--t-xl); margin-bottom: 1.5rem; }

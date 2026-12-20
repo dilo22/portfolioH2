@@ -2,11 +2,6 @@ import { todo, type Txt } from "./types";
 
 /** H¹ — Qui suis-je ? Sources : mini-portfolio de compétences (2026). */
 
-export const intro = {
-  phrase: "J'ai passé six ans dans l'ombre, sans pouvoir vraiment exprimer ce que je sais faire. Aujourd'hui, c'est mon moment de briller… alors excusez-moi si je déborde un peu du cadre !",
-  source: "Mini-portfolio de compétences, 2026",
-};
-
 export const parcours: { quand: Txt; quoi: string; ou?: Txt; note?: string }[] = [
   { quand: "Enfance", quoi: "Scoutisme", note: "Jusqu'au rôle de guide." },
   { quand: "18 ans", quoi: "Premier métier : animateur", note: "L'animation devient une compétence professionnelle." },
@@ -16,7 +11,7 @@ export const parcours: { quand: Txt; quoi: string; ou?: Txt; note?: string }[] =
 ];
 
 export const traits = [
-  { titre: "L'humour", texte: "L'humour occupe une place importante dans ma façon d'interagir — jusque dans un dossier de compétences évalué.", preuve: "« Promis, je n'ai pas pris la grosse tête, c'est juste le tableau qui est trop petit ! »" },
+  { titre: "L'humour", texte: "L'humour occupe une place importante dans ma façon d'interagir — jusque dans un dossier de compétences évalué." },
   { titre: "L'engagement", texte: "Quand je m'engage, je ne fais pas les choses à moitié : je donne de mon temps, de mon énergie et de mes idées.", preuve: "« Être présent, c'est bien. S'investir vraiment, c'est ce qui compte pour moi. »" },
   { titre: "L'entraide", texte: "Mes engagements associatifs m'ont donné le réflexe d'aider sans rien attendre en retour. Même au travail, je préfère refuser les pourboires : rendre service me fait déjà plaisir.", preuve: "Aider, c'est devenu un réflexe." },
   { titre: "Le sens du détail", texte: "Je prends le temps de soigner chaque détail pour réaliser un travail précis.", preuve: "Ce site : identité, mise en page et code, de A à Z." },

@@ -5,7 +5,7 @@ import PortraitMultiple from "../components/PortraitMultiple.astro";
 import T from "../components/T.astro";
 import Draft from "../components/Draft.astro";
 import Media from "../components/Media.astro";
-import { intro, parcours, traits, methode, innovation, forces, chantiers, objectifChantier } from "../data/profil";
+import { parcours, traits, methode, innovation, forces, chantiers, objectifChantier } from "../data/profil";
 ---
 <Base title="H¹ — Qui suis-je ?" description="Personnalité, parcours, valeurs, manière de penser et axes de progression de HIBA Hedil, étudiant en Information-Communication à Ingémédia.">
   <PageHead k="1" label="Qui suis-je ?" titre="Exigeant, drôle,<br /><em>en chantier</em>">
@@ -15,9 +15,10 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
   <!-- Ouverture -->
   <section class="ouverture section" aria-label="En une phrase">
     <div class="cadre grille">
-      <blockquote class="ouv-citation display">
-        <p>« {intro.phrase} »</p>
-      </blockquote>
+      <div class="ouv-citation">
+        <p class="display">Sept rôles, <em>un seul profil</em></p>
+        <p class="ouv-sous">Scout, animateur, comédien, bénévole, informaticien, communicant, chef de projet : ils se superposent dans la même silhouette, celle du logo. Choisissez-en un pour le faire ressortir.</p>
+      </div>
       <div class="ouv-portrait">
         <PortraitMultiple />
       </div>
@@ -51,7 +52,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
             <p class="mono texte-2">0{i + 1}</p>
             <h3 class="display">{t.titre}</h3>
             <p>{t.texte}</p>
-            <p class="trait-preuve">{t.preuve}</p>
+            {t.preuve && <p class="trait-preuve">{t.preuve}</p>}
           </article>
         ))}
       </div>
@@ -101,7 +102,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
       <div class="grille chantiers-g">
         <div class="chantiers-intro">
           <h2 id="chantiers-titre" class="display">Ce que je travaille</h2>
-          <p>Je ne me présente pas comme une personne parfaite. Mon défi cette année : être aussi exigeant avec ma façon de collaborer qu'avec le résultat.</p>
+          <p>Mon défi cette année : être aussi exigeant avec ma façon de collaborer qu'avec le résultat.</p>
         </div>
         <ol class="chantiers-liste">
           {chantiers.map((c, i) => (
@@ -122,8 +123,10 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
 
 <style>
   .ouverture .grille { align-items: center; row-gap: 2rem; }
-  .ouv-citation { grid-column: 1 / span 6; margin: 0; font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); line-height: 1.1; }
-  .ouv-citation p::first-letter { color: var(--vermillon); }
+  .ouv-citation { grid-column: 1 / span 6; margin: 0; }
+  .ouv-citation .display { font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); line-height: 1.1; margin-bottom: 1rem; }
+  .ouv-citation em { color: var(--accent-texte); }
+  .ouv-sous { color: var(--texte-2); max-width: 40ch; }
   .ouv-portrait { grid-column: 8 / span 5; }
 
   .frise { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 2rem; border-top: 1px solid var(--texte); }

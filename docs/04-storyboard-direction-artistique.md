@@ -1,17 +1,20 @@
 # 04 — Storyboard et direction artistique par scène
 
-Accueil : un seul monde continu, parcouru par une caméra. Un fil (vermillon, rare) change de nature à chaque chapitre ; c'est lui qui relie les scènes.
+Accueil : un seul monde continu, parcouru par une caméra le long d'un **sentier vermillon**. Les étapes sont posées dans l'ordre réel du parcours, sans saut : scoutisme → organisations → animation → poésie → théâtre → licence d'informatique → licence d'information-communication. Un petit marcheur avance sur le sentier ; la part parcourue est vermillon, le reste attend en pointillés.
 
-| # | Chapitre | Le fil devient | Ce qu'on voit | Ce qu'on peut déchiffrer |
+| # | Chapitre | Où sur le sentier | Ce qu'on voit | Ce qu'on peut déchiffrer |
 |---|---|---|---|---|
-| 0 | **Le paysage** | un sentier | Deux falaises (les fûts du H) sur une rivière, un pont (la liaison) qui monte vers une étoile (l'exposant). Gravure au trait | Les falaises portent les deux profils ; les cotes en marge sont les coordonnées du fichier vectoriel ; le pont renvoie à Euler |
-| 1 | **Le plus court chemin** | une arête de graphe | Une toile d'araignée dans la falaise devient le graphe des 15 projets ; le chemin le plus court est tracé | Calcul réel (Dijkstra) ; V − E + F = 2 ; Shannon et sa grandeur H |
-| 2 | **Entre les lignes** | une liaison entre deux personnes, puis une onde | Une goutte de rosée ; dedans, les deux profils. Leur distance varie | Les quatre distances de Hall ; kinésique ; fonctions de Jakobson ; « On ne peut pas ne pas communiquer » |
-| 3 | **De l'autre côté du décor** | une guinde de théâtre | Un théâtre dans la falaise : scène, puis coulisses | Goffman ; cour et jardin ; le mot « corde » n'apparaît jamais |
-| 4 | **Faire des liens** | un nœud | Un nœud plat (deux boucles entrelacées, dessus/dessous corrects), puis un campement | Matelotage ; salut scout **en attente de validation par le mouvement** |
-| 5 | **De l'autre côté de la table** | un geste qui circule | Une table vue d'en haut ; des mains qui donnent et reçoivent | Mauss : donner, recevoir, rendre |
-| 6 | **Le carnet de préparation** | une ligne manuscrite, puis une dépendance | Le carnet du projet ON : jalons réels en frise | Gantt ; seuls les jalons documentés sont affichés |
-| ∞ | **Ce qui me relie** | la traverse du logo H² | Recul total : le paysage redevient le logo | « Maintenant, vous savez ce qui me relie » |
+| 0 | **Le paysage** | vue d'ensemble | Tous les éléments à la fois, petits : falaises (les fûts du H), pont (la liaison qui devient la « ² »), camp, table, scène, échelle, projets sous le pont | Les cotes en marge sont les coordonnées du fichier vectoriel |
+| 1 | **Faire des liens** (scoutisme) | tout à gauche | Une tente ; un nœud plat sur son hauban ; le feu, la boussole, deux silhouettes ; un poteau gravé du salut (dessin fourni). La nuit tombe | Matelotage ; signification du salut **en attente de validation par le mouvement** |
+| 2 | **De l'autre côté de la table** (organisations) | au pied du fût gauche | Une table, deux mains, des colis | Mauss : donner, recevoir, rendre |
+| 3 | **Le premier métier** (animation) | sur la scène, entre les fûts | Un chapiteau rayé, des ballons, un nez rouge sur une malle | Appréciation BAFA citée telle quelle |
+| 4 | **À voix haute** (poésie) | même plateau | Un micro, un pupitre, un livre, une rosette | Premier prix (détails à compléter) |
+| 5 | **De l'autre côté du décor** (théâtre) | toute la scène | Les plans deviennent des châssis ; côté cour, une chaise dans la poursuite ; une échelle monte au pont | Goffman ; cour et jardin ; le mot « corde » n'apparaît jamais |
+| 6 | **Le plus court chemin** (informatique) | sur le pont | Sous le tablier, un diagramme en arcs : onze projets reliés par leurs vrais points communs ; Dijkstra en direct | Euler (Königsberg) ; Shannon et sa grandeur H |
+| 7 | **Entre les lignes** (communication) | en haut du pont | Les deux profils du logo ; la tête du fût droit, détachée par la liaison, glisse selon la distance choisie ; la voix devient une onde | Les quatre distances de Hall ; Jakobson ; Palo Alto ; le projet ON cité comme simple exemple |
+| ∞ | **Ce qui me relie** | dans la « ² » | Recul : le monogramme entier (deux fûts, tête, liaison, « ² ») reste affiché jusqu'à la fin de la page | « Maintenant, vous savez ce qui me relie » |
+
+Le chapitre « Le carnet de préparation » a été retiré : le projet ON reste mentionné comme exemple dans « Entre les lignes », avec un lien vers son étude.
 
 ## Direction artistique par scène
 
@@ -31,4 +34,4 @@ Accueil : un seul monde continu, parcouru par une caméra. Un fil (vermillon, ra
 | Fiche ON | scène / coulisses | bascule : ce qui est montré au public vs. comment c'est fait |
 | Laboratoire | atlas | graphe circulaire à cordes, formes par catégorie |
 | Graphisme | chambre noire | images qui se « révèlent » (négatif → positif) au défilement |
-| La suite | observatoire | ciel, constellation ; l'étoile vermillon « Peut-être le vôtre » mène au contact |
+| La suite | observatoire | ciel gravé avec grille céleste et silhouette de H² sur l'horizon ; la lunette vise l'étoile survolée ou atteinte au clavier et affiche ses coordonnées de planche ; l'étoile vermillon « Peut-être le vôtre » mène au contact |

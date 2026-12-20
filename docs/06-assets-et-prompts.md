@@ -1,5 +1,10 @@
 # 06 — Médias : inventaire, photographies, prompts
 
+## Dessins fournis
+
+- **Logo H²** (nouvelle liaison) : `src/assets/logo/h2-source.webp`, vectorisé par `scripts/vectorize-logo.py` → `src/lib/logo.ts`.
+- **Salut scout** : `src/assets/logo/salut-source.png`, dessin fourni par HIBA Hedil, vectorisé (potrace) → `src/lib/monde/salut.ts`. **À préciser** : auteur du dessin et droits de diffusion ; signification du geste à valider par le mouvement.
+
 ## Photographies du Drive (dossier fourni, 30 fichiers)
 
 Toutes ont été regardées une à une. Règle appliquée : **rien de publié qui montre un tiers identifiable**, a fortiori un enfant ou une personne en situation de handicap, sans autorisation écrite. Les métadonnées EXIF (dont GPS) ont été retirées des copies.

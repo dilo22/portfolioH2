@@ -24,22 +24,22 @@ Mesures prises le 20 décembre 2026 sur le build statique servi par `astro previ
 
 | Page | LCP 1440 | CLS 1440 | LCP 390 | CLS 390 | Transfert |
 |---|---|---|---|---|---|
-| / | 532 ms | 0,009 | 476 ms | 0,006 | 467 Ko |
+| / | 576 ms | 0,009 | 508 ms | 0,006 | 543 Ko |
 | /origines/ | 268 ms | 0,003 | 244 ms | 0,002 | 288 Ko |
 | /projets/ | 260 ms | 0,003 | 252 ms | 0,002 | 334 Ko |
-| /laboratoire/ | 260 ms | 0,080 | 248 ms | 0,014 | 287 Ko |
-| /la-suite/ | 236 ms | 0,006 | 232 ms | 0,029 | 279 Ko |
+| /laboratoire/ | 252 ms | 0,080 | 244 ms | 0,014 | 312 Ko |
+| /la-suite/ | 248 ms | 0,005 | 236 ms | 0,030 | 281 Ko |
 
 - Le serveur de prévisualisation ne compresse pas : en production (gzip/brotli), le transfert sera nettement inférieur.
 - Corrigé pendant la recette : décalage de mise en page de 0,142 sur `/la-suite/` en mobile (le titre passait à deux lignes au chargement de Fraunces) → hauteur réservée ; polices latines préchargées sur toutes les pages.
 
 ## Contrôles visuels (captures relues)
 
-Accueil (chapitres 0 à ∞, desktop et 390 × 844), table de conception (desktop et mobile), étude ON, fiche La Balise, atlas, démo Lambert, observatoire, chambre noire et étude du logo, portrait multiple, fiches Origines avec photos.
+Accueil, nouveau parcours chronologique (paysage, camp, nœud, salut, table, chapiteau, micro, théâtre, pont, visages, logo final ; desktop et 390 × 844), laboratoire (calcul automatique, liste affichée), observatoire (lunette qui vise), table de conception (desktop et mobile), étude ON, fiche La Balise, atlas, démo Lambert, observatoire, chambre noire et étude du logo, portrait multiple, fiches Origines avec photos.
 
 ## Problèmes restants
 
-1. **Poids du HTML de l'accueil** : 551 Ko non compressés (le monde est un SVG en ligne). Acceptable compressé, mais à surveiller ; piste : sortir les gravures en fichiers SVG externes mis en cache.
+1. **Poids du HTML de l'accueil** : 756 Ko non compressés (le monde est un SVG en ligne). Acceptable compressé, mais à surveiller ; piste : sortir les gravures en fichiers SVG externes mis en cache.
 2. **CLS de `/laboratoire/` en desktop** : 0,08, sous le seuil de 0,1 mais le plus élevé du site.
 3. **Contenus manquants** : nombreuses notes « À compléter » (voir `07-contenus-a-fournir.md`). `showDrafts` est encore à `true`.
 4. **Photos** : identité confirmée ; lieu et date encore à préciser (voir `06-assets-et-prompts.md`).
