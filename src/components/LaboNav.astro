@@ -1,0 +1,27 @@
+---
+import { devProjets } from "../data/dev";
+import { galeries, carnet } from "../data/graphisme";
+const path = Astro.url.pathname;
+const nbGraph = galeries.reduce((n, g) => n + g.pieces.length, 0) + 1;
+const onglets = [
+  { href: "/laboratoire/", label: "Développement", n: devProjets.length, actif: !path.startsWith("/laboratoire/graphisme") },
+  { href: "/laboratoire/graphisme/", label: "Création graphique", n: nbGraph, actif: path.startsWith("/laboratoire/graphisme") },
+];
+---
+<nav class="labo-nav" aria-label="Sections du laboratoire">
+  <div class="cadre labo-nav-in">
+    {onglets.map((o) => (
+      <a href={o.href} aria-current={o.actif ? "page" : undefined}>
+        <span class="display">{o.label}</span> <span class="mono">{o.n}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+<style>
+  .labo-nav { border-bottom: 1px solid var(--encre); background: var(--ivoire); position: sticky; top: var(--header-h); z-index: 20; }
+  .labo-nav-in { display: flex; gap: clamp(1.5rem, 4vw, 3rem); }
+  .labo-nav a { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 1rem 0 0.85rem; text-decoration: none; color: var(--texte-2); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .labo-nav a .display { font-size: var(--t-l); }
+  .labo-nav a:hover { color: var(--texte); }
+  .labo-nav a[aria-current="page"] { color: var(--texte); border-bottom-color: var(--vermillon); }
+</style>

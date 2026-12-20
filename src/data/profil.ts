@@ -11,7 +11,7 @@ export const parcours: { quand: Txt; quoi: string; ou?: Txt; note?: string }[] =
   { quand: "Enfance", quoi: "Scoutisme", note: "Jusqu'au rôle de guide." },
   { quand: "18 ans", quoi: "Premier métier : animateur", note: "L'animation devient une compétence professionnelle." },
   { quand: todo("Années"), quoi: "Licence en informatique", ou: todo("Établissement"), note: "Algorithmique, Pascal, Python, C, C++, web, bases de données, théorie des graphes, infographie, notions de cybersécurité." },
-  { quand: "2026", quoi: "L3 Information-Communication", ou: "Ingémédia, Université de Toulon", note: "Projet ON : direction de projet." },
+  { quand: "2026", quoi: "L3 Information-Communication", ou: "Ingémédia, Université de Toulon" },
   { quand: "Prochaine étape", quoi: "Master CIMPN", ou: "Ingémédia — Communication, Innovation et Management des projets numériques", note: "Candidature en cours." },
 ];
 
@@ -30,7 +30,7 @@ export const methode = [
 ];
 
 export const innovation =
-  "Pour moi, innover n'est pas ajouter de la technologie : c'est rendre une chose possible pour quelqu'un qui en était exclu. Le projet ON en est la forme la plus aboutie — le numérique y est un droit avant d'être un outil.";
+  "Pour moi, innover n'est pas ajouter de la technologie : c'est rendre une chose possible pour quelqu'un qui en était exclu. Le numérique doit être un droit avant d'être un outil.";
 
 export const forces = [
   "Capacité à fédérer et à encadrer",

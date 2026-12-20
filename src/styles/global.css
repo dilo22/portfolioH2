@@ -23,7 +23,7 @@
   --accent: var(--vermillon);
   --accent-texte: var(--vermillon-texte);
 
-  --f-display: "Bodoni Moda Variable", "Bodoni 72", "Didot", Georgia, serif;
+  --f-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --f-texte: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -31,9 +31,9 @@
   --gouttiere: clamp(0.75rem, 2vw, 1.5rem);
   --max: 1440px;
 
-  --t-xs: 0.75rem;
-  --t-s: 0.875rem;
-  --t-m: 1.0625rem;
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: 1.125rem;
   --t-l: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
   --t-xl: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem);
   --t-xxl: clamp(2.6rem, 1.2rem + 6vw, 7rem);
@@ -85,7 +85,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 a:hover { text-decoration-color: var(--accent); }
 button { font: inherit; color: inherit; }
 p { margin: 0 0 1em; text-wrap: pretty; }
-h1, h2, h3, h4 { margin: 0; font-weight: 400; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-weight: 420; text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; }
 figure { margin: 0; }
 abbr[title] { text-decoration: none; }
@@ -111,9 +111,9 @@ abbr[title] { text-decoration: none; }
 .skip:focus { top: 0.5rem; }
 
 /* ---------- Typographie ---------- */
-.display { font-family: var(--f-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.02em; font-optical-sizing: auto; }
+.display { font-family: var(--f-display); font-weight: 420; line-height: 0.98; letter-spacing: -0.015em; font-optical-sizing: auto; }
 .display em, .italique { font-style: italic; }
-.mono { font-family: var(--f-mono); font-size: var(--t-xs); letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.4; }
+.mono { font-family: var(--f-mono); font-size: var(--t-xs); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.45; font-weight: 500; }
 .mono-n { font-family: var(--f-mono); font-size: var(--t-s); }
 .etroit { font-stretch: 72%; font-variation-settings: "wdth" 72; }
 .large { font-stretch: 118%; font-variation-settings: "wdth" 118; }
@@ -122,6 +122,7 @@ abbr[title] { text-decoration: none; }
 .accent { color: var(--accent-texte); }
 .exp {
   font-family: var(--f-display);
+  font-weight: 500;
   font-size: 0.55em;
   vertical-align: 0.85em;
   line-height: 0;

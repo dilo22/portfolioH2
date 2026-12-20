@@ -1,0 +1,66 @@
+---
+/** Visionneuse unique pour toutes les galeries [data-galerie] de la page. */
+---
+<dialog class="vis" aria-label="Visionneuse d'images" data-vis>
+  <div class="vis-barre">
+    <p class="mono vis-compte" data-vis-compte></p>
+    <button type="button" class="vis-btn" data-vis-fermer>Fermer <span aria-hidden="true">×</span></button>
+  </div>
+  <figure class="vis-fig">
+    <img data-vis-img alt="" />
+    <figcaption class="mono" data-vis-legende></figcaption>
+  </figure>
+  <div class="vis-nav">
+    <button type="button" class="vis-btn" data-vis-prec><span aria-hidden="true">←</span> Précédente</button>
+    <button type="button" class="vis-btn" data-vis-suiv>Suivante <span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>("[data-vis]");
+  if (dlg && typeof dlg.showModal === "function") {
+    const img = dlg.querySelector<HTMLImageElement>("[data-vis-img]")!;
+    const leg = dlg.querySelector<HTMLElement>("[data-vis-legende]")!;
+    const cpt = dlg.querySelector<HTMLElement>("[data-vis-compte]")!;
+    let liens: HTMLAnchorElement[] = [];
+    let i = 0;
+    let retour: HTMLElement | null = null;
+    const montrer = (n: number) => {
+      i = (n + liens.length) % liens.length;
+      const a = liens[i];
+      img.src = a.href;
+      img.alt = a.dataset.alt ?? "";
+      leg.textContent = a.dataset.titre || a.dataset.alt || "";
+      cpt.textContent = `${i + 1} / ${liens.length}`;
+    };
+    document.querySelectorAll<HTMLElement>("[data-galerie]").forEach((g) => {
+      const ls = [...g.querySelectorAll<HTMLAnchorElement>("a[data-i]")];
+      ls.forEach((a, n) => a.addEventListener("click", (e) => {
+        e.preventDefault();
+        liens = ls; retour = a; montrer(n); dlg.showModal();
+      }));
+    });
+    dlg.querySelector("[data-vis-fermer]")!.addEventListener("click", () => dlg.close());
+    dlg.querySelector("[data-vis-prec]")!.addEventListener("click", () => montrer(i - 1));
+    dlg.querySelector("[data-vis-suiv]")!.addEventListener("click", () => montrer(i + 1));
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") montrer(i - 1);
+      if (e.key === "ArrowRight") montrer(i + 1);
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => retour?.focus());
+  }
+</script>
+
+<style>
+  .vis { width: min(96vw, 1400px); height: min(94vh, 1100px); max-width: none; max-height: none; padding: 0; border: 0; background: var(--encre); color: var(--ivoire); }
+  .vis[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .vis::backdrop { background: rgb(23 23 23 / 0.85); }
+  .vis-barre, .vis-nav { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; }
+  .vis-fig { min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; padding: 0 1rem; }
+  .vis-fig img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  .vis-fig figcaption { text-align: center; text-transform: none; color: #a8a398; }
+  .vis-btn { min-height: 44px; padding: 0.5rem 1rem; background: none; border: 1px solid #77736a; color: var(--ivoire); cursor: pointer; font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; }
+  .vis-btn:hover { background: var(--ivoire); color: var(--encre); }
+  .vis-compte { color: #a8a398; }
+</style>

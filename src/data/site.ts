@@ -39,8 +39,8 @@ export const liens: Lien[] = [
 export const puissances = [
   { exp: "⁰", key: "0", href: "/origines/", label: "Les origines", court: "Origines", resume: "Ce qui m'a construit avant les études : scoutisme, animation, scène, engagement." },
   { exp: "¹", key: "1", href: "/qui-suis-je/", label: "Qui suis-je ?", court: "Qui suis-je", resume: "Personnalité, parcours, manière de penser — et ce que je travaille encore." },
-  { exp: "²", key: "2", href: "/projets/", label: "De l'idée à l'action", court: "Projets", resume: "Études de cas : problématique, décisions, rôle, résultats, enseignements." },
-  { exp: "³", key: "3", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Code, applications, design graphique, prototypes, idées en cours." },
+  { exp: "²", key: "2", href: "/projets/", label: "De l'idée à l'action", court: "Projets", resume: "Trois sites web en ligne : La Balise, le site Projet ON et l'outil ON gère." },
+  { exp: "³", key: "3", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Projets de développement d'un côté, création graphique de l'autre." },
   { exp: "∞", key: "inf", href: "/la-suite/", label: "La suite", court: "La suite", resume: "Ambitions, collaborations possibles, CV et contact." },
 ] as const;
 

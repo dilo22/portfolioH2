@@ -56,7 +56,7 @@ export const objets: Objet[] = [
     ],
     competences: ["Encadrement", "Coordination", "Débrouillardise", "Autonomie", "Sens des responsabilités"],
     influence:
-      "Le pilotage de projet, je l'ai d'abord pratiqué sous une tente : un programme, un budget, des autorisations, un groupe à faire avancer ensemble. La direction de projet du dispositif ON prolonge directement ce rôle.",
+      "Le pilotage de projet, je l'ai d'abord pratiqué sous une tente : un programme, un budget, des autorisations, un groupe à faire avancer ensemble. Chaque projet de groupe que je coordonne aujourd'hui prolonge ce rôle.",
     medias: [
       { alt: "Photographie d'un campement scout", attendu: "Campement ou activité de groupe — sans enfants identifiables, ou avec autorisation écrite" },
       { alt: "Le foulard scout, photographié comme un objet de collection", attendu: "Photo du foulard seul, sur fond neutre" },
@@ -164,7 +164,7 @@ export const objets: Objet[] = [
     actions: [todo("Actions concrètes menées comme responsable")],
     competences: ["Mobilisation collective", "Solidarité", "Coordination", "Capacité à fédérer"],
     influence:
-      "Je sais ce que coûte le fait de demander de l'aide. C'est une conviction que j'ai portée dans le projet ON : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».",
+      "Je sais ce que coûte le fait de demander de l'aide. C'est une conviction que je garde dans chaque projet : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».",
     medias: [{ alt: "Préparation d'une distribution", attendu: "Photo de la préparation (cartons, équipe) — sans bénéficiaires identifiables" }],
   },
   {

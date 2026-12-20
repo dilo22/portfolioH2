@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import LaboNav from "../../components/LaboNav.astro";
+import Media from "../../components/Media.astro";
+import { devProjets, devCategories } from "../../data/dev";
+---
+<Base title="H³ — Le laboratoire : développement" description="Projets de développement de HIBA Hedil : applications web, outils, moteurs de rendu, jeux, compilation, algorithmique et cybersécurité. Code sur GitHub.">
+  <PageHead k="3" label="Le laboratoire" titre="Ce que je<br /><em>fabrique.</em>" inverse>
+    <p>Mes projets de développement, avec leur nature, leurs technologies et leur code — puis, dans l'onglet voisin, mes créations graphiques.</p>
+  </PageHead>
+  <LaboNav />
+
+  {devCategories.map((c) => {
+    const liste = devProjets.filter((p) => p.category === c.cat);
+    return liste.length > 0 && (
+      <section class="cat cadre" aria-labelledby={`cat-${c.cat}`}>
+        <div class="cat-tete">
+          <h2 id={`cat-${c.cat}`} class="display">{c.titre} <span class="mono">{liste.length}</span></h2>
+          <p class="texte-2">{c.intro}</p>
+        </div>
+        <ul class="cartes">
+          {liste.map((p) => (
+            <li class="carte">
+              <a class="carte-img" href={`/laboratoire/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                <Media m={{ src: p.imagePath, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />
+              </a>
+              <p class="mono carte-cat">{p.category}</p>
+              <h3 class="display carte-titre"><a href={`/laboratoire/${p.slug}/`}>{p.title}</a></h3>
+              <p class="carte-desc">{p.shortDescription}</p>
+              <ul class="tags" aria-label="Technologies et thèmes">{p.tags.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+              <p class="carte-actions">
+                <a class="bouton plein" href={`/laboratoire/${p.slug}/`}>Détails<span class="sr-only"> de {p.title}</span></a>
+                <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>
+                {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Démo<span class="sr-only"> de {p.title}</span></a>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .cat { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--filet); }
+  .cat-tete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid var(--encre); padding-bottom: 1rem; }
+  .cat-tete h2 { font-size: var(--t-xl); }
+  .cat-tete h2 .mono { color: var(--accent-texte); vertical-align: 0.6em; }
+  .cat-tete p { margin: 0; max-width: 46ch; }
+  .cartes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 3rem var(--gouttiere); }
+  .carte { display: flex; flex-direction: column; }
+  .carte-img { display: block; border: 1px solid var(--filet); overflow: hidden; }
+  .carte-img :global(img) { transition: transform 0.7s var(--ease); }
+  .carte:hover .carte-img :global(img) { transform: scale(1.03); }
+  .carte-cat { margin-top: 1rem; color: var(--accent-texte); }
+  .carte-titre { font-size: var(--t-l); line-height: 1.15; margin: 0.35rem 0 0.6rem; }
+  .carte-titre a { text-decoration: none; }
+  .carte-titre a:hover { text-decoration: underline; text-decoration-color: var(--vermillon); }
+  .carte-desc { color: var(--texte-2); font-size: var(--t-s); }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem; }
+  .tags li { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px solid var(--filet); }
+  .carte-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+  .carte-actions .bouton { min-height: 40px; padding: 0.5rem 0.9rem; font-size: var(--t-xs); }
+</style>

@@ -27,7 +27,7 @@ Toute l'identité découle de cette lecture :
 
 - **Palette** : ivoire `#F1EFE6`, encre `#171717`, vermillon `#D93824` (formes et grands textes), vermillon-texte `#C1301D` (texte courant sur ivoire, 4,9:1), vermillon-clair `#E8452F` (sur encre, 4,5:1), papier `#E7E3D6`, graphite `#5C5850`. La palette proposée a été conservée : elle est cohérente avec le logo noir ; seules des teintes de travail ont été ajoutées pour tenir les contrastes WCAG.
 - **Typographies** (auto-hébergées, aucun appel à Google) :
-  - *Bodoni Moda* (variable, taille optique) — didone à fort contraste, comme les pleins et déliés du logo ;
+  - *Fraunces* (variable, taille optique) — sérif à contraste modéré : l'élégance des pleins et déliés du logo, mais lisible à toutes les tailles (remplace Bodoni Moda, jugée illisible) ;
   - *Archivo* (variable, axe de largeur) — grotesque fonctionnelle, héritage suisse ;
   - *IBM Plex Mono* — annotations, cartels, métadonnées (clin d'œil au parcours informatique).
 - **Grille** 12 colonnes, compositions asymétriques, filets fins, alternance de pages claires et de sections encre.
@@ -36,12 +36,13 @@ Toute l'identité découle de cette lecture :
 ## 3. Parcours et architecture
 
 ```
-/                     Ouverture : logo qui se trace, couples « × », lecture du logo, puissances, projet à la une, La liaison, accès rapide
+/                     Ouverture : logo qui se trace, couples « × », lecture du logo, puissances, trois sites en ligne, La liaison, accès rapide
 /origines/            H⁰ — La réserve : 6 objets → 6 fiches d'inventaire (contexte, rôle, responsabilités, difficultés, actions, compétences, influence)
 /qui-suis-je/         H¹ — Citation, parcours, traits, manière de penser, vision, forces, « Chantier en cours » (axes de progression)
-/projets/             H² — Index des études de cas + autres projets
-/projets/[slug]/      Étude de cas générée depuis les données (18 rubriques, sommaire, légende Moi / Équipe / statuts)
-/laboratoire/         H³ — Planche contact filtrable : web, applis, programmation, identités, affiches, imprimés, photo, vidéo, idées
+/projets/             H² — Trois sites en ligne : La Balise, Site Projet ON, ON gère (public, accès, fonctions, captures)
+/laboratoire/         H³ — Développement : 15 projets par catégorie (Web, Technique, Cybersécurité), comme l'ancien portfolio
+/laboratoire/[slug]/  Fiche projet : description, « Voir plus », technologies, tags, GitHub, démo
+/laboratoire/graphisme/  H³ — Création graphique : logos, affiches, cartes de visite, carnet de voyage (visionneuse au clavier)
 /la-suite/            H∞ — Ambitions, master CIMPN, contact (formulaire mailto, rien n'est stocké), CV, réseaux
 /essentiel/           Mode « recruteur pressé » : tout en une page, imprimable
 /accessibilite/       Déclaration honnête (aucun audit RGAA revendiqué)
@@ -74,19 +75,18 @@ Tout est centralisé dans `src/data/` :
 | `site.ts` | identité, signature, e-mail, téléphone, CV, réseaux, **`showDrafts`** |
 | `origines.ts` | les 6 objets de H⁰ et leurs fiches |
 | `profil.ts` | H¹ : parcours, traits, méthode, forces, chantiers |
-| `projets.ts` | études de cas (ON, Port des Créateurs…), personas, équipe |
-| `labo.ts` | pièces du laboratoire |
+| `sites.ts` | les trois sites de H² (fonctions, captures, rôle et technologies à compléter) |
+| `dev.ts` | les 15 projets de développement (repris de l'ancien portfolio) |
+| `graphisme.ts` | galeries de logos, affiches, cartes et carnet |
 | `liens.ts` | chaînes de « La liaison » |
 
 **Contenus manquants** : utilisez `todo("indice")` au lieu d'inventer. Le site affiche alors une note hachurée « À compléter ». Avant la mise en ligne, passez `site.showDrafts` à `false` : toutes les notes et les emplacements photo vides disparaissent.
 
-**Statuts et attribution** (études de cas) : chaque affirmation peut porter `who: "moi" | "equipe" | "partage"` et `statut: "Réalisé" | "Hypothèse" | …`.
-
 ### Médias
 
-- Images : dans `src/assets/…`, référencées par leur chemin relatif (ex. `"projets/on/page-23.jpg"`). Optimisation automatique.
+- Images : dans `src/assets/…`, référencées par leur chemin relatif (ex. `"labo/apps/dilopass.png"`). Optimisation automatique.
 - Un `MediaSlot` sans `src` affiche un emplacement décrivant la photo attendue.
-- **Règle** : aucune photo identifiable de tiers — en particulier d'enfants — sans autorisation écrite. Le champ `autorisation` permet de le tracer. Trois affiches de l'ancien portfolio montrant des visages de jeunes ou de clients n'ont volontairement pas été reprises.
+- **Règle** : aucune photo identifiable de tiers — en particulier d'enfants — sans autorisation écrite. Le champ `autorisation` permet de le tracer. Les affiches de l'ancien portfolio montrant des visages de jeunes ou de clients n'ont volontairement pas été reprises.
 - Vidéos : privilégier un hébergement externe (ou un MP4 compressé < 10 Mo dans `public/`).
 
 ## 7. Commandes
@@ -96,7 +96,7 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # génère dist/
 npm run preview      # sert dist/
-npm run check:a11y   # audit axe-core (preview lancé), 11 pages × 2 tailles d'écran
+npm run check:a11y   # audit axe-core (preview lancé), pages principales × 2 tailles d'écran
 node scripts/logo-assets.mjs   # régénère sprite et favicon depuis src/lib/logo.ts
 node scripts/og-image.mjs      # régénère og.png et icônes (Playwright requis)
 ```
@@ -112,8 +112,7 @@ Rien n'a été publié et aucune configuration DNS n'a été touchée. Pour `h2.
 
 Voir les notes « À compléter » sur le site (`showDrafts: true`), ou chercher `todo(` dans `src/data/`. Principaux :
 - CV en PDF, URL LinkedIn, portrait, photographies des six objets et des expériences ;
-- projet ON : ma contribution détaillée, organisation de l'équipe, difficultés et enseignements personnels ;
-- Le Port des Créateurs : toute l'étude de cas ;
+- les trois sites : mon rôle exact et les technologies utilisées ;
 - distribution de repas : association, période, missions ;
 - licence d'informatique : établissement et années ;
 - noms et contextes des logotypes et affiches ;

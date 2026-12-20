@@ -1,0 +1,44 @@
+---
+/**
+ * Galerie avec visionneuse. Sans JS : chaque vignette ouvre l'image en grand.
+ * Avec JS : une <dialog> accessible (Échap, flèches, boutons précédent/suivant).
+ */
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Item { src: string; alt: string; titre?: string }
+interface Props { items: Item[]; format?: "carre" | "portrait" | "paysage" | "page"; id: string; colonnes?: number }
+const { items, format = "carre", id, colonnes = 4 } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.{jpg,jpeg,png,webp}");
+const resolved = await Promise.all(
+  items.map(async (it) => {
+    const loader = all[`/src/assets/${it.src}`];
+    if (!loader) throw new Error(`Image introuvable : ${it.src}`);
+    const img = (await loader()).default;
+    const grand = await getImage({ src: img, width: Math.min(1800, img.width), format: "webp", quality: 85 });
+    return { ...it, img, grand: grand.src };
+  }),
+);
+---
+<ul class:list={["galerie", `g-${format}`]} style={`--cols:${colonnes}`} data-galerie={id}>
+  {resolved.map((it, i) => (
+    <li>
+      <a href={it.grand} data-i={i} data-alt={it.alt} data-titre={it.titre ?? ""} aria-label={`${it.alt} — agrandir`}>
+        <Image src={it.img} alt={it.alt} widths={[320, 520, 760].filter((w) => w <= it.img.width)} sizes={`(min-width: 1000px) ${Math.round(100 / colonnes)}vw, 50vw`} format="webp" quality={78} loading="lazy" decoding="async" />
+      </a>
+      {it.titre && <p class="g-titre mono">{it.titre}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .galerie { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gouttiere); }
+  .galerie a { display: block; background: #fff; border: 1px solid var(--filet); overflow: hidden; cursor: zoom-in; }
+  .galerie img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s var(--ease); }
+  .galerie a:hover img { transform: scale(1.04); }
+  .g-carre a { aspect-ratio: 1; padding: 0.75rem; }
+  .g-portrait a { aspect-ratio: 3 / 4; }
+  .g-paysage a { aspect-ratio: 16 / 10; padding: 0.5rem; }
+  .g-page a { aspect-ratio: 3 / 4; background: var(--papier); }
+  .g-titre { margin-top: 0.4rem; text-transform: none; }
+  @media (max-width: 900px) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

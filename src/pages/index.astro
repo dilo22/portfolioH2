@@ -5,8 +5,8 @@ import Exp from "../components/Exp.astro";
 import Liaison from "../components/Liaison.astro";
 import Media from "../components/Media.astro";
 import { site, puissances, couples, contact } from "../data/site";
-import { projets } from "../data/projets";
-const on = projets.find((p) => p.slug === "projet-on")!;
+import { sites } from "../data/sites";
+import { devProjets } from "../data/dev";
 ---
 <Base>
   <!-- ============ 1. OUVERTURE ============ -->
@@ -28,7 +28,7 @@ const on = projets.find((p) => p.slug === "projet-on")!;
       <p class="hero-manifeste">Je ne suis pas une somme de compétences.<br /><em>Je suis leur multiplication.</em></p>
       <p class="hero-qui">
         Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), arrivé par l'informatique.
-        Je conçois et pilote des projets numériques — et je viens de diriger <a href="/projets/projet-on/">ON</a>, un dispositif d'inclusion numérique pour la Métropole TPM.
+        Je conçois des projets numériques, du code à la communication — <a href="/projets/">trois sites en ligne</a>, <a href="/laboratoire/">{devProjets.length} projets de développement</a> et des créations graphiques.
       </p>
       <div class="hero-acces">
         <a class="bouton plein" href="#le-trait">Explorer le récit</a>
@@ -97,18 +97,23 @@ const on = projets.find((p) => p.slug === "projet-on")!;
   <section class="une" aria-labelledby="une-titre">
     <div class="cadre grille une-g">
       <div class="une-texte" data-reveal>
-        <p class="mono"><Exp k="2" /> Étude de cas · {on.annee}</p>
-        <h2 id="une-titre" class="une-titre display"><span class="une-on">ON</span><span class="une-sous">{on.sousTitre}</span></h2>
-        <p class="chapeau">{on.resume}</p>
-        <dl class="une-meta">
-          <div><dt class="mono texte-2">Mon rôle</dt><dd>Direction de projet</dd></div>
-          <div><dt class="mono texte-2">Équipe</dt><dd>Agence étudiante Com'Osé, 6 personnes</dd></div>
-          <div><dt class="mono texte-2">Commanditaire</dt><dd>Conseil de développement de la Métropole TPM</dd></div>
-        </dl>
-        <a class="lien-fleche" href="/projets/projet-on/">Lire l'étude de cas</a>
+        <p class="mono"><Exp k="2" /> Projets</p>
+        <h2 id="une-titre" class="une-titre display">Trois sites,<br /><em>en ligne.</em></h2>
+        <ol class="une-liste">
+          {sites.map((s, i) => (
+            <li>
+              <a href={`/projets/#${s.id}`}>
+                <span class="mono accent">0{i + 1}</span>
+                <span class="display une-nom">{s.nom}</span>
+                <span class="une-acc">{s.accroche}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="lien-fleche" href="/projets/">Voir les trois sites</a>
       </div>
       <div class="une-visuel" data-reveal>
-        <Media m={on.couverture!} sizes="(min-width: 900px) 40vw, 100vw" />
+        <Media m={sites[0].captures[0]} sizes="(min-width: 900px) 45vw, 100vw" />
       </div>
     </div>
   </section>
@@ -122,13 +127,14 @@ const on = projets.find((p) => p.slug === "projet-on")!;
       <h2 id="rapide-titre" class="display rapide-titre">Pressé ?</h2>
       <div class="rapide-col">
         <p class="mono texte-2">Le profil</p>
-        <p>Double culture informatique × communication. Direction de projet, conception, médiation, prise de parole. Candidat au master CIMPN d'Ingémédia.</p>
+        <p>Double culture informatique × communication. Développement web, conception, création graphique, animation de groupes, prise de parole. Candidat au master CIMPN d'Ingémédia.</p>
       </div>
       <div class="rapide-col">
         <p class="mono texte-2">À voir d'abord</p>
         <ul class="rapide-liste">
-          <li><a href="/projets/projet-on/">Projet ON — étude de cas</a></li>
-          <li><a href="/laboratoire/">Le laboratoire — code et design</a></li>
+          <li><a href="/projets/">Trois sites web en ligne</a></li>
+          <li><a href="/laboratoire/">Projets de développement</a></li>
+          <li><a href="/laboratoire/graphisme/">Création graphique</a></li>
           <li><a href="/qui-suis-je/#chantiers">Ce que je travaille encore</a></li>
         </ul>
       </div>
@@ -213,7 +219,7 @@ const on = projets.find((p) => p.slug === "projet-on")!;
     position: absolute; left: 42%; top: 50%; transform: translate(-50%, -50%);
     width: 4.5rem; height: 4.5rem; display: grid; place-items: center; cursor: pointer;
     background: var(--ivoire); border: 1px solid var(--encre); border-radius: 50%;
-    font-family: var(--f-texte); font-weight: 200; font-size: 2.6rem; line-height: 1; color: var(--encre);
+    font-family: var(--f-texte); font-weight: 400; font-size: 2.6rem; line-height: 1; color: var(--encre);
     transition: transform 0.4s var(--ease), background 0.2s, color 0.2s;
   }
   .multiplier:hover { background: var(--encre); color: var(--ivoire); transform: translate(-50%, -50%) rotate(90deg); }
@@ -280,12 +286,13 @@ const on = projets.find((p) => p.slug === "projet-on")!;
   .une { padding-block: clamp(4rem, 10vw, 8rem); }
   .une-g { align-items: center; row-gap: 3rem; }
   .une-texte { grid-column: 1 / span 6; }
-  .une-titre { display: grid; margin: 1rem 0 1.5rem; }
-  .une-on { font-size: var(--t-geant); line-height: 0.8; letter-spacing: -0.04em; color: #1e22aa; }
-  .une-sous { font-size: var(--t-xl); font-style: italic; line-height: 1; }
-  .une-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; padding-top: 1rem; border-top: 1px solid var(--filet); }
-  .une-meta dd { margin: 0.25rem 0 0; font-size: var(--t-s); }
-  .une-visuel { grid-column: 8 / span 5; transform: rotate(1.5deg); box-shadow: 0 1px 0 var(--filet); }
+  .une-titre { font-size: var(--t-xxl); margin: 1rem 0 2rem; }
+  .une-liste { list-style: none; border-top: 1px solid var(--encre); margin-bottom: 2rem; }
+  .une-liste a { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; padding: 1rem 0; border-bottom: 1px solid var(--filet); text-decoration: none; }
+  .une-liste a:hover .une-nom { color: var(--accent-texte); }
+  .une-nom { font-size: var(--t-l); }
+  .une-acc { grid-column: 2; color: var(--texte-2); font-size: var(--t-s); }
+  .une-visuel { grid-column: 7 / span 6; border: 1px solid var(--filet); }
 
   /* ---------- Accès rapide ---------- */
   .rapide-s { border-top: 1px solid var(--encre); }
@@ -308,7 +315,6 @@ const on = projets.find((p) => p.slug === "projet-on")!;
     .index-resume { grid-column: 2; grid-row: 2; }
     .index-fleche { grid-row: 1; grid-column: 3; }
     .une-texte, .une-visuel { grid-column: 1 / -1; }
-    .une-meta { grid-template-columns: 1fr; }
     .rapide-titre, .rapide-col { grid-column: 1 / -1; }
   }
 </style>

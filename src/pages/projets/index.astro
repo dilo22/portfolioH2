@@ -1,89 +1,94 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
-import T from "../../components/T.astro";
 import Media from "../../components/Media.astro";
-import { projets } from "../../data/projets";
-import { labo } from "../../data/labo";
-const autres = labo.filter((x) => ["dilopass", "facturation", "airfind", "myqr"].includes(x.id));
+import T from "../../components/T.astro";
+import { sites, contexteSites } from "../../data/sites";
 ---
-<Base title="H² — De l'idée à l'action" description="Études de cas de HIBA Hedil : problématique, démarche, décisions, rôle personnel, résultats vérifiables et enseignements. Projet ON, Le Port des Créateurs et autres projets.">
-  <PageHead k="2" label="De l'idée à l'action" titre="Comment une idée<br /><em>devient un projet.</em>">
-    <p>
-      Des études de cas, pas des vitrines : la question de départ, les décisions, les difficultés, ce que j'ai fait moi et ce que l'équipe a fait,
-      ce qui est réalisé et ce qui ne l'est pas encore.
-    </p>
+<Base title="H² — Projets : sites web en ligne" description="La Balise, le site Projet ON et ON gère : trois sites web en ligne, présentés par leurs fonctions, leurs publics et leurs captures d'écran.">
+  <PageHead k="2" label="De l'idée à l'action" titre="Trois sites,<br /><em>en ligne.</em>">
+    <p>{contexteSites} Chacun répond à un public différent.</p>
   </PageHead>
 
-  <section class="cas cadre" aria-label="Études de cas">
-    {projets.map((p, i) => (
-      <article class:list={["cas-item", { secondaire: !p.complet }]}>
-        <a href={`/projets/${p.slug}/`} class="cas-lien">
-          <span class="cas-n mono">Cas {String(i + 1).padStart(2, "0")}</span>
-          <h2 class="cas-titre display">{p.titre}</h2>
-          <p class="cas-sous display">{p.sousTitre}</p>
-          <dl class="cas-meta">
-            <div><dt class="mono texte-2">Année</dt><dd><T v={p.annee} /></dd></div>
-            <div><dt class="mono texte-2">Rôle</dt><dd><T v={p.role} /></dd></div>
-            <div><dt class="mono texte-2">Cadre</dt><dd>{p.cadre}</dd></div>
-          </dl>
-          <p class="cas-resume">{p.resume}</p>
-          <span class="lien-fleche">{p.complet ? "Lire l'étude de cas" : "Voir l'étude en cours"}</span>
-        </a>
-        {p.couverture && <div class="cas-visuel"><Media m={p.couverture} sizes="(min-width: 900px) 33vw, 100vw" /></div>}
-      </article>
-    ))}
-  </section>
+  <nav class="cadre sommaire" aria-label="Les sites">
+    <ol>
+      {sites.map((s, i) => (
+        <li><a href={`#${s.id}`}><span class="mono">0{i + 1}</span> <span class="display">{s.nom}</span> <span class="mono texte-2">{s.urlAffichee}</span></a></li>
+      ))}
+    </ol>
+  </nav>
 
-  <section class="autres section-s" aria-labelledby="autres-titre">
-    <div class="cadre">
-      <div class="autres-tete">
-        <h2 id="autres-titre" class="display">Autres projets</h2>
-        <p class="texte-2">Des projets de développement menés pendant ma licence d'informatique et en autonomie. Fiches détaillées dans le <a href="/laboratoire/">laboratoire</a>.</p>
+  {sites.map((s, i) => (
+    <section id={s.id} class:list={["site", { alt: i % 2 === 1 }]} aria-labelledby={`${s.id}-t`}>
+      <div class="cadre grille site-g">
+        <header class="site-tete">
+          <p class="mono accent">Site 0{i + 1} · {s.statut}</p>
+          <h2 id={`${s.id}-t`} class="display site-nom">{s.nom}</h2>
+          <p class="site-accroche">{s.accroche}</p>
+          <p><a class="bouton plein" href={s.url} rel="noopener">Visiter {s.urlAffichee} <span aria-hidden="true">↗</span></a></p>
+        </header>
+        <dl class="site-meta">
+          <div><dt class="mono texte-2">Public</dt><dd>{s.public}</dd></div>
+          <div><dt class="mono texte-2">Accès</dt><dd>{s.acces}</dd></div>
+          <div><dt class="mono texte-2">Mon rôle</dt><dd><T v={s.role} /></dd></div>
+          <div><dt class="mono texte-2">Technologies</dt><dd><T v={s.techno} /></dd></div>
+        </dl>
+        <div class="site-fonctions">
+          <h3 class="mono">Ce que fait le site</h3>
+          <ul>{s.fonctions.map((f) => <li>{f}</li>)}</ul>
+          {s.enCours && (
+            <>
+              <h3 class="mono texte-2">En cours</h3>
+              <ul class="en-cours">{s.enCours.map((f) => <li>{f}</li>)}</ul>
+            </>
+          )}
+        </div>
+        <div class:list={["captures", `n${s.captures.length}`]}>
+          {s.captures.map((c) => <Media m={c} zoom sizes="(min-width: 900px) 45vw, 100vw" />)}
+        </div>
       </div>
-      <ul class="autres-liste">
-        {autres.map((x) => (
-          <li>
-            <span class="display autres-nom">{x.titre}</span>
-            <span class="autres-note">{x.note}</span>
-            <span class="autres-liens">
-              {x.code && <a class="mono" href={x.code}>Code<span class="sr-only"> de {x.titre} sur GitHub</span></a>}
-              {x.demo && <a class="mono" href={x.demo}>Démo<span class="sr-only"> de {x.titre}</span></a>}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p class="ajout mono texte-2">Ajouter une étude de cas : une entrée dans <code>src/data/projets.ts</code>, la page se crée toute seule.</p>
-    </div>
+    </section>
+  ))}
+
+  <section class="cadre suite section-s">
+    <p class="display">Les autres projets de développement — applications, jeux, outils, cybersécurité — sont dans le laboratoire.</p>
+    <a class="lien-fleche" href="/laboratoire/">Voir le laboratoire</a>
   </section>
 </Base>
 
 <style>
-  .cas { padding-block: clamp(2rem, 5vw, 4rem); }
-  .cas-item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--encre); align-items: start; row-gap: 2rem; }
-  .cas-lien { grid-column: 1 / span 7; text-decoration: none; display: block; }
-  .cas-n { color: var(--accent-texte); }
-  .cas-titre { font-size: var(--t-geant); line-height: 0.8; margin: 0.5rem 0 1rem; letter-spacing: -0.04em; transition: letter-spacing 0.6s var(--ease); }
-  .cas-lien:hover .cas-titre { letter-spacing: -0.015em; }
-  .secondaire .cas-titre { font-size: var(--t-xxl); }
-  .cas-sous { font-size: var(--t-l); font-style: italic; margin-bottom: 2rem; }
-  .cas-meta { display: grid; grid-template-columns: 1fr 1.2fr 2fr; gap: var(--gouttiere); padding-block: 1rem; border-block: 1px solid var(--filet); margin-bottom: 1.5rem; }
-  .cas-meta dd { margin: 0.25rem 0 0; font-size: var(--t-s); }
-  .cas-resume { max-width: 60ch; }
-  .cas-visuel { grid-column: 9 / span 4; }
-
-  .autres { background: var(--papier); }
-  .autres-tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .autres-tete h2 { font-size: var(--t-xl); }
-  .autres-tete p { max-width: 50ch; margin: 0; }
-  .autres-liste { list-style: none; border-top: 1px solid var(--encre); }
-  .autres-liste li { display: grid; grid-template-columns: 14rem 1fr auto; gap: var(--gouttiere); align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--filet); }
-  .autres-nom { font-size: var(--t-l); }
-  .autres-liens { display: flex; gap: 1rem; }
-  .ajout { margin-top: 2rem; text-transform: none; }
+  .sommaire { padding-block: 1.5rem; }
+  .sommaire ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gouttiere); }
+  .sommaire a { display: grid; gap: 0.2rem; padding: 0.75rem 0; border-top: 3px solid var(--encre); text-decoration: none; }
+  .sommaire a:hover { border-top-color: var(--vermillon); }
+  .sommaire .display { font-size: var(--t-l); }
+  .site { padding-block: clamp(3.5rem, 8vw, 7rem); border-top: 1px solid var(--encre); }
+  .site.alt { background: var(--papier); }
+  .site.alt .accent { color: #b02a18; }
+  .site-g { row-gap: 2.5rem; align-items: start; }
+  .site-tete { grid-column: 1 / span 7; }
+  .site-nom { font-size: var(--t-xxl); margin: 0.75rem 0 1rem; }
+  .site-accroche { font-size: var(--t-l); line-height: 1.35; max-width: 40ch; }
+  .site-meta { grid-column: 9 / span 4; border-top: 1px solid var(--encre); }
+  .site-meta > div { padding: 0.75rem 0; border-bottom: 1px solid var(--filet); }
+  .site-meta dd { margin: 0.25rem 0 0; }
+  .site-fonctions { grid-column: 1 / span 4; }
+  .site-fonctions h3 { margin-bottom: 0.75rem; }
+  .site-fonctions h3 + ul { margin-bottom: 1.5rem; }
+  .site-fonctions ul { list-style: none; display: grid; gap: 0.6rem; }
+  .site-fonctions li { padding-left: 1.1rem; position: relative; }
+  .site-fonctions li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 0.5rem; height: 1px; background: var(--vermillon); }
+  .en-cours li { color: var(--texte-2); }
+  .captures { grid-column: 5 / span 8; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gouttiere); }
+  .captures :global(.media) { border: 1px solid var(--filet); background: #fff; }
+  .captures :global(.media:first-child) { grid-column: 1 / -1; }
+  .captures.n2 :global(.media) { grid-column: 1 / -1; }
+  .captures :global(figcaption) { padding: 0.5rem 0.75rem; margin: 0; background: var(--ivoire); }
+  .suite { border-top: 1px solid var(--encre); }
+  .suite .display { font-size: var(--t-l); max-width: 40ch; margin-bottom: 1rem; }
   @media (max-width: 900px) {
-    .cas-lien, .cas-visuel { grid-column: 1 / -1; }
-    .cas-meta { grid-template-columns: 1fr; }
-    .autres-liste li { grid-template-columns: 1fr; gap: 0.3rem; }
+    .sommaire ol { grid-template-columns: 1fr; }
+    .site-tete, .site-meta, .site-fonctions, .captures { grid-column: 1 / -1; }
+    .captures { grid-template-columns: 1fr; }
   }
 </style>

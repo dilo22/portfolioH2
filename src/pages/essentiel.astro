@@ -4,10 +4,9 @@ import T from "../components/T.astro";
 import Exp from "../components/Exp.astro";
 import { site, contact, liens } from "../data/site";
 import { parcours, forces, chantiers } from "../data/profil";
-import { projets } from "../data/projets";
-import { labo } from "../data/labo";
-const on = projets[0];
-const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "facturation"].includes(x.id));
+import { sites } from "../data/sites";
+import { devProjets } from "../data/dev";
+const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation/.test(x.slug));
 ---
 <Base title="L'essentiel en 60 secondes" description="HIBA Hedil en une page : profil, projet phare, compétences, parcours et contact.">
   <div class="cadre ess">
@@ -16,7 +15,7 @@ const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "factu
       <h1 class="display ess-nom">{site.author}</h1>
       <p class="ess-pitch">
         Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), après une licence d'informatique.
-        Direction de projet, conception de dispositifs numériques, médiation, prise de parole. Candidat au master CIMPN.
+        Développement web, conception de projets numériques, création graphique, animation de groupes, prise de parole. Candidat au master CIMPN.
       </p>
       <p class="ess-actions" data-no-print>
         <a class="bouton plein" href={`mailto:${contact.email}`}>{contact.email}</a>
@@ -27,25 +26,25 @@ const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "factu
 
     <div class="ess-g">
       <section class="bloc bloc-large" aria-labelledby="e1">
-        <h2 id="e1" class="mono">Projet phare</h2>
-        <p class="display ess-projet">ON — <em>{on.sousTitre}</em></p>
-        <p>Dispositif d'inclusion numérique pour la Métropole TPM (commande du Conseil de développement), agence étudiante Com'Osé, 6 personnes. <strong>Mon rôle : direction de projet.</strong></p>
-        <ul class="tirets">
-          <li>Diagnostic sourcé, personas, benchmark, entretien avec un reconditionneur.</li>
-          <li>Trois volets : collecte et Kits ON, ateliers « Escales », tutoriels « La Balise ».</li>
-          <li>Deux sites en ligne, un outil interne prototypé, budget de pilote estimé selon trois scénarios.</li>
-          <li>Première soutenance : idée validée (11/12/2026). Entretien réalisé avec un reconditionneur ; deux rendez-vous programmés en janvier 2027.</li>
+        <h2 id="e1" class="mono">Sites en ligne</h2>
+        <ul class="ess-sites">
+          {sites.map((x) => (
+            <li>
+              <p class="display ess-projet"><a href={x.url}>{x.nom}</a> <span class="mono texte-2">{x.urlAffichee}</span></p>
+              <p>{x.accroche}</p>
+            </li>
+          ))}
         </ul>
-        <a class="lien-fleche" href="/projets/projet-on/">Étude de cas complète</a>
+        <a class="lien-fleche" href="/projets/">Fonctions et captures</a>
       </section>
 
       <section class="bloc" aria-labelledby="e2">
         <h2 id="e2" class="mono">Ce que je sais faire</h2>
         <dl class="savoir">
-          <div><dt>Piloter</dt><dd>Coordination d'équipe, planning, budget, relation commanditaire et partenaires.</dd></div>
-          <div><dt>Concevoir</dt><dd>Diagnostic, personas, parcours, dispositifs, identités visuelles.</dd></div>
+          <div><dt>Organiser</dt><dd>Encadrement de groupes, organisation de campements, gestion d'un budget, coordination de bénévoles.</dd></div>
+          <div><dt>Concevoir</dt><dd>Sites web, parcours utilisateurs, identités visuelles, affiches.</dd></div>
           <div><dt>Développer</dt><dd>Web, Python, C/C++, bases de données ; voir <a href="/laboratoire/">H³</a>.</dd></div>
-          <div><dt>Transmettre</dt><dd>Animation de groupes, formation, théâtre, soutenances.</dd></div>
+          <div><dt>Transmettre</dt><dd>Animation de groupes, formation Photoshop, théâtre, poésie.</dd></div>
         </dl>
       </section>
 
@@ -63,7 +62,7 @@ const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "factu
 
       <section class="bloc" aria-labelledby="e5">
         <h2 id="e5" class="mono">Code (sélection)</h2>
-        <ul class="tirets">{code.map((x) => <li><a href={x.code}>{x.titre}</a> — {x.note}</li>)}</ul>
+        <ul class="tirets">{code.map((x) => <li><a href={`/laboratoire/${x.slug}/`}>{x.title}</a> — {x.shortDescription}</li>)}</ul>
       </section>
 
       <section class="bloc" aria-labelledby="e6">
@@ -88,7 +87,8 @@ const code = labo.filter((x) => ["dilopass", "raytracing", "compilateur", "factu
   .bloc { border-top: 1px solid var(--encre); padding-top: 1rem; font-size: var(--t-s); }
   .bloc .mono { margin-bottom: 1rem; color: var(--accent-texte); }
   .bloc-large { grid-column: span 2; grid-row: span 2; font-size: var(--t-m); }
-  .ess-projet { font-size: var(--t-xl); line-height: 1.05; margin-bottom: 1rem; }
+  .ess-projet { font-size: var(--t-l); line-height: 1.1; margin-bottom: 0.3rem; }
+  .ess-sites { list-style: none; display: grid; gap: 1rem; margin-bottom: 1.25rem; }
   .tirets { list-style: none; display: grid; gap: 0.45rem; margin-bottom: 1rem; }
   .tirets li { padding-left: 1rem; position: relative; }
   .tirets li::before { content: "—"; position: absolute; left: 0; color: var(--texte-2); }

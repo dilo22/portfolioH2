@@ -1,0 +1,90 @@
+---
+import Base from "../../layouts/Base.astro";
+import Media from "../../components/Media.astro";
+import Exp from "../../components/Exp.astro";
+import { devProjets, type DevProjet } from "../../data/dev";
+export function getStaticPaths() {
+  return devProjets.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: DevProjet };
+const memes = devProjets.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
+const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.trim()).filter(Boolean);
+---
+<Base title={`${p.title} — développement`} description={`${p.title} : ${p.shortDescription}`} type="article">
+  <article class="cadre fiche">
+    <p class="mono fil"><a href="/laboratoire/"><Exp k="3" /> Laboratoire</a> / {p.category}</p>
+    <header class="f-tete">
+      <div>
+        <p class="mono accent">{p.category}</p>
+        <h1 class="display f-titre">{p.title}</h1>
+        <p class="chapeau">{p.shortDescription}</p>
+      </div>
+      <p class="f-actions">
+        <a class="bouton" href="/laboratoire/">← Retour</a>
+        <a class="bouton plein" href={p.githubUrl} rel="noopener">GitHub</a>
+      </p>
+    </header>
+
+    <div class="f-g">
+      <div class="f-img"><Media m={{ src: p.imagePath, alt: `${p.title} — capture d'écran` }} eager sizes="(min-width: 1000px) 62vw, 100vw" /></div>
+      <aside class="f-aside">
+        <h2 class="mono">Technologies</h2>
+        <ul class="f-tech">{p.tech.map((t) => <li>{t}</li>)}</ul>
+        <h2 class="mono">Tags</h2>
+        <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+        <div class="f-liens">
+          {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Visiter le site</a>}
+          <a class="bouton plein" href={p.githubUrl} rel="noopener">Ouvrir sur GitHub</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="f-desc" aria-labelledby="desc">
+      <h2 id="desc" class="display">Description</h2>
+      <div class="f-texte">{paras(p.longDescription).map((x) => <p>{x}</p>)}</div>
+      {p.extendedDescription && (
+        <details class="f-plus">
+          <summary class="bouton"><span class="voir">Voir plus</span><span class="moins">Voir moins</span></summary>
+          <div class="f-texte">{paras(p.extendedDescription).map((x) => <p>{x}</p>)}</div>
+        </details>
+      )}
+    </section>
+
+    {memes.length > 0 && (
+      <nav class="f-autres" aria-label="Autres projets de la même catégorie">
+        <p class="mono texte-2">Dans la même catégorie</p>
+        <ul>{memes.map((x) => <li><a href={`/laboratoire/${x.slug}/`} class="display">{x.title}</a> <span class="texte-2">— {x.shortDescription}</span></li>)}</ul>
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .fiche { padding-block: clamp(2rem, 5vw, 4rem); }
+  .fil a { text-decoration: none; }
+  .fil :global(.hx) { font-family: var(--f-display); text-transform: none; }
+  .f-tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--encre); }
+  .f-titre { font-size: var(--t-xxl); margin: 0.5rem 0 1rem; }
+  .f-actions { display: flex; gap: 0.5rem; margin: 0; }
+  .f-g { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gouttiere); align-items: start; }
+  .f-img { border: 1px solid var(--filet); }
+  .f-aside { border-top: 1px solid var(--encre); padding-top: 1rem; }
+  .f-aside h2 { color: var(--accent-texte); margin: 0 0 0.75rem; }
+  .f-aside h2 + ul { margin-bottom: 1.75rem; }
+  .f-tech { list-style: none; display: grid; gap: 0.3rem; }
+  .f-tech li { font-family: var(--f-display); font-size: var(--t-l); }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tags li { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px solid var(--filet); }
+  .f-liens { display: grid; gap: 0.5rem; }
+  .f-desc { margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 72ch; }
+  .f-desc h2 { font-size: var(--t-xl); margin-bottom: 1.25rem; }
+  .f-texte p { white-space: pre-line; }
+  .f-plus summary { list-style: none; margin: 0.5rem 0 1.5rem; }
+  .f-plus summary::-webkit-details-marker { display: none; }
+  .f-plus .moins, .f-plus[open] .voir { display: none; }
+  .f-plus[open] .moins { display: inline; }
+  .f-autres { margin-top: 3rem; border-top: 1px solid var(--filet); padding-top: 1.5rem; }
+  .f-autres ul { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+  .f-autres a { font-size: var(--t-l); }
+  @media (max-width: 900px) { .f-g { grid-template-columns: 1fr; } }
+</style>
