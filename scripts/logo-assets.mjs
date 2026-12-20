@@ -9,5 +9,5 @@ writeFileSync(new URL("../public/h2.svg", import.meta.url),
   `<svg xmlns="http://www.w3.org/2000/svg"><symbol id="h2" viewBox="0 0 604 566">${all}</symbol></svg>`);
 // Favicon : logo encre sur carré ivoire, lisible sur onglets clairs comme sombres.
 writeFileSync(new URL("../public/favicon.svg", import.meta.url),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -60 684 684"><rect x="-40" y="-60" width="684" height="684" rx="96" fill="#F1EFE6"/><g fill="#171717"><path d="${hiba}"/><path d="${hedil}"/></g><path fill="#D93824" d="${liaison}"/></svg>`);
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -60 684 684"><rect x="-40" y="-60" width="684" height="684" rx="96" fill="#FBFAF6"/><g fill="#2A44A0"><path d="${hiba}"/><path d="${hedil}"/></g><path fill="#F23590" d="${liaison}"/></svg>`);
 console.log("ok");

@@ -25,11 +25,10 @@ Toute l'identité découle de cette lecture :
 
 ## 2. Direction artistique
 
-- **Palette** : ivoire `#F1EFE6`, encre `#171717`, vermillon `#D93824` (formes et grands textes), vermillon-texte `#C1301D` (texte courant sur ivoire, 4,9:1), vermillon-clair `#E8452F` (sur encre, 4,5:1), papier `#E7E3D6`, graphite `#5C5850`. La palette proposée a été conservée : elle est cohérente avec le logo noir ; seules des teintes de travail ont été ajoutées pour tenir les contrastes WCAG.
-- **Typographies** (auto-hébergées, aucun appel à Google) :
-  - *Fraunces* (variable, taille optique) — sérif à contraste modéré : l'élégance des pleins et déliés du logo, mais lisible à toutes les tailles (remplace Bodoni Moda, jugée illisible) ;
-  - *Archivo* (variable, axe de largeur) — grotesque fonctionnelle, héritage suisse ;
-  - *IBM Plex Mono* — annotations, cartels, métadonnées (clin d'œil au parcours informatique).
+- **Concept « deux encres »** : le site est pensé comme une risographie. Deux encres seulement, sans noir : un **bleu** `#2A44A0` (la technologie, le texte) et un **rose fluo** `#F23590` (l'humain, la liaison), sur un papier `#FBFAF6` à grain. Là où les deux encres se superposent (`mix-blend-mode: multiply`), une troisième couleur apparaît : c'est H × H, la multiplication. Effets d'impression : grain du papier, trame de demi-teinte, léger défaut de calage du rose sous les grands titres, plaque rose décalée derrière les images. Teintes de travail pour les contrastes WCAG : rose-texte `#B4126A` (6:1), bleu tramé `#56649A` (5,3:1), rose clair `#FFB8DC` sur bleu (5,4:1).
+- **Typographies** (auto-hébergées) :
+  - *Anybody* (variable, largeur 50–150 %) — grotesque de caractère d'affiche : titres très larges, mots d'accent étroits, comme des caractères en bois de chasses différentes composés sur la même ligne ;
+  - *Atkinson Hyperlegible Next* — police conçue pour les personnes malvoyantes : un choix cohérent avec un parcours tourné vers l'inclusion numérique.
 - **Grille** 12 colonnes, compositions asymétriques, filets fins, alternance de pages claires et de sections encre.
 - Chaque page a son rythme : réserve muséale (H⁰), magazine (H¹), dossier technique (H²), chambre noire (H³), page de correspondance (H∞).
 
@@ -64,7 +63,7 @@ Accessibilité : nœuds = boutons (`aria-pressed`), récits dans une région `ar
 - optimisation d'images intégrée (WebP, tailles multiples, `lazy`) ;
 - HTML statique → excellent référencement, hébergement gratuit partout, aucune clé secrète.
 
-Dépendances d'exécution : `astro`, `@astrojs/sitemap`, trois paquets de polices. Développement : `axe-core` (audit).
+Dépendances d'exécution : `astro`, `@astrojs/sitemap`, deux paquets de polices. Développement : `axe-core` (audit).
 
 ## 6. Modifier les contenus
 

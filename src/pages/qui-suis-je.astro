@@ -136,7 +136,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
 
   .traits-titre { grid-column: 1 / span 4; font-size: var(--t-xl); align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
   .traits-liste { grid-column: 6 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem var(--gouttiere); }
-  .trait-item h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; font-style: italic; }
+  .trait-item h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; font-stretch: 85%; }
   .trait-preuve { font-family: var(--f-mono); font-size: var(--t-s); color: var(--accent-texte); border-left: 2px solid var(--vermillon); padding-left: 0.75rem; }
 
   .methode { border-block: 1px solid var(--encre); background: var(--papier); }
@@ -145,7 +145,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
   .verbe { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem); line-height: 1; }
   .verbe-op { color: var(--vermillon-texte); font-size: 2rem; font-weight: 400; }
   .verbe-texte { grid-column: 1 / -1; font-size: var(--t-s); color: var(--texte-2); max-width: 30ch; }
-  .verbes li:last-child .verbe { font-style: italic; color: var(--accent-texte); }
+  .verbes li:last-child .verbe { font-stretch: 80%; color: var(--accent-texte); }
 
   .vision .grille { row-gap: 3rem; }
   .vision-col:first-child { grid-column: 1 / span 6; }
@@ -156,7 +156,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
   .forces { list-style: none; border-top: 1px solid var(--filet); }
   .forces li { padding: 0.6rem 0; border-bottom: 1px solid var(--filet); }
 
-  .chantiers { background: var(--encre); color: var(--ivoire); --texte-2: #a8a398; --filet: #3a3936; --accent-texte: var(--vermillon-clair); overflow: hidden; }
+  .chantiers { background: var(--encre); color: var(--ivoire); --texte-2: #cdd3ec; --filet: #5068b4; --accent-texte: var(--vermillon-clair); overflow: hidden; }
   .chantier-bandeau {
     display: flex; gap: 2rem; white-space: nowrap; margin: -1rem calc(-1 * var(--marge)) 3rem; padding: 0.6rem 0;
     background: repeating-linear-gradient(-45deg, var(--vermillon) 0 14px, var(--encre) 14px 28px);
@@ -173,7 +173,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
   .chantiers-liste dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gouttiere); border-top: 1px solid var(--filet); padding-top: 1rem; }
   .chantiers-liste dt { color: var(--texte-2); margin-bottom: 0.4rem; }
   .chantiers-liste dd { margin: 0; }
-  .chantiers-objectif { grid-column: 1 / -1; font-size: var(--t-xl); font-style: italic; text-align: center; padding-top: 2rem; border-top: 1px solid var(--filet); color: var(--vermillon-clair); }
+  .chantiers-objectif { grid-column: 1 / -1; font-size: var(--t-xl); font-weight: 780; text-align: center; padding-top: 2rem; border-top: 1px solid var(--filet); color: var(--vermillon-clair); }
 
   @media (max-width: 900px) {
     .ouv-citation, .traits-titre, .traits-liste, .vision-col:first-child, .vision-col:last-child, .chantiers-intro, .chantiers-liste { grid-column: 1 / -1; }

@@ -120,10 +120,10 @@ const rubriques = [
   .fiche-sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
   .fiche-inv { color: var(--accent-texte); }
   .fiche-glyph { width: min(100%, 18rem); margin: 1.5rem 0; }
-  .fiche-nom { font-size: var(--t-xl); line-height: 1; margin-bottom: 0.5rem; font-style: italic; }
+  .fiche-nom { font-size: var(--t-xl); line-height: 1; margin-bottom: 0.5rem; font-stretch: 85%; }
   .fiche-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
-  .fiche-accroche { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; max-width: 40ch; }
-  .fiche-citation { margin: 2rem 0; padding: 0; font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; color: var(--accent-texte); }
+  .fiche-accroche { font-family: var(--f-texte); font-size: var(--t-l); line-height: 1.4; max-width: 40ch; }
+  .fiche-citation { margin: 2rem 0; padding: 0; font-family: var(--f-display); font-weight: 760; font-stretch: 85%; font-size: var(--t-xl); line-height: 1.05; color: var(--accent-texte); }
   .inventaire { margin: 2.5rem 0; border-top: 1px solid var(--encre); }
   .rub { display: grid; grid-template-columns: minmax(10rem, 0.35fr) 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--filet); }
   .rub dt { display: flex; gap: 0.6rem; align-items: baseline; }
@@ -134,11 +134,11 @@ const rubriques = [
   .puces li { padding-left: 1.1rem; position: relative; }
   .puces li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 1px; background: currentColor; }
   .comp { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
-  .comp li { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.2; }
+  .comp li { font-family: var(--f-display); font-weight: 700; font-stretch: 90%; font-size: var(--t-l); line-height: 1.2; }
   .comp li + li::before { content: "×"; font-family: var(--f-texte); font-weight: 400; color: var(--vermillon-texte); margin: 0 0.5rem; }
   .rub-influence { border-bottom: 0; background: var(--encre); color: var(--ivoire); padding: 1.25rem; margin-top: 1rem; }
   .rub-influence .rub-n, .rub-influence dt { color: var(--vermillon-clair); }
-  .rub-influence dd { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; }
+  .rub-influence dd { font-family: var(--f-texte); font-size: var(--t-l); line-height: 1.4; }
   .fiche-medias { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--gouttiere); }
   .fiche-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
 

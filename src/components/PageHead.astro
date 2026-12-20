@@ -9,7 +9,7 @@ const e = k === "inf" ? "∞" : k;
     <p class="ph-h display" aria-hidden="true">H<span class:list={["ph-exp", { inf: k === "inf" }]}>{e}</span></p>
     <div class="ph-t">
       <p class="mono ph-label"><span class="sr-only">Section H puissance {k === "inf" ? "infini" : k} — </span>{label}</p>
-      <h1 class="display ph-titre" set:html={titre} />
+      <h1 class="display ph-titre cale" set:html={titre} />
       <div class="ph-intro"><slot /></div>
     </div>
   </div>
@@ -18,13 +18,20 @@ const e = k === "inf" ? "∞" : k;
 <style>
   .ph { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--texte); }
   .ph-g { align-items: end; row-gap: 1.5rem; }
-  .ph-h { grid-column: 1 / span 5; font-size: var(--t-geant); line-height: 0.78; margin: 0; letter-spacing: -0.05em; }
-  .ph-exp { font-size: 0.5em; vertical-align: 0.82em; color: var(--vermillon); margin-left: 0.02em; }
+  .ph-h { grid-column: 1 / span 5; font-size: var(--t-geant); line-height: 0.78; margin: 0; letter-spacing: -0.05em; position: relative; isolation: isolate; font-stretch: 100%; }
+  /* Trame de demi-teinte derrière la lettre */
+  .ph-h::before {
+    content: ""; position: absolute; z-index: -1; width: 0.95em; aspect-ratio: 1; left: 0.32em; top: -0.12em; border-radius: 50%;
+    background-image: radial-gradient(circle, var(--vermillon) 30%, transparent 32%); background-size: 0.045em 0.045em; opacity: 0.55;
+  }
+  .inverse .ph-h::before { background-image: radial-gradient(circle, #5f7bd0 30%, transparent 32%); opacity: 1; }
+  /* L'exposant est imprimé par-dessus le H : la superposition des deux encres est la multiplication */
+  .ph-exp { font-size: 0.62em; vertical-align: 0.62em; color: var(--vermillon); margin-left: -0.2em; mix-blend-mode: multiply; }
+  .inverse .ph-exp { mix-blend-mode: normal; color: var(--vermillon); }
   .ph-exp.inf { font-family: Georgia, serif; font-size: 0.4em; }
   .ph-t { grid-column: 6 / span 7; }
   .ph-label { margin-bottom: 1rem; color: var(--accent-texte); }
   .ph-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
-  .ph-titre :global(em) { font-style: italic; }
   .ph-intro { max-width: 56ch; font-size: var(--t-l); line-height: 1.4; color: var(--texte-2); }
   .ph-intro :global(p:last-child) { margin: 0; }
   @media (max-width: 860px) { .ph-h, .ph-t { grid-column: 1 / -1; } }

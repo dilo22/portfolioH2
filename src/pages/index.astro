@@ -24,7 +24,7 @@ import { devProjets } from "../data/dev";
 
     <div class="hero-texte">
       <p class="mono hero-kicker">H² — portfolio de {site.author}</p>
-      <h1 id="hero-titre" class="display hero-titre">La créativité à la puissance <span class="h-accent">H</span>.</h1>
+      <h1 id="hero-titre" class="display hero-titre cale">La créativité à la puissance <span class="h-accent">H</span>.</h1>
       <p class="hero-manifeste">Je ne suis pas une somme de compétences.<br /><em>Je suis leur multiplication.</em></p>
       <p class="hero-qui">
         Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), arrivé par l'informatique.
@@ -228,9 +228,10 @@ import { devProjets } from "../data/dev";
 
   .hero-texte { grid-column: 8 / span 5; }
   .hero-kicker { margin-bottom: 1.5rem; }
-  .hero-titre { font-size: clamp(3rem, 1.5rem + 5vw, 6.5rem); margin-bottom: 1.75rem; }
+  .hero-titre { font-size: clamp(2.6rem, 1.2rem + 4vw, 5.2rem); margin-bottom: 1.75rem; }
   .hero-titre .h-accent { color: var(--vermillon); }
-  .hero-manifeste { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.25; margin-bottom: 1.5rem; }
+  .hero-manifeste { font-family: var(--f-display); font-weight: 700; font-stretch: 88%; font-size: var(--t-l); line-height: 1.2; margin-bottom: 1.5rem; }
+  .hero-manifeste em { font-style: normal; }
   .hero-manifeste em { color: var(--accent-texte); }
   .hero-qui { color: var(--texte-2); max-width: 46ch; }
   .hero-acces { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -257,7 +258,7 @@ import { devProjets } from "../data/dev";
   .etape:last-child { min-height: 40vh; }
   .etape.actif, :global(html:not(.js)) .etape { opacity: 1; }
   .etape-n { margin: 0.4rem 0 0; color: var(--vermillon-texte); }
-  .etape-t { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; }
+  .etape-t { font-family: var(--f-texte); font-size: var(--t-l); line-height: 1.4; }
   .etape-t em { color: var(--accent-texte); }
   @media (prefers-reduced-motion: reduce) { .etape { opacity: 1; } }
 
@@ -297,7 +298,7 @@ import { devProjets } from "../data/dev";
   /* ---------- Accès rapide ---------- */
   .rapide-s { border-top: 1px solid var(--encre); }
   .rapide-s .grille { row-gap: 2rem; }
-  .rapide-titre { grid-column: 1 / span 3; font-size: var(--t-xl); font-style: italic; }
+  .rapide-titre { grid-column: 1 / span 3; font-size: var(--t-xl); font-stretch: 85%; }
   .rapide-col { grid-column: span 3; }
   .rapide-liste { list-style: none; display: grid; gap: 0.4rem; margin-top: 0.75rem; }
   .rapide-col .mono { margin-bottom: 0.75rem; }

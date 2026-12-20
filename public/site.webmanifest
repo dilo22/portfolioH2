@@ -5,8 +5,8 @@
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ],
-  "theme_color": "#F1EFE6",
-  "background_color": "#F1EFE6",
+  "theme_color": "#FBFAF6",
+  "background_color": "#FBFAF6",
   "display": "browser",
   "lang": "fr"
 }

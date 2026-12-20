@@ -183,8 +183,8 @@ const H = `h${niveau}` as "h2" | "h3";
 
   .li-scene { position: relative; }
   .li-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .li-traits :global(path) { fill: none; stroke: #4a4844; stroke-width: 1; transition: stroke 0.3s, stroke-width 0.3s, opacity 0.3s; }
-  .li-traits :global(path.apercu) { stroke: #8d887d; stroke-width: 1.5; }
+  .li-traits :global(path) { fill: none; stroke: #5a72c0; stroke-width: 1; transition: stroke 0.3s, stroke-width 0.3s, opacity 0.3s; }
+  .li-traits :global(path.apercu) { stroke: #93a6e0; stroke-width: 1.5; }
   .li-traits :global(path.on) {
     stroke: var(--vermillon); stroke-width: 2.25;
     transition: stroke-dashoffset 0.7s var(--ease) calc(var(--i) * 0.22s), stroke 0.3s;
@@ -196,7 +196,7 @@ const H = `h${niveau}` as "h2" | "h3";
   .li-noeud {
     display: inline-block; text-align: left; background: var(--fond); border: 1px solid transparent; cursor: pointer;
     padding: 0.4rem 0.6rem; margin-left: -0.6rem; min-height: 40px;
-    font-family: var(--f-display); font-size: clamp(1.05rem, 0.8rem + 0.8vw, 1.6rem); line-height: 1.15; color: var(--texte-2);
+    font-family: var(--f-texte); font-size: clamp(1.05rem, 0.8rem + 0.6vw, 1.4rem); line-height: 1.35; color: var(--texte-2);
     transition: color 0.25s, border-color 0.25s, background 0.25s;
   }
   .li-noeud:hover { color: var(--texte); border-color: var(--filet); }

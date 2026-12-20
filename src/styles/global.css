@@ -1,54 +1,62 @@
 /* =========================================================================
-   H² — système graphique
-   Palette : ivoire / encre / vermillon (le vermillon est réservé à la
-   « liaison » : ce qui relie, ce qui multiplie, ce qui est à moi).
+   H² — système graphique « deux encres »
+   Le site est imprimé comme une risographie : deux encres seulement,
+   un bleu (la technologie, le texte) et un rose fluo (l'humain, la liaison),
+   sur un papier blanc à grain. Là où les deux encres se superposent
+   (mix-blend-mode: multiply), une troisième couleur apparaît : H × H.
    Contrastes vérifiés (WCAG 2.2) :
-     encre / ivoire 15.6:1 · graphite / ivoire 6.1:1
-     vermillon-texte / ivoire 4.9:1 · vermillon-clair / encre 4.5:1
-     #D93824 réservé aux formes et aux textes ≥ 24px (4.0:1)
+     bleu / papier 8.0:1 · bleu-2 / papier 5.3:1 · rose-texte / papier 6.0:1
+     papier / bleu 8.0:1 · rose-clair / bleu 5.4:1
+     rose fluo #F23590 : formes et grands textes uniquement (3.5:1)
    ========================================================================= */
 
 :root {
-  --ivoire: #f1efe6;
-  --papier: #e7e3d6;
-  --encre: #171717;
-  --graphite: #5c5850;
-  --filet: #c9c4b5;
-  --vermillon: #d93824;
-  --vermillon-texte: #c1301d;
-  --vermillon-clair: #e8452f;
+  /* Noms historiques conservés, valeurs « deux encres » */
+  --ivoire: #fbfaf6;          /* papier */
+  --papier: #fde3ef;          /* papier teinté rose (aplat à 15 %) */
+  --encre: #2a44a0;           /* encre bleue */
+  --graphite: #56649a;        /* bleu tramé (texte secondaire) */
+  --filet: #b9c0db;
+  --vermillon: #f23590;       /* encre rose fluo */
+  --vermillon-texte: #b4126a; /* rose lisible en texte */
+  --vermillon-clair: #ffb8dc; /* rose sur fond bleu */
+  --bleu: var(--encre);
+  --rose: var(--vermillon);
   --fond: var(--ivoire);
   --texte: var(--encre);
   --texte-2: var(--graphite);
   --accent: var(--vermillon);
   --accent-texte: var(--vermillon-texte);
 
-  --f-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --f-texte: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-display: "Anybody Variable", "Arial Black", Impact, sans-serif;
+  --f-texte: "Atkinson Hyperlegible Next Variable", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Anybody Variable", "Arial Narrow", sans-serif;
 
   --marge: clamp(1rem, 4vw, 3.5rem);
   --gouttiere: clamp(0.75rem, 2vw, 1.5rem);
   --max: 1440px;
 
-  --t-xs: 0.8125rem;
-  --t-s: 0.9375rem;
+  --t-xs: 0.875rem;
+  --t-s: 1rem;
   --t-m: 1.125rem;
   --t-l: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
   --t-xl: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem);
-  --t-xxl: clamp(2.6rem, 1.2rem + 6vw, 7rem);
+  --t-xxl: clamp(2.5rem, 1.1rem + 5.6vw, 6.4rem);
   --t-geant: clamp(4.5rem, 1rem + 16vw, 17rem);
 
   --ease: cubic-bezier(0.65, 0, 0.2, 1);
   --header-h: 4.25rem;
+  /* Décalage de calage : l'encre rose n'est jamais parfaitement repérée */
+  --cale: 0.045em;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .27 0 0 0 0 .63 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
 .inverse {
   --fond: var(--encre);
   --texte: var(--ivoire);
-  --texte-2: #a8a398;
-  --filet: #3a3936;
+  --texte-2: #cdd3ec;
+  --filet: #5068b4;
   --accent-texte: var(--vermillon-clair);
   background: var(--fond);
   color: var(--texte);
@@ -74,7 +82,6 @@ body {
   font-family: var(--f-texte);
   font-size: var(--t-m);
   line-height: 1.55;
-  font-variation-settings: "wdth" 100;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -85,12 +92,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 a:hover { text-decoration-color: var(--accent); }
 button { font: inherit; color: inherit; }
 p { margin: 0 0 1em; text-wrap: pretty; }
-h1, h2, h3, h4 { margin: 0; font-weight: 420; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-weight: 760; text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; }
 figure { margin: 0; }
 abbr[title] { text-decoration: none; }
 
-::selection { background: var(--vermillon); color: var(--ivoire); }
+::selection { background: var(--vermillon); color: var(--encre); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -111,18 +118,22 @@ abbr[title] { text-decoration: none; }
 .skip:focus { top: 0.5rem; }
 
 /* ---------- Typographie ---------- */
-.display { font-family: var(--f-display); font-weight: 420; line-height: 0.98; letter-spacing: -0.015em; font-optical-sizing: auto; }
-.display em, .italique { font-style: italic; }
-.mono { font-family: var(--f-mono); font-size: var(--t-xs); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.45; font-weight: 500; }
+.display { font-family: var(--f-display); font-weight: 780; font-stretch: 112%; line-height: 0.92; letter-spacing: -0.025em; }
+/* L'accent d'un titre n'est pas en italique : il change d'encre et de chasse,
+   comme deux caractères en bois de largeurs différentes sur la même ligne. */
+.display em { font-style: normal; font-stretch: 78%; font-weight: 800; letter-spacing: -0.01em; color: var(--vermillon); mix-blend-mode: multiply; }
+.inverse .display em { color: var(--vermillon-clair); mix-blend-mode: normal; }
+.italique { font-style: italic; }
+.mono { font-family: var(--f-mono); font-size: var(--t-xs); font-stretch: 78%; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.4; font-weight: 700; }
 .mono-n { font-family: var(--f-mono); font-size: var(--t-s); }
-.etroit { font-stretch: 72%; font-variation-settings: "wdth" 72; }
-.large { font-stretch: 118%; font-variation-settings: "wdth" 118; }
+.etroit { font-stretch: 72%; }
+.large { font-stretch: 118%; }
 .chapeau { font-size: var(--t-l); line-height: 1.35; max-width: 36ch; }
 .texte-2 { color: var(--texte-2); }
 .accent { color: var(--accent-texte); }
 .exp {
   font-family: var(--f-display);
-  font-weight: 500;
+  font-weight: 800;
   font-size: 0.55em;
   vertical-align: 0.85em;
   line-height: 0;
@@ -161,9 +172,37 @@ abbr[title] { text-decoration: none; }
   font-family: var(--f-mono); font-size: var(--t-s); text-transform: uppercase; letter-spacing: 0.04em;
   text-decoration: none; transition: background 0.2s, color 0.2s;
 }
-.bouton:hover { background: var(--texte); color: var(--fond); }
-.bouton.plein { background: var(--texte); color: var(--fond); }
+.bouton { border-width: 2px; font-weight: 700; font-stretch: 90%; }
+.bouton:hover { background: var(--vermillon); border-color: var(--vermillon); color: var(--encre); }
+.bouton.plein { background: var(--texte); color: var(--fond); border-color: var(--texte); }
 .bouton.plein:hover { background: var(--vermillon); border-color: var(--vermillon); color: var(--encre); }
+.inverse .bouton:hover, .inverse .bouton.plein:hover { background: var(--vermillon-clair); border-color: var(--vermillon-clair); color: var(--encre); }
+
+/* ---------- Effets d'impression ---------- */
+/* Grain du papier, imprimé par-dessus tout, sans jamais gêner la lecture */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background-image: var(--grain); background-size: 220px; opacity: 0.13; mix-blend-mode: multiply;
+}
+/* Trame de demi-teinte rose */
+.trame {
+  background-image: radial-gradient(circle, var(--vermillon) 28%, transparent 30%);
+  background-size: 9px 9px;
+}
+/* Mauvais repérage : une ombre rose décalée sous les grands titres */
+.cale { text-shadow: var(--cale) var(--cale) 0 var(--vermillon); }
+.inverse .cale { text-shadow: var(--cale) var(--cale) 0 #e0338a; }
+/* Image imprimée : se fond dans le papier, avec un aplat rose mal calé derrière */
+.imprime { position: relative; isolation: isolate; }
+.imprime::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--vermillon); transform: translate(7px, 7px);
+}
+.imprime img { mix-blend-mode: multiply; }
+/* Toutes les images du site sont « imprimées » : plaque rose mal calée */
+.media:has(img) { background: none; }
+.media img, .f-img img { box-shadow: 7px 7px 0 var(--vermillon); }
+.inverse .media img { box-shadow: 7px 7px 0 var(--vermillon-clair); }
 
 /* ---------- Brouillons (À compléter) ---------- */
 .draft {
@@ -174,6 +213,7 @@ abbr[title] { text-decoration: none; }
   outline: 1px dashed currentColor; outline-offset: 2px;
   padding: 0 0.3em;
 }
+.draft { font-family: var(--f-texte); }
 .draft::before { content: "À compléter — "; font-weight: 600; }
 .draft.valider::before { content: "Formulation à valider — "; }
 
@@ -205,7 +245,7 @@ abbr[title] { text-decoration: none; }
     linear-gradient(to top right, transparent calc(50% - 0.5px), var(--filet) 50%, transparent calc(50% + 0.5px)),
     var(--papier);
 }
-.inverse .media-vide { background: #222; border-color: #555; color: #a8a398; }
+.inverse .media-vide { background: #2f4aa8; border-color: #7f92d0; color: #cdd3ec; }
 
 /* ---------- Mouvement ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -220,6 +260,7 @@ abbr[title] { text-decoration: none; }
 @media print {
   .site-header, .site-footer, .skip, [data-no-print] { display: none !important; }
   body { background: #fff; }
+  body::after { display: none; }
 }
 .media-zoom { display: block; cursor: zoom-in; }
 .media-zoom img { transition: transform 0.5s var(--ease); }

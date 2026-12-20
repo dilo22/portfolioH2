@@ -10,20 +10,19 @@ const src = readFileSync(root + "src/lib/logo.ts", "utf8");
 const get = (n) => src.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
 const [liaison, hiba, hedil] = ["liaison", "hibaStem", "hedilStem"].map(get);
 const font = (p) => "data:font/woff2;base64," + readFileSync(root + "node_modules/" + p).toString("base64");
-const logo = (c = "#171717", v = "#D93824") => `<svg viewBox="0 0 604 566"><path fill="${c}" d="${hiba}"/><path fill="${c}" d="${hedil}"/><path fill="${v}" d="${liaison}"/></svg>`;
+const logo = (c = "#2A44A0", v = "#F23590") => `<svg viewBox="0 0 604 566"><path fill="${c}" d="${hiba}"/><path fill="${c}" d="${hedil}"/><path fill="${v}" d="${liaison}"/></svg>`;
 const og = `<html><head><style>
-@font-face{font-family:B;src:url(${font("@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2")})}
-@font-face{font-family:B;font-style:italic;src:url(${font("@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2")})}
-@font-face{font-family:M;src:url(${font("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")})}
-body{margin:0;width:1200px;height:630px;background:#F1EFE6;color:#171717;display:grid;grid-template-columns:520px 1fr;align-items:center;font-family:B}
+@font-face{font-family:B;font-weight:100 900;font-stretch:50% 150%;src:url(${font("@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2")})}
+@font-face{font-family:M;font-weight:200 800;src:url(${font("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2")})}
+body{margin:0;width:1200px;height:630px;background:#FBFAF6;color:#2A44A0;display:grid;grid-template-columns:520px 1fr;align-items:center;font-family:B}
 .l{padding:60px 0 60px 70px}.l svg{width:100%}
 .t{padding:0 70px 0 40px}
-.k{font-family:M;font-size:20px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
-h1{font-weight:400;font-size:86px;line-height:.95;margin:0 0 28px;letter-spacing:-.02em}h1 span{color:#D93824}
-p{font-size:30px;margin:0;line-height:1.2}
-.b{position:absolute;left:0;right:0;bottom:0;height:14px;background:#171717}
-</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — HIBA Hedil</div><h1>La créativité à la puissance <span>H</span>.</h1><p><i>Je ne suis pas une somme de compétences. Je suis leur multiplication.</i></p></div><div class="b"></div></body></html>`;
-const icon = (s) => `<html><body style="margin:0;width:${s}px;height:${s}px;background:#F1EFE6;display:grid;place-items:center"><div style="width:${s * 0.72}px">${logo()}</div></body></html>`;
+.k{font-family:B;font-weight:700;font-stretch:78%;font-size:22px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:28px}
+h1{font-weight:780;font-stretch:112%;font-size:70px;line-height:.95;margin:0 0 28px;letter-spacing:-.025em;text-shadow:3px 3px 0 #F23590}h1 span{color:#F23590}
+p{font-family:M;font-size:30px;margin:0;line-height:1.2}
+.b{position:absolute;left:0;right:0;bottom:0;height:14px;background:#2A44A0}
+</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — HIBA Hedil</div><h1>La créativité à la puissance <span>H</span>.</h1><p>Je ne suis pas une somme de compétences. Je suis leur multiplication.</p></div><div class="b"></div></body></html>`;
+const icon = (s) => `<html><body style="margin:0;width:${s}px;height:${s}px;background:#FBFAF6;display:grid;place-items:center"><div style="width:${s * 0.72}px">${logo()}</div></body></html>`;
 const b = await chromium.launch();
 const shot = async (html, w, h, out) => {
   const p = await b.newPage({ viewport: { width: w, height: h } });
