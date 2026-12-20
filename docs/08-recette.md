@@ -1,0 +1,47 @@
+# 08 — Recette : tests réalisés et résultats
+
+Mesures prises le 20 décembre 2026 sur le build statique servi par `astro preview` (Chromium headless, Playwright).
+
+## Build
+
+- `npm run build` : **30 pages générées**, aucune erreur ni avertissement.
+
+## Accessibilité (axe-core, `npm run check:a11y`)
+
+- 17 pages représentatives × 2 largeurs (1440 px et 390 px) : **aucune violation détectée**.
+- Deux erreurs réelles trouvées puis corrigées pendant la refonte : `aria-pressed` posé sur `<html>` ; liens imbriqués dans un SVG `role="img"` (atlas).
+- Limites : axe ne couvre qu'une partie des critères. **Aucune conformité RGAA n'est revendiquée** ; pas de test avec lecteur d'écran réel ni d'audit humain.
+
+## Liens internes
+
+- 1 733 liens et ancres internes vérifiés sur les 30 pages : **0 cassé** (1 lien corrigé : `/projets/#la-balise` → `/projets/la-balise/`).
+
+## Erreurs JavaScript
+
+- 29 pages × 2 largeurs, chargées et défilées jusqu'en bas : **aucune erreur de console ni exception**.
+
+## Performance (réseau simulé : 10 Mbit/s, 40 ms de latence)
+
+| Page | LCP 1440 | CLS 1440 | LCP 390 | CLS 390 | Transfert |
+|---|---|---|---|---|---|
+| / | 532 ms | 0,009 | 476 ms | 0,006 | 467 Ko |
+| /origines/ | 268 ms | 0,003 | 244 ms | 0,002 | 288 Ko |
+| /projets/ | 260 ms | 0,003 | 252 ms | 0,002 | 334 Ko |
+| /laboratoire/ | 260 ms | 0,080 | 248 ms | 0,014 | 287 Ko |
+| /la-suite/ | 236 ms | 0,006 | 232 ms | 0,029 | 279 Ko |
+
+- Le serveur de prévisualisation ne compresse pas : en production (gzip/brotli), le transfert sera nettement inférieur.
+- Corrigé pendant la recette : décalage de mise en page de 0,142 sur `/la-suite/` en mobile (le titre passait à deux lignes au chargement de Fraunces) → hauteur réservée ; polices latines préchargées sur toutes les pages.
+
+## Contrôles visuels (captures relues)
+
+Accueil (chapitres 0 à ∞, desktop et 390 × 844), table de conception (desktop et mobile), étude ON, fiche La Balise, atlas, démo Lambert, observatoire, chambre noire et étude du logo, portrait multiple, fiches Origines avec photos.
+
+## Problèmes restants
+
+1. **Poids du HTML de l'accueil** : 551 Ko non compressés (le monde est un SVG en ligne). Acceptable compressé, mais à surveiller ; piste : sortir les gravures en fichiers SVG externes mis en cache.
+2. **CLS de `/laboratoire/` en desktop** : 0,08, sous le seuil de 0,1 mais le plus élevé du site.
+3. **Contenus manquants** : nombreuses notes « À compléter » (voir `07-contenus-a-fournir.md`). `showDrafts` est encore à `true`.
+4. **Photos** : identité et contexte à confirmer (voir `06-assets-et-prompts.md`).
+5. **Salut scout** : la représentation reste en attente de validation par le mouvement.
+6. **Non testé** : Safari et Firefox réels, lecteurs d'écran (NVDA, VoiceOver), appareils mobiles physiques, `astro check` (paquet `@astrojs/check` non installé).
