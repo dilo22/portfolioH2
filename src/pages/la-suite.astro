@@ -1,9 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHead from "../components/PageHead.astro";
 import Draft from "../components/Draft.astro";
 import T from "../components/T.astro";
 import { contact, liens } from "../data/site";
+/** Fond étoilé : positions fixes (aucun hasard au rendu). */
+let graine = 7;
+const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+const etoilesFond = Array.from({ length: 90 }, () => [alea() * 640, alea() * 330, 0.4 + alea() * 0.9].map((v) => +v.toFixed(1)));
+const astres = [
+  { x: 180, y: 120, r: 4, label: "Master CIMPN", href: "#horizons-titre", aria: "Étoile : le master CIMPN, prochaine étape", ax: -12, anchor: "end" },
+  { x: 300, y: 70, r: 3, label: "Piloter", href: "#h-1", aria: "Étoile : piloter des projets numériques" },
+  { x: 390, y: 160, r: 3, label: "Innover là où le numérique exclut", href: "#h-2", aria: "Étoile : innover là où le numérique exclut", ax: 0, ay: -14, anchor: "middle" },
+  { x: 270, y: 230, r: 3, label: "Relier les métiers", href: "#h-3", aria: "Étoile : relier les métiers", ax: -12, anchor: "end" },
+  { x: 520, y: 250, r: 3.5, label: "Peut-être le vôtre", href: "#contact", aria: "Étoile inconnue : peut-être votre projet — aller au contact", inconnu: true, ax: 0, ay: 28, anchor: "middle" },
+];
+const constellation = "M180 120L300 70L390 160L270 230L180 120";
 const horizons = [
   { t: "Piloter des projets numériques", d: "Coordonner une équipe, un budget, des partenaires et un calendrier pour qu'une idée tienne dans le réel." },
   { t: "Innover là où le numérique exclut", d: "Concevoir des dispositifs qui rendent le numérique accessible : médiation, inclusion, culture, services publics." },
@@ -11,14 +22,36 @@ const horizons = [
 ];
 ---
 <Base title="H∞ — La suite" description="Ambitions, master CIMPN, collaborations possibles, CV et contact de HIBA Hedil.">
-  <PageHead k="inf" label="La suite" titre="La puissance<br /><em>qui reste à écrire.</em>">
-    <p>Ce que je veux construire après, avec qui, et comment me joindre.</p>
-  </PageHead>
+  <section class="observatoire inverse" aria-labelledby="t-obs">
+    <div class="cadre obs-g">
+      <div class="obs-texte">
+        <p class="mono accent-clair">H<sup>∞</sup> — L'observatoire</p>
+        <h1 id="t-obs" class="display obs-titre">La puissance qui reste <em>à écrire</em></h1>
+        <p>La nuit tombée sur le paysage de l'accueil, on lève les yeux. Chaque étoile est une ambition ; l'une d'elles n'a pas encore de nom.</p>
+      </div>
+      <svg class="ciel" viewBox="0 0 640 420" role="group" aria-label="Carte du ciel : quatre ambitions et une étoile inconnue">
+        <g class="fond" aria-hidden="true">
+          {etoilesFond.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+          <path d="M40 380 Q320 300 600 380" class="horizon" />
+          <path d="M70 402l46 -42l10 8l-44 40ZM104 372l-18 34M104 372l20 34M98 362l8 -8" class="lunette" />
+          <text x="132" y="400" class="cote">lunette — 21 h, plein sud</text>
+        </g>
+        <path d={constellation} class="trait-c" aria-hidden="true" />
+        {astres.map((e) => (
+          <a href={e.href} class:list={["astre", { inconnu: e.inconnu }]} aria-label={e.aria}>
+            {e.inconnu ? <circle cx={e.x} cy={e.y} r="9" class="halo-c" /> : null}
+            <path d={`M${e.x} ${e.y - e.r * 2.4}L${e.x + e.r * 0.5} ${e.y - e.r * 0.5}L${e.x + e.r * 2.4} ${e.y}L${e.x + e.r * 0.5} ${e.y + e.r * 0.5}L${e.x} ${e.y + e.r * 2.4}L${e.x - e.r * 0.5} ${e.y + e.r * 0.5}L${e.x - e.r * 2.4} ${e.y}L${e.x - e.r * 0.5} ${e.y - e.r * 0.5}Z`} class="branches" />
+            <text x={e.x + (e.ax ?? 12)} y={e.y + (e.ay ?? 4)} text-anchor={e.anchor ?? "start"}>{e.label}</text>
+          </a>
+        ))}
+      </svg>
+    </div>
+  </section>
 
   <section class="horizons section" aria-labelledby="horizons-titre">
     <div class="cadre grille">
       <div class="h-intro">
-        <h2 id="horizons-titre" class="display">Prochaine étape : le master CIMPN.</h2>
+        <h2 id="horizons-titre" class="display">Prochaine étape : le master CIMPN</h2>
         <p>
           Communication, Innovation et Management des projets numériques, à Ingémédia. C'est le prolongement logique d'un parcours qui relie déjà
           le code, la communication et l'encadrement de groupes : apprendre à piloter des projets plus grands, avec plus de monde, et plus de rigueur.
@@ -27,7 +60,7 @@ const horizons = [
       </div>
       <ol class="h-liste">
         {horizons.map((h, i) => (
-          <li data-reveal>
+          <li id={`h-${i + 1}`}>
             <span class="mono accent">∞.{i + 1}</span>
             <h3 class="display">{h.t}</h3>
             <p>{h.d}</p>
@@ -37,10 +70,10 @@ const horizons = [
     </div>
   </section>
 
-  <section class="contact inverse section" aria-labelledby="contact-titre">
+  <section id="contact" class="contact inverse section" aria-labelledby="contact-titre">
     <div class="cadre grille contact-g">
       <div class="c-gauche">
-        <h2 id="contact-titre" class="display c-titre">Écrivez-moi.</h2>
+        <h2 id="contact-titre" class="display c-titre">Écrivez-moi</h2>
         <p class="c-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
         <button type="button" class="bouton" data-copier={contact.email}>Copier l'adresse</button>
         <p class="sr-only" aria-live="polite" data-copie-statut></p>
@@ -97,6 +130,29 @@ const horizons = [
 </script>
 
 <style>
+  .observatoire { background: #171717; color: #F1EFE6; padding-block: clamp(2.5rem, 6vw, 5rem); border-bottom: 1px solid #3A3833; }
+  .obs-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gouttiere); align-items: center; }
+  .accent-clair { color: #E8452F; }
+  .obs-titre { font-size: var(--t-xl); margin: 0.75rem 0 1.25rem; }
+  .obs-texte p:last-child { color: #CFCBC0; max-width: 40ch; }
+  .ciel { width: 100%; height: auto; overflow: visible; }
+  .fond circle { fill: #F1EFE6; opacity: 0.55; }
+  .horizon { fill: none; stroke: #5C5850; }
+  .lunette { fill: none; stroke: #8A857A; stroke-width: 1.4; }
+  .cote { font: 10px var(--f-mono); fill: #8A857A; }
+  .trait-c { fill: none; stroke: #F1EFE6; stroke-opacity: 0.45; stroke-dasharray: 2 5; }
+  .astre { text-decoration: none; }
+  .astre .branches { fill: #F1EFE6; }
+  .astre text { font: 15px var(--f-display); fill: #F1EFE6; }
+  .astre:hover text, .astre:focus-visible text { text-decoration: underline; }
+  .astre:focus-visible { outline: none; }
+  .astre:focus-visible .branches { fill: #E8452F; }
+  .inconnu .branches { fill: none; stroke: #E8452F; stroke-width: 1.2; }
+  .inconnu text { fill: #E8452F; font-style: italic; }
+  .halo-c { fill: none; stroke: #E8452F; stroke-opacity: 0.5; stroke-dasharray: 1 4; animation: tourne 40s linear infinite; transform-origin: 520px 250px; }
+  @keyframes tourne { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .halo-c { animation: none; } }
+  @media (max-width: 900px) { .obs-g { grid-template-columns: 1fr; } .astre text { font-size: 20px; } }
   .horizons .grille { row-gap: 3rem; }
   .h-intro { grid-column: 1 / span 5; }
   .h-intro h2 { font-size: var(--t-xl); margin-bottom: 1.5rem; }

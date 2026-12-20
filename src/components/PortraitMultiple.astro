@@ -1,0 +1,66 @@
+---
+/**
+ * Portrait multiple : aucun visage inventé. Le seul profil utilisé est celui
+ * du logo (le bord intérieur du fût gauche), décliné en calques superposés,
+ * comme des feuilles de papier calque. Chaque calque = une facette attestée.
+ */
+import { hibaStem } from "../lib/logo";
+const calques = [
+  { id: "scout", nom: "Le scout", fait: "Entré enfant, devenu guide.", lien: "/origines/#foulard" },
+  { id: "animateur", nom: "L'animateur", fait: "Premier métier à 18 ans.", lien: "/origines/" },
+  { id: "comedien", nom: "Le comédien", fait: "Pièces jouées, club de littérature, monologue.", lien: "/origines/" },
+  { id: "benevole", nom: "Le bénévole", fait: "De bénéficiaire à responsable de groupes étudiants.", lien: "/origines/#carton" },
+  { id: "informaticien", nom: "L'informaticien", fait: "Licence d'informatique, quinze projets de code.", lien: "/laboratoire/" },
+  { id: "communicant", nom: "Le communicant", fait: "L3 Information-Communication, Ingémédia.", lien: "/qui-suis-je/#parcours-titre" },
+  { id: "chef", nom: "Le chef de projet", fait: "Direction du projet ON, agence Com'Osé.", lien: "/projets/projet-on/" },
+];
+---
+<figure class="portrait" data-portrait>
+  <div class="feuilles" aria-hidden="true">
+    {calques.map((c, i) => (
+      <svg viewBox="420 370 120 260" class="feuille" data-c={c.id} style={`--i:${i}`}>
+        <path d={hibaStem} />
+      </svg>
+    ))}
+  </div>
+  <figcaption>
+    <p class="mono">Portrait multiple — 7 calques</p>
+    <ul class="calques">
+      {calques.map((c) => (
+        <li><button type="button" data-c={c.id} aria-pressed="false"><span class="nom">{c.nom}</span><span class="fait">{c.fait}</span></button></li>
+      ))}
+    </ul>
+    <p class="note mono">Le profil est celui du logo, pas un visage dessiné. <span class="draft">Portrait photographique à fournir, si vous le souhaitez</span></p>
+  </figcaption>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-portrait]")) {
+    const boutons = [...fig.querySelectorAll<HTMLButtonElement>("button[data-c]")];
+    const choisir = (id: string | null) => {
+      boutons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === id)));
+      fig.querySelectorAll<SVGElement>(".feuille").forEach((f) => f.classList.toggle("devant", f.dataset.c === id));
+      fig.classList.toggle("un-calque", !!id);
+    };
+    boutons.forEach((b) => b.addEventListener("click", () => choisir(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.c!)));
+  }
+</script>
+
+<style>
+  .portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; margin: 0; align-items: start; }
+  .feuilles { position: relative; aspect-ratio: 120 / 260; max-height: 30rem; }
+  .feuille { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate(calc(var(--i) * 7px), calc(var(--i) * -5px)); transition: transform 0.5s var(--ease), opacity 0.5s; }
+  .feuille path { fill: rgba(231, 227, 214, 0.35); stroke: #171717; stroke-width: 0.6; }
+  .feuille:last-child path { fill: #171717; }
+  .un-calque .feuille { opacity: 0.25; }
+  .un-calque .feuille.devant { opacity: 1; transform: translate(-6px, 6px); }
+  .un-calque .feuille.devant path { fill: #171717; stroke: #D93824; stroke-width: 1.2; }
+  figcaption > .mono:first-child { color: var(--accent-texte); margin-bottom: 0.75rem; }
+  .calques { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--encre); }
+  .calques button { display: grid; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--filet); padding: 0.5rem 0; cursor: pointer; color: var(--texte); min-height: 44px; }
+  .calques button:hover .nom, .calques button[aria-pressed="true"] .nom { color: var(--accent-texte); }
+  .nom { font-family: var(--f-display); font-size: var(--t-m); }
+  .fait { font-size: var(--t-xs); color: var(--texte-2); }
+  .note { margin-top: 0.75rem; font-size: 0.6875rem; text-transform: none; color: var(--texte-2); }
+  @media (max-width: 700px) { .portrait { grid-template-columns: 1fr; } .feuilles { max-width: 14rem; } }
+</style>

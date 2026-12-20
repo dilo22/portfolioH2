@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import { references, type Nature } from "../data/references";
+const natures: Record<Nature, { label: string; aide: string }> = {
+  citation: { label: "Citation", aide: "phrase authentique, citée avec sa source" },
+  reformulation: { label: "Reformulation", aide: "idée d'un auteur, dite avec mes mots" },
+  fait: { label: "Fait", aide: "fait historique ou scientifique vérifiable" },
+  personnel: { label: "Phrase personnelle", aide: "mon interprétation, signée comme telle" },
+};
+---
+<Base title="Ce que vous n'avez peut-être pas remarqué — H²" description="Les références cachées dans le portfolio H² de HIBA Hedil : Dijkstra, Euler, Shannon, Hall, Jakobson, Goffman, Mauss… Chaque note dit si elle est une citation, une reformulation, un fait ou une phrase personnelle.">
+  <header class="cadre tete">
+    <p class="mono accent">Notes de marge</p>
+    <h1 class="display">Ce que vous n'avez peut-être pas remarqué</h1>
+    <p class="chapeau">Les petits chiffres en exposant, sur tout le site, renvoient ici. Chaque référence dit ce qu'elle est : une citation exacte, une idée reformulée, un fait vérifiable ou une phrase de moi. Aucune citation n'est inventée ; une traduction usuelle est signalée comme telle.</p>
+    <dl class="natures">
+      {Object.entries(natures).map(([k, v]) => <div><dt><span class="nature" data-n={k}>{v.label}</span></dt><dd>{v.aide}</dd></div>)}
+    </dl>
+  </header>
+
+  <ol class="cadre liste">
+    {references.map((r) => (
+      <li id={r.id} class="ref-item">
+        <p class="num mono" aria-hidden="true">{r.n}</p>
+        <div>
+          <p class="mono qui">{r.auteur} <span class="nature" data-n={r.nature}>{natures[r.nature].label}</span></p>
+          <h2 class="display">{r.concept}</h2>
+          <p>{r.explication}</p>
+          <dl class="meta">
+            <div><dt class="mono">Où</dt><dd>{r.ou}</dd></div>
+            <div><dt class="mono">Pourquoi</dt><dd>{r.pourquoi}</dd></div>
+            <div><dt class="mono">Source</dt><dd>{r.source}</dd></div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .tete { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; border-bottom: 1px solid var(--encre); }
+  .tete h1 { font-size: var(--t-xxl); margin: 0.75rem 0 1.25rem; max-width: 18ch; }
+  .chapeau { max-width: 60ch; }
+  .natures { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem var(--gouttiere); margin-top: 1.75rem; }
+  .natures dd { margin: 0.3rem 0 0; font-size: var(--t-s); color: var(--texte-2); }
+  .nature { display: inline-block; font-family: var(--f-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.1rem 0.45rem; border: 1px solid var(--encre); margin-left: 0.4rem; vertical-align: 0.1em; }
+  dt > .nature { margin-left: 0; }
+  .nature[data-n="citation"] { background: var(--encre); color: var(--ivoire); }
+  .nature[data-n="reformulation"] { border-style: dashed; }
+  .nature[data-n="personnel"] { border-color: var(--accent-texte); color: var(--accent-texte); }
+  .liste { list-style: none; padding-block: 2rem 4rem; }
+  .ref-item { display: grid; grid-template-columns: 4rem minmax(0, 46rem); gap: var(--gouttiere); padding: 2rem 0; border-bottom: 1px solid var(--filet); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .ref-item:target { background: linear-gradient(90deg, rgba(217, 56, 36, 0.07), transparent 70%); }
+  .num { font-size: var(--t-xl); color: var(--accent-texte); line-height: 1; }
+  .qui { text-transform: none; color: var(--texte-2); }
+  .ref-item h2 { font-size: var(--t-l); margin: 0.4rem 0 0.75rem; }
+  .meta { display: grid; gap: 0.5rem; margin-top: 1rem; font-size: var(--t-s); }
+  .meta div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; border-top: 1px solid var(--filet); padding-top: 0.5rem; }
+  .meta dt { color: var(--texte-2); }
+  .meta dd { margin: 0; }
+  @media (max-width: 640px) { .ref-item { grid-template-columns: 1fr; gap: 0.25rem; } .meta div { grid-template-columns: 1fr; gap: 0.15rem; } }
+</style>

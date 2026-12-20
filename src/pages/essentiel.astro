@@ -5,6 +5,8 @@ import Exp from "../components/Exp.astro";
 import { site, contact, liens } from "../data/site";
 import { parcours, forces, chantiers } from "../data/profil";
 import { sites } from "../data/sites";
+import { projets } from "../data/projets";
+const on = projets[0];
 import { devProjets } from "../data/dev";
 const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation/.test(x.slug));
 ---
@@ -26,7 +28,11 @@ const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturati
 
     <div class="ess-g">
       <section class="bloc bloc-large" aria-labelledby="e1">
-        <h2 id="e1" class="mono">Sites en ligne</h2>
+        <h2 id="e1" class="mono">Projet phare</h2>
+        <p class="display ess-projet"><a href="/projets/projet-on/">Projet ON</a> <span class="mono texte-2">direction de projet</span></p>
+        <p>{on.resume}</p>
+        <p class="texte-2">{on.cadre}. Six étudiants de l'agence Com'Osé ; première soutenance le 11 décembre 2026, l'idée est validée.</p>
+        <h2 class="mono ess-sous">Trois sites issus du projet</h2>
         <ul class="ess-sites">
           {sites.map((x) => (
             <li>
@@ -35,7 +41,7 @@ const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturati
             </li>
           ))}
         </ul>
-        <a class="lien-fleche" href="/projets/">Fonctions et captures</a>
+        <a class="lien-fleche" href="/projets/projet-on/">L'étude de cas complète</a>
       </section>
 
       <section class="bloc" aria-labelledby="e2">

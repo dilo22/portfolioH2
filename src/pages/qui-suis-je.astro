@@ -1,13 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import PortraitMultiple from "../components/PortraitMultiple.astro";
 import T from "../components/T.astro";
 import Draft from "../components/Draft.astro";
 import Media from "../components/Media.astro";
 import { intro, parcours, traits, methode, innovation, forces, chantiers, objectifChantier } from "../data/profil";
 ---
 <Base title="H¹ — Qui suis-je ?" description="Personnalité, parcours, valeurs, manière de penser et axes de progression de HIBA Hedil, étudiant en Information-Communication à Ingémédia.">
-  <PageHead k="1" label="Qui suis-je ?" titre="Exigeant, drôle,<br /><em>en chantier.</em>">
+  <PageHead k="1" label="Qui suis-je ?" titre="Exigeant, drôle,<br /><em>en chantier</em>">
     <p>Une présentation qui n'est pas une biographie : ce que je suis, comment je pense, et ce que je n'ai pas encore réglé.</p>
   </PageHead>
 
@@ -18,7 +19,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
         <p>« {intro.phrase} »</p>
       </blockquote>
       <div class="ouv-portrait">
-        <Media m={{ alt: "Portrait de HIBA Hedil", attendu: "Portrait personnel, lumière naturelle, format vertical" }} ratio="3/4" />
+        <PortraitMultiple />
       </div>
     </div>
   </section>
@@ -43,7 +44,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
   <!-- Traits -->
   <section class="traits section" aria-labelledby="traits-titre">
     <div class="cadre grille">
-      <h2 id="traits-titre" class="display traits-titre">Ce qu'on remarque<br /><em>en premier.</em></h2>
+      <h2 id="traits-titre" class="display traits-titre">Ce qu'on remarque<br /><em>en premier</em></h2>
       <div class="traits-liste">
         {traits.map((t, i) => (
           <article class="trait-item" data-reveal>
@@ -99,7 +100,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
       <div class="chantier-bandeau" aria-hidden="true"><span>Chantier en cours</span><span>Chantier en cours</span><span>Chantier en cours</span><span>Chantier en cours</span></div>
       <div class="grille chantiers-g">
         <div class="chantiers-intro">
-          <h2 id="chantiers-titre" class="display">Ce que je travaille.</h2>
+          <h2 id="chantiers-titre" class="display">Ce que je travaille</h2>
           <p>Je ne me présente pas comme une personne parfaite. Mon défi cette année : être aussi exigeant avec ma façon de collaborer qu'avec le résultat.</p>
         </div>
         <ol class="chantiers-liste">
@@ -121,9 +122,9 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
 
 <style>
   .ouverture .grille { align-items: center; row-gap: 2rem; }
-  .ouv-citation { grid-column: 1 / span 8; margin: 0; font-size: clamp(1.8rem, 1rem + 2.8vw, 3.6rem); line-height: 1.08; }
+  .ouv-citation { grid-column: 1 / span 6; margin: 0; font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); line-height: 1.1; }
   .ouv-citation p::first-letter { color: var(--vermillon); }
-  .ouv-portrait { grid-column: 10 / span 3; transform: rotate(2deg); }
+  .ouv-portrait { grid-column: 8 / span 5; }
 
   .frise { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 2rem; border-top: 1px solid var(--texte); }
   .frise li { padding: 1.25rem 1rem 0 0; position: relative; }
@@ -177,7 +178,7 @@ import { intro, parcours, traits, methode, innovation, forces, chantiers, object
 
   @media (max-width: 900px) {
     .ouv-citation, .traits-titre, .traits-liste, .vision-col:first-child, .vision-col:last-child, .chantiers-intro, .chantiers-liste { grid-column: 1 / -1; }
-    .ouv-portrait { grid-column: 4 / span 6; }
+    .ouv-portrait { grid-column: 1 / -1; }
     .traits-titre { position: static; }
     .frise { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--texte); }
     .frise li { padding: 0 0 1.5rem 1.25rem; }
