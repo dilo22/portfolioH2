@@ -57,13 +57,13 @@ export function dijkstra(g: Graphe, source: string, cible: string): Chemin {
 }
 
 /** Disposition déterministe (ressorts) — calculée au build, jamais au hasard. */
-export function disposer(g: Graphe, largeur: number, hauteur: number, iterations = 600) {
+export function disposer(g: Graphe, largeur: number, hauteur: number, iterations = 600, ressort = 0.62, gravite = 0.012) {
   const n = g.sommets.length;
   const pos = new Map(g.sommets.map((s, i) => {
     const a = (i / n) * Math.PI * 2;
     return [s.id, { x: largeur / 2 + Math.cos(a) * largeur * 0.32, y: hauteur / 2 + Math.sin(a) * hauteur * 0.32 }];
   }));
-  const k = Math.sqrt((largeur * hauteur) / n) * 0.62;
+  const k = Math.sqrt((largeur * hauteur) / n) * ressort;
   for (let it = 0; it < iterations; it++) {
     const t = (1 - it / iterations) * largeur * 0.04;
     const d = new Map(g.sommets.map((s) => [s.id, { x: 0, y: 0 }]));
@@ -85,7 +85,7 @@ export function disposer(g: Graphe, largeur: number, hauteur: number, iterations
       const p = pos.get(s.id)!, v = d.get(s.id)!, l = Math.max(0.01, Math.hypot(v.x, v.y));
       p.x += (v.x / l) * Math.min(l, t); p.y += (v.y / l) * Math.min(l, t);
       // gravité douce vers le centre (garde les sommets isolés dans le cadre)
-      p.x += (largeur / 2 - p.x) * 0.012; p.y += (hauteur / 2 - p.y) * 0.012;
+      p.x += (largeur / 2 - p.x) * gravite; p.y += (hauteur / 2 - p.y) * gravite;
       p.x = Math.min(largeur * 0.94, Math.max(largeur * 0.06, p.x));
       p.y = Math.min(hauteur * 0.92, Math.max(hauteur * 0.08, p.y));
     }

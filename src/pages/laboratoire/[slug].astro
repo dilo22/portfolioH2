@@ -2,17 +2,20 @@
 import Base from "../../layouts/Base.astro";
 import Media from "../../components/Media.astro";
 import Exp from "../../components/Exp.astro";
+import DemoLambert from "../../components/DemoLambert.astro";
 import { devProjets, type DevProjet } from "../../data/dev";
+import { voisins, etiquette } from "../../lib/atlas";
 export function getStaticPaths() {
   return devProjets.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: DevProjet };
-const memes = devProjets.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
+const parSlug = new Map(devProjets.map((x) => [x.slug, x]));
+const proches = voisins(p.slug).slice(0, 5);
 const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.trim()).filter(Boolean);
 ---
 <Base title={`${p.title} — développement`} description={`${p.title} : ${p.shortDescription}`} type="article">
   <article class="cadre fiche">
-    <p class="mono fil"><a href="/laboratoire/"><Exp k="3" /> Laboratoire</a> / {p.category}</p>
+    <p class="mono fil"><a href="/laboratoire/"><Exp k="3" /> L'atlas</a> / {p.category} / Carnet d'ingénieur</p>
     <header class="f-tete">
       <div>
         <p class="mono accent">{p.category}</p>
@@ -20,7 +23,7 @@ const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.tri
         <p class="chapeau">{p.shortDescription}</p>
       </div>
       <p class="f-actions">
-        <a class="bouton" href="/laboratoire/">← Retour</a>
+        <a class="bouton" href="/laboratoire/">← L'atlas</a>
         <a class="bouton plein" href={p.githubUrl} rel="noopener">GitHub</a>
       </p>
     </header>
@@ -50,12 +53,18 @@ const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.tri
       )}
     </section>
 
-    {memes.length > 0 && (
-      <nav class="f-autres" aria-label="Autres projets de la même catégorie">
-        <p class="mono texte-2">Dans la même catégorie</p>
-        <ul>{memes.map((x) => <li><a href={`/laboratoire/${x.slug}/`} class="display">{x.title}</a> <span class="texte-2">— {x.shortDescription}</span></li>)}</ul>
-      </nav>
-    )}
+    {p.slug.startsWith("raytracing") && <DemoLambert />}
+
+    <nav class="f-autres" aria-labelledby="voisins">
+      <h2 id="voisins" class="mono texte-2">Voisins dans l'atlas</h2>
+      {proches.length ? (
+        <ul>{proches.map((v) => (
+          <li><a href={`/laboratoire/${v.slug}/`} class="display">{etiquette(parSlug.get(v.slug)!.title)}</a> <span class="mono note">— en commun : {v.communs.join(", ")} · distance {v.poids}</span></li>
+        ))}</ul>
+      ) : (
+        <p>Aucun point commun déclaré avec les autres projets : ce projet est isolé dans l'atlas.</p>
+      )}
+    </nav>
   </article>
 </Base>
 
@@ -86,5 +95,8 @@ const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.tri
   .f-autres { margin-top: 3rem; border-top: 1px solid var(--filet); padding-top: 1.5rem; }
   .f-autres ul { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.75rem; }
   .f-autres a { font-size: var(--t-l); }
+  .note { font-size: var(--t-xs); text-transform: none; color: var(--texte-2); }
+  .fiche { background-image: linear-gradient(90deg, transparent calc(100% - 1px), rgba(217, 56, 36, 0.25) 0); background-size: 100% 100%; }
+  .f-texte { background-image: repeating-linear-gradient(transparent 0 calc(1.6em - 1px), rgba(23, 23, 23, 0.07) calc(1.6em - 1px) 1.6em); line-height: 1.6; }
   @media (max-width: 900px) { .f-g { grid-template-columns: 1fr; } }
 </style>

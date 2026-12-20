@@ -3,46 +3,227 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import LaboNav from "../../components/LaboNav.astro";
 import Media from "../../components/Media.astro";
+import Ref from "../../components/Ref.astro";
 import { devProjets, devCategories } from "../../data/dev";
+import { atlas, positions, etiquette, corde, ATLAS_L, ATLAS_H } from "../../lib/atlas";
+
+const parSlug = new Map(devProjets.map((p) => [p.slug, p]));
+const isoles = atlas.sommets.filter((s) => !atlas.aretes.some((e) => e.a === s.id || e.b === s.id));
+const forme = { Technique: "rond", Web: "carre", "Cybersécurité": "losange" } as const;
+const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id: s.id, label: s.label })) };
 ---
-<Base title="H³ — Le laboratoire : développement" description="Projets de développement de HIBA Hedil : applications web, outils, moteurs de rendu, jeux, compilation, algorithmique et cybersécurité. Code sur GitHub.">
-  <PageHead k="3" label="Le laboratoire" titre="Ce que je<br /><em>fabrique.</em>" inverse>
-    <p>Mes projets de développement, avec leur nature, leurs technologies et leur code — puis, dans l'onglet voisin, mes créations graphiques.</p>
+<Base title="H³ — Le laboratoire : l'atlas algorithmique" description="Les quinze projets de développement de HIBA Hedil, cartographiés comme un graphe : chaque lien est une technologie partagée. Recherche, filtres et plus court chemin (Dijkstra) entre deux projets.">
+  <PageHead k="3" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
+    <p>Quinze projets de développement. Chaque trait relie deux projets qui partagent au moins une technologie ou une étiquette : la carte n'invente aucun lien.</p>
   </PageHead>
   <LaboNav />
 
-  {devCategories.map((c) => {
-    const liste = devProjets.filter((p) => p.category === c.cat);
-    return liste.length > 0 && (
-      <section class="cat cadre" aria-labelledby={`cat-${c.cat}`}>
-        <div class="cat-tete">
-          <h2 id={`cat-${c.cat}`} class="display">{c.titre} <span class="mono">{liste.length}</span></h2>
-          <p class="texte-2">{c.intro}</p>
-        </div>
-        <ul class="cartes">
-          {liste.map((p) => (
-            <li class="carte">
-              <a class="carte-img" href={`/laboratoire/${p.slug}/`} tabindex="-1" aria-hidden="true">
-                <Media m={{ src: p.imagePath, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />
+  <div class="cadre outils-atlas">
+    <div class="vues" role="group" aria-label="Mode d'affichage" data-modes>
+      <button type="button" aria-pressed="true" data-m="carte">Carte</button>
+      <button type="button" aria-pressed="false" data-m="liste">Liste</button>
+    </div>
+    <label class="champ"><span class="mono">Rechercher</span><input type="search" data-recherche placeholder="Python, jeu, PHP…" /></label>
+    <fieldset class="filtres">
+      <legend class="mono">Catégories</legend>
+      {devCategories.map((c) => <label><input type="checkbox" checked value={c.cat} data-filtre /> <span class:list={["puce", forme[c.cat]]} aria-hidden="true"></span>{c.titre}</label>)}
+    </fieldset>
+    <p class="mono texte-2 compte" aria-live="polite" data-compte>{devProjets.length} projets affichés</p>
+  </div>
+
+  <section class="cadre carte-atlas" data-vue="carte" aria-labelledby="t-carte">
+    <h2 id="t-carte" class="sr-only">Carte des projets</h2>
+    <div class="planche">
+      <svg viewBox={`0 0 ${ATLAS_L} ${ATLAS_H}`} role="img" aria-labelledby="t-svg" data-atlas>
+        <title id="t-svg">Graphe des quinze projets : {atlas.aretes.length} liens fondés sur des technologies communes{isoles.length ? `, ${isoles.length} projet(s) sans voisin` : ""}. La même information est disponible en liste.</title>
+        <g class="aretes">
+          {atlas.aretes.map((e) => {
+            return <path d={corde(e.a, e.b)} data-a={e.a} data-b={e.b} style={`stroke-width:${0.4 + e.communs.length * 0.35}`}><title>{etiquette(parSlug.get(e.a)!.title)} — {etiquette(parSlug.get(e.b)!.title)} : {e.communs.join(", ")} (poids {e.poids})</title></path>;
+          })}
+        </g>
+        <g class="sommets">
+          {atlas.sommets.map((s) => {
+            const p = positions.get(s.id)!, d = parSlug.get(s.id)!;
+            const f = forme[d.category];
+            return (
+              <a href={`/laboratoire/${s.id}/`} class="sommet" data-id={s.id} data-cat={d.category} data-texte={`${d.title} ${d.tech.join(" ")} ${d.tags.join(" ")}`.toLowerCase()} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+                {f === "rond" && <circle r="7" />}
+                {f === "carre" && <rect x="-6.5" y="-6.5" width="13" height="13" />}
+                {f === "losange" && <path d="M0 -9L9 0L0 9L-9 0Z" />}
+                <text x={Math.cos(p.a) * 16} y={Math.sin(p.a) * 16 + 4} text-anchor={Math.abs(Math.cos(p.a)) < 0.2 ? "middle" : Math.cos(p.a) > 0 ? "start" : "end"}>{s.label}</text>
               </a>
-              <p class="mono carte-cat">{p.category}</p>
-              <h3 class="display carte-titre"><a href={`/laboratoire/${p.slug}/`}>{p.title}</a></h3>
-              <p class="carte-desc">{p.shortDescription}</p>
-              <ul class="tags" aria-label="Technologies et thèmes">{p.tags.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
-              <p class="carte-actions">
-                <a class="bouton plein" href={`/laboratoire/${p.slug}/`}>Détails<span class="sr-only"> de {p.title}</span></a>
-                <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>
-                {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Démo<span class="sr-only"> de {p.title}</span></a>}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    );
-  })}
+            );
+          })}
+        </g>
+      </svg>
+      <p class="mono legende-carte">● technique · ■ web · ◆ cybersécurité — épaisseur du trait = nombre de points communs</p>
+    </div>
+
+    <form class="chemin" data-chemin aria-labelledby="t-chemin">
+      <h2 id="t-chemin" class="display">Trouver le plus court chemin</h2>
+      <p class="texte-2">Choisissez deux projets : l'algorithme de Dijkstra<Ref id="dijkstra" /> cherche la suite de liens la plus courte de l'un à l'autre.</p>
+      <div class="selecteurs">
+        <label><span class="mono">Départ</span>
+          <select name="de">{atlas.sommets.map((s, i) => <option value={s.id} selected={s.id === "plus-court-chemin-geometrie-algorithmique"}>{s.label}</option>)}</select>
+        </label>
+        <label><span class="mono">Arrivée</span>
+          <select name="a">{atlas.sommets.map((s) => <option value={s.id} selected={s.id === "mioumarket-site-e-commerce-specialise"}>{s.label}</option>)}</select>
+        </label>
+        <button class="bouton plein" type="submit">Calculer</button>
+      </div>
+      <div class="sortie" aria-live="polite" data-sortie><p class="mono texte-2">Le résultat s'affiche ici.</p></div>
+      <details class="poids">
+        <summary class="mono">Comment les distances sont calculées</summary>
+        <p>Chaque lien pèse 12 divisé par le nombre de points communs entre les deux projets, arrondi au dixième : 1 point commun = 12, 2 = 6, 3 = 4, 4 = 3, 6 = 2. Plus deux projets se ressemblent, plus le pas entre eux est court. Les points communs comparent les technologies et les étiquettes telles qu'elles sont écrites dans les fiches, sans tenir compte des majuscules.</p>
+        {isoles.length > 0 && <p>Sans point commun avec les autres, {isoles.map((s) => s.label).join(", ")} reste isolé : aucun chemin n'y mène, et la carte le montre honnêtement.</p>}
+      </details>
+    </form>
+  </section>
+
+  <div data-vue="liste">
+    {devCategories.map((c) => {
+      const liste = devProjets.filter((p) => p.category === c.cat);
+      return liste.length > 0 && (
+        <section class="cat cadre" aria-labelledby={`cat-${c.cat}`}>
+          <div class="cat-tete">
+            <h2 id={`cat-${c.cat}`} class="display">{c.titre} <span class="mono">{liste.length}</span></h2>
+            <p class="texte-2">{c.intro}</p>
+          </div>
+          <ul class="cartes">
+            {liste.map((p) => (
+              <li class="carte" data-id={p.slug} data-cat={p.category} data-texte={`${p.title} ${p.tech.join(" ")} ${p.tags.join(" ")}`.toLowerCase()}>
+                <a class="carte-img" href={`/laboratoire/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                  <Media m={{ src: p.imagePath, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />
+                </a>
+                <p class="mono carte-cat">{p.category}</p>
+                <h3 class="display carte-titre"><a href={`/laboratoire/${p.slug}/`}>{p.title}</a></h3>
+                <p class="carte-desc">{p.shortDescription}</p>
+                <ul class="tags" aria-label="Technologies et thèmes">{p.tags.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+                <p class="carte-actions">
+                  <a class="bouton plein" href={`/laboratoire/${p.slug}/`}>Carnet<span class="sr-only"> de {p.title}</span></a>
+                  <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>
+                  {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Démo<span class="sr-only"> de {p.title}</span></a>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+  <script type="application/json" id="donnees-atlas" set:html={JSON.stringify(donnees)} />
 </Base>
 
+<script>
+  import { dijkstra, type Graphe } from "../../lib/graphe";
+  const d = JSON.parse(document.getElementById("donnees-atlas")!.textContent!);
+  const g: Graphe = { sommets: d.sommets.map((s: any) => ({ ...s, attributs: [] })), aretes: d.aretes };
+  const nom = new Map<string, string>(d.sommets.map((s: any) => [s.id, s.label]));
+
+  // Carte / liste
+  const groupe = document.querySelector<HTMLElement>("[data-modes]")!;
+  const vues = document.querySelectorAll<HTMLElement>("[data-vue]");
+  const choisir = (m: string) => {
+    vues.forEach((v) => (v.hidden = v.dataset.vue !== m));
+    groupe.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+  };
+  choisir(location.hash === "#liste" ? "liste" : "carte");
+  groupe.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-m]");
+    if (!b) return;
+    choisir(b.dataset.m!);
+    history.replaceState(null, "", b.dataset.m === "liste" ? "#liste" : location.pathname);
+  });
+
+  // Recherche et filtres
+  const recherche = document.querySelector<HTMLInputElement>("[data-recherche]")!;
+  const filtres = [...document.querySelectorAll<HTMLInputElement>("[data-filtre]")];
+  const compte = document.querySelector("[data-compte]")!;
+  const filtrer = () => {
+    const q = recherche.value.trim().toLowerCase();
+    const cats = new Set(filtres.filter((f) => f.checked).map((f) => f.value));
+    const visibles = new Set<string>();
+    document.querySelectorAll<HTMLElement>(".sommet, .carte").forEach((el) => {
+      const ok = cats.has(el.dataset.cat!) && (!q || el.dataset.texte!.includes(q));
+      if (ok) visibles.add(el.dataset.id!);
+      el.classList.toggle("eteint", !ok);
+      if (el.classList.contains("carte")) el.hidden = !ok;
+    });
+    document.querySelectorAll<SVGLineElement>(".aretes path").forEach((l) => l.classList.toggle("eteint", !(visibles.has(l.dataset.a!) && visibles.has(l.dataset.b!))));
+    compte.textContent = `${visibles.size} projet${visibles.size > 1 ? "s" : ""} affiché${visibles.size > 1 ? "s" : ""}`;
+  };
+  recherche.addEventListener("input", filtrer);
+  filtres.forEach((f) => f.addEventListener("change", filtrer));
+
+  // Plus court chemin
+  const form = document.querySelector<HTMLFormElement>("[data-chemin]")!;
+  const sortie = form.querySelector<HTMLElement>("[data-sortie]")!;
+  const calculer = () => {
+    const de = (form.elements.namedItem("de") as HTMLSelectElement).value;
+    const a = (form.elements.namedItem("a") as HTMLSelectElement).value;
+    document.querySelectorAll(".aretes path.actif, .sommet.actif").forEach((x) => x.classList.remove("actif"));
+    if (de === a) { sortie.innerHTML = `<p>Départ et arrivée sont le même projet : distance 0.</p>`; return; }
+    const r = dijkstra(g, de, a);
+    if (!r) { sortie.innerHTML = `<p><strong>Aucun chemin.</strong> ${nom.get(de)} et ${nom.get(a)} n'ont aucune suite de points communs qui les relie : la carte ne crée pas de lien qui n'existe pas.</p>`; return; }
+    const pas: string[] = [];
+    for (let i = 0; i < r.ordre.length - 1; i++) {
+      const x = r.ordre[i], y = r.ordre[i + 1];
+      const e = g.aretes.find((e) => (e.a === x && e.b === y) || (e.a === y && e.b === x))!;
+      document.querySelector(`.aretes path[data-a="${e.a}"][data-b="${e.b}"]`)?.classList.add("actif");
+      pas.push(`<li>${nom.get(x)} → ${nom.get(y)} <span class="pas">— ${e.communs.join(", ")} · poids ${e.poids}</span></li>`);
+    }
+    r.ordre.forEach((id) => document.querySelector(`.sommet[data-id="${id}"]`)?.classList.add("actif"));
+    sortie.innerHTML = `<p><strong>Distance ${r.distance}</strong> en ${r.ordre.length - 1} pas.</p><ol>${pas.join("")}</ol>`;
+  };
+  form.addEventListener("submit", (e) => { e.preventDefault(); calculer(); });
+  calculer();
+</script>
+
 <style>
+  .outils-atlas { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--filet); }
+  .vues { display: flex; border: 1px solid var(--encre); }
+  .vues button { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.45rem 0.9rem; min-height: 40px; background: none; border: 0; cursor: pointer; color: var(--texte); }
+  .vues button + button { border-left: 1px solid var(--encre); }
+  .vues button[aria-pressed="true"] { background: var(--encre); color: var(--ivoire); }
+  .champ { display: grid; gap: 0.3rem; }
+  .champ input { font: inherit; font-size: var(--t-s); padding: 0.5rem 0.7rem; min-height: 40px; border: 1px solid var(--encre); background: var(--ivoire); min-width: 16rem; }
+  .filtres { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
+  .filtres legend { padding: 0; margin-bottom: 0.3rem; float: left; width: 100%; }
+  .filtres label { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--t-s); min-height: 32px; cursor: pointer; }
+  .filtres input { accent-color: #171717; }
+  .puce { display: inline-block; width: 0.7rem; height: 0.7rem; border: 1px solid var(--encre); background: var(--ivoire); }
+  .puce.rond { border-radius: 50%; } .puce.losange { transform: rotate(45deg) scale(0.85); }
+  .compte { margin: 0 0 0 auto; text-transform: none; }
+  :global(html:not(.js)) .outils-atlas { display: none; }
+  :global(html:not(.js)) [data-vue] { display: block !important; }
+
+  .carte-atlas { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 1fr); gap: var(--gouttiere); padding-block: 2rem 3rem; align-items: start; }
+  .planche { border: 1px solid var(--encre); background: var(--papier); background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px); background-size: 20px 20px; padding: 0.5rem; }
+  .planche svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .aretes path { fill: none; stroke: #5C5850; stroke-opacity: 0.55; transition: stroke 0.3s, stroke-opacity 0.3s; }
+  .aretes path.actif { stroke: #D93824; stroke-opacity: 1; stroke-width: 3 !important; }
+  .eteint { opacity: 0.12; }
+  .sommet { cursor: pointer; text-decoration: none; }
+  .sommet circle, .sommet rect, .sommet path { fill: #F1EFE6; stroke: #171717; stroke-width: 1.5; }
+  .sommet text { font: 13px var(--f-display); fill: #171717; paint-order: stroke; stroke: #E7E3D6; stroke-width: 4px; stroke-linejoin: round; }
+  .sommet.actif circle, .sommet.actif rect, .sommet.actif path { fill: #D93824; stroke: #D93824; }
+  .sommet:hover text, .sommet:focus-visible text { text-decoration: underline; }
+  .sommet:focus-visible { outline: none; }
+  .sommet:focus-visible circle, .sommet:focus-visible rect, .sommet:focus-visible path { stroke-width: 4; }
+  .legende-carte { margin: 0.5rem 0 0; font-size: 0.6875rem; text-transform: none; color: var(--texte-2); }
+
+  .chemin { border-top: 3px solid var(--encre); padding-top: 1rem; }
+  .chemin h2 { font-size: var(--t-l); margin-bottom: 0.5rem; }
+  .chemin > p { font-size: var(--t-s); }
+  .selecteurs { display: grid; gap: 0.75rem; margin: 1rem 0; }
+  .selecteurs label { display: grid; gap: 0.3rem; }
+  .selecteurs select { font: inherit; font-size: var(--t-s); padding: 0.45rem 0.6rem; min-height: 40px; border: 1px solid var(--encre); background: var(--ivoire); }
+  .sortie { background: var(--papier); padding: 0.8rem 0.9rem; font-size: var(--t-s); min-height: 6rem; }
+  .sortie :global(ol) { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  .sortie :global(.pas) { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--texte-2); }
+  .poids { margin-top: 1rem; font-size: var(--t-s); }
+  .poids summary { cursor: pointer; min-height: 32px; }
+
   .cat { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--filet); }
   .cat-tete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid var(--encre); padding-bottom: 1rem; }
   .cat-tete h2 { font-size: var(--t-xl); }
@@ -51,8 +232,6 @@ import { devProjets, devCategories } from "../../data/dev";
   .cartes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 3rem var(--gouttiere); }
   .carte { display: flex; flex-direction: column; }
   .carte-img { display: block; border: 1px solid var(--filet); overflow: hidden; }
-  .carte-img :global(img) { transition: transform 0.7s var(--ease); }
-  .carte:hover .carte-img :global(img) { transform: scale(1.03); }
   .carte-cat { margin-top: 1rem; color: var(--accent-texte); }
   .carte-titre { font-size: var(--t-l); line-height: 1.15; margin: 0.35rem 0 0.6rem; }
   .carte-titre a { text-decoration: none; }
@@ -62,4 +241,6 @@ import { devProjets, devCategories } from "../../data/dev";
   .tags li { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px solid var(--filet); }
   .carte-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
   .carte-actions .bouton { min-height: 40px; padding: 0.5rem 0.9rem; font-size: var(--t-xs); }
+  @media (max-width: 960px) { .carte-atlas { grid-template-columns: 1fr; } .compte { margin-left: 0; } }
+  @media (max-width: 600px) { .sommet text { font-size: 18px; } }
 </style>

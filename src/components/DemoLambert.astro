@@ -1,0 +1,67 @@
+---
+/**
+ * Démo : la loi du cosinus de Lambert, cœur de l'éclairage diffus d'un raytracer.
+ * Pour chaque pixel de la sphère : normale N, direction de la lumière L,
+ * intensité = max(0, N · L). Rendu en trame (dithering ordonné), comme une gravure.
+ */
+import Ref from "./Ref.astro";
+---
+<figure class="lambert" data-lambert>
+  <canvas width="240" height="240" aria-hidden="true"></canvas>
+  <figcaption>
+    <p class="mono">Démo — éclairage diffus</p>
+    <p>Une sphère, une lumière. Chaque point reçoit une lumière proportionnelle au cosinus de l'angle entre sa normale et la direction de la source<Ref id="lambert" /> : c'est le calcul que fait un raytracer à chaque rayon qui touche une surface<Ref id="raytracing" />.</p>
+    <label class="mono"><span>Angle de la lumière</span><input type="range" min="0" max="360" value="300" data-angle aria-valuetext="300 degrés" /></label>
+    <label class="mono"><span>Hauteur de la lumière</span><input type="range" min="5" max="90" value="40" data-hauteur aria-valuetext="40 degrés" /></label>
+    <p class="mono formule" data-formule>I = max(0, N · L)</p>
+  </figcaption>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-lambert]")) {
+    const cv = fig.querySelector("canvas")!, ctx = cv.getContext("2d")!;
+    const ang = fig.querySelector<HTMLInputElement>("[data-angle]")!, hau = fig.querySelector<HTMLInputElement>("[data-hauteur]")!;
+    const sortie = fig.querySelector("[data-formule]")!;
+    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+    const W = cv.width, R = W * 0.42;
+    const img = ctx.createImageData(W, W);
+    const dessiner = () => {
+      const a = (+ang.value * Math.PI) / 180, h = (+hau.value * Math.PI) / 180;
+      const L = [Math.cos(a) * Math.cos(h), Math.sin(a) * Math.cos(h), Math.sin(h)];
+      for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        const nx = (x - W / 2) / R, ny = (y - W / 2) / R, r2 = nx * nx + ny * ny;
+        let encre = false;
+        if (r2 <= 1) {
+          const nz = Math.sqrt(1 - r2);
+          const I = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
+          encre = I < bayer[(y % 4) * 4 + (x % 4)];
+          if (r2 > 0.985) encre = true; // contour
+        }
+        const c = encre ? [23, 23, 23] : [241, 239, 230];
+        img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      // la direction de la lumière, en vermillon
+      ctx.strokeStyle = "#D93824"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2, W / 2); ctx.lineTo(W / 2 + L[0] * R * 1.15, W / 2 + L[1] * R * 1.15); ctx.stroke();
+      ang.setAttribute("aria-valuetext", `${ang.value} degrés`);
+      hau.setAttribute("aria-valuetext", `${hau.value} degrés`);
+      sortie.textContent = `L = (${L.map((v) => v.toFixed(2)).join(", ")}) · au centre, I = ${Math.max(0, L[2]).toFixed(2)}`;
+    };
+    ang.addEventListener("input", dessiner); hau.addEventListener("input", dessiner);
+    dessiner();
+  }
+</script>
+
+<style>
+  .lambert { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: start; border: 1px solid var(--encre); background: var(--ivoire); padding: 1.25rem; margin: 2.5rem 0; }
+  canvas { width: 240px; height: 240px; image-rendering: pixelated; border: 1px solid var(--filet); }
+  figcaption p { font-size: var(--t-s); }
+  figcaption .mono:first-child { color: var(--accent-texte); }
+  label { display: grid; gap: 0.25rem; margin-top: 0.75rem; text-transform: none; font-size: var(--t-xs); }
+  input[type="range"] { accent-color: #D93824; min-height: 32px; }
+  .formule { text-transform: none; font-size: var(--t-xs) !important; background: var(--papier); padding: 0.4rem 0.6rem; margin-top: 0.75rem; }
+  :global(html:not(.js)) .lambert { display: none; }
+  @media (max-width: 640px) { .lambert { grid-template-columns: 1fr; } }
+</style>
