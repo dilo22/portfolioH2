@@ -1,0 +1,25 @@
+---
+/**
+ * Médaillon de détail, à la manière des planches gravées et des carnets d'exploration :
+ * un cercle agrandit un objet trop petit pour être lu à l'échelle du paysage,
+ * un trait de renvoi le relie à sa place réelle. Le contenu (slot) est dessiné
+ * autour de l'origine, dans les unités du médaillon.
+ */
+import { f, type Pt } from "../../lib/monde/gravure";
+interface Props { id: string; c: Pt; r: number; vers: Pt; lettre: string; legende: string; objet?: string }
+const { id, c, r, vers, lettre, legende, objet } = Astro.props;
+const dx = vers[0] - c[0], dy = vers[1] - c[1], l = Math.hypot(dx, dy);
+const bord: Pt = [c[0] + (dx / l) * r, c[1] + (dy / l) * r];
+const t = r * 0.13;
+---
+<g class="medaillon" data-objet={objet}>
+  <path class="m-renvoi" d={`M${f(bord[0], 2)} ${f(bord[1], 2)}L${f(vers[0], 2)} ${f(vers[1], 2)}`} />
+  <circle class="m-point" cx={vers[0]} cy={vers[1]} r={f(r * 0.045, 3)} />
+  <circle class="m-fond" cx={c[0]} cy={c[1]} r={r} />
+  <clipPath id={`clip-${id}`}><circle cx={c[0]} cy={c[1]} r={f(r * 0.93, 3)} /></clipPath>
+  <g clip-path={`url(#clip-${id})`}><g transform={`translate(${c[0]} ${c[1]})`}><slot /></g></g>
+  <circle class="m-cerne-fin" cx={c[0]} cy={c[1]} r={f(r * 0.93, 3)} />
+  <circle class="m-cerne" cx={c[0]} cy={c[1]} r={r} />
+  <text class="m-lettre" x={c[0]} y={f(c[1] - r - t * 0.7, 3)} text-anchor="middle" style={`font-size:${f(t * 1.25, 3)}px`}>{lettre}</text>
+  <text class="m-legende" x={c[0]} y={f(c[1] + r + t * 1.4, 3)} text-anchor="middle" style={`font-size:${f(t * 0.78, 3)}px`}>{legende}</text>
+</g>

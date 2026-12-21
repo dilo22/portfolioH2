@@ -1,0 +1,392 @@
+---
+/**
+ * 1 · Le camp scout, au bord de la forêt, à la tombée de la nuit.
+ * Échelle commune à toutes les étapes : une silhouette debout mesure 7 unités (1 u ≈ 25 cm).
+ * Une tente canadienne vue de trois quarts, ses haubans, ses sardines et ses tendeurs ;
+ * un feu en pyramide dans son cercle de pierres, le trépied et la marmite ;
+ * deux silhouettes assises à contre-jour ; une boussole posée sur une pierre ;
+ * la porte du camp, brêlée, qui porte le salut gravé et le fanion.
+ * Le nœud plat et la boussole, trop petits pour l'œil, sont agrandis dans des médaillons.
+ *
+ * couche « monde » : dans le décor (plan 3) ; couche « notes » : au-dessus de la nuit.
+ */
+import { rng, f, courbe, echantillons, hachuresDans, pointsDans, corde, ruban, poly, ligne, touffe, type Pt } from "../../lib/monde/gravure";
+import { SOL, ST } from "../../lib/monde/poi";
+import { SALUT_BOX } from "../../lib/monde/salut";
+import Medaillon from "./Medaillon.astro";
+interface Props { couche: "monde" | "notes" }
+const { couche } = Astro.props;
+
+const r = rng(202);
+const F = (n: number) => f(n, 2);
+const P = (pts: Pt[]) => poly(pts);
+const M = (a: Pt, b: Pt) => `M${F(a[0])} ${F(a[1])}L${F(b[0])} ${F(b[1])}`;
+const ellipse = (cx: number, cy: number, rx: number, ry: number, n = 18, bruit = 0): Pt[] =>
+  Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, j = 1 + (r() - 0.5) * bruit; return [cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]; });
+const aire = (p: Pt[]) => p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0);
+const horaire = (p: Pt[]) => (aire(p) < 0 ? [...p].reverse() : p);
+
+/* Pierre : contour irrégulier, grain pointillé du côté de l'ombre. */
+function pierre(cx: number, cy: number, w: number, h: number) {
+  const pts = ellipse(cx, cy, w / 2, h / 2, 9, 0.28).map(([x, y]) => [x, Math.min(y, cy + h * 0.42)] as Pt);
+  const ombre = pts.filter(([x, y]) => x > cx - w * 0.1 || y > cy);
+  return { c: courbe(pts, true), g: pointsDans(ombre.length > 2 ? [[cx, cy], ...ombre] : pts, Math.round(w * h * 5), r) };
+}
+const pierres = { c: "", g: "" };
+const ajoutPierre = (cx: number, cy: number, w: number, h: number) => { const p = pierre(cx, cy, w, h); pierres.c += p.c; pierres.g += p.g; };
+
+/* ---------- Le jalon du départ : un piquet balisé ---------- */
+const JX = ST.depart[0] + 3;
+const jalon = {
+  bois: P([[JX - 0.22, SOL + 0.2], [JX - 0.19, SOL - 5.6], [JX + 0.02, SOL - 5.85], [JX + 0.2, SOL - 5.6], [JX + 0.22, SOL + 0.2]]),
+  fibres: `M${F(JX - 0.07)} ${F(SOL - 5.3)}V${F(SOL - 0.5)}M${F(JX + 0.09)} ${F(SOL - 4.6)}V${F(SOL - 1.2)}`,
+  blanc: P([[JX - 0.2, SOL - 4.95], [JX + 0.2, SOL - 4.95], [JX + 0.2, SOL - 4.45], [JX - 0.2, SOL - 4.45]]),
+  rouge: P([[JX - 0.2, SOL - 4.3], [JX + 0.2, SOL - 4.3], [JX + 0.2, SOL - 3.8], [JX - 0.2, SOL - 3.8]]),
+};
+ajoutPierre(JX - 0.6, SOL - 0.2, 0.9, 0.5); ajoutPierre(JX + 0.55, SOL - 0.15, 0.7, 0.4);
+
+/* ---------- La tente canadienne, de trois quarts ---------- */
+const TX = ST.tente[0];
+const D: Pt = [7.4, -2.9];
+const ad = (p: Pt, k = 1): Pt => [p[0] + D[0] * k, p[1] + D[1] * k];
+const FA: Pt = [TX, SOL - 8.6], EL: Pt = [TX - 5.6, SOL - 1.55], ER: Pt = [TX + 5.6, SOL - 1.55];
+const FWL: Pt = [TX - 5, SOL - 1.8], FWR: Pt = [TX + 5, SOL - 1.8], FBL: Pt = [TX - 5, SOL], FBR: Pt = [TX + 5, SOL];
+const pignon = [FBL, FWL, EL, FA, ER, FWR, FBR] as Pt[];
+const toit = [FA, ad(FA), ad(ER), ER] as Pt[];
+const muret = [FWR, ad(FWR), ad(FBR), FBR] as Pt[];
+const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+// la porte : le pan droit est roulé et noué sur le côté ; l'intérieur est dans l'ombre
+const ouverture = [[TX + 0.05, SOL - 8.1], [TX + 0.6, SOL - 7.6], [TX + 3.7, SOL - 2.3], [TX + 3.7, SOL], [TX + 0.1, SOL]] as Pt[];
+const rouleau = corde(echantillons([[TX + 0.45, SOL - 8.05], [TX + 2.1, SOL - 5.2], [TX + 3.95, SOL - 2.15]], 8), 0.55);
+const tente = {
+  pignon: P(pignon), toit: P(toit), muret: P(muret), ouverture: P(ouverture),
+  hachToit: hachuresDans(toit, -21.4, 0.36, { r, dens: (t) => 1.25 - t * 0.7 }),
+  hachMuret: hachuresDans(muret, -21.4, 0.2) + hachuresDans(muret, 84, 0.42),
+  hachPignon: hachuresDans([[TX - 5, SOL - 1.8], [TX + 0.05, SOL - 1.8], [TX + 0.05, SOL], [TX - 5, SOL]], 62, 0.38, { dens: (t) => 0.7 + t }),
+  coutures: M(lerp(FA, ER, 0.34), lerp(ad(FA), ad(ER), 0.34)) + M(lerp(FA, ER, 0.68), lerp(ad(FA), ad(ER), 0.68)) + M(FWL, [TX, SOL - 1.8]),
+  piqures: M([TX - 0.18, SOL - 8.1], [TX - 0.18, SOL]) + M(lerp(FA, EL, 0.04), lerp(FA, EL, 0.96)) + M(lerp(FA, ER, 0.06), lerp(FA, ER, 0.95)),
+  plis: `M${F(TX - 0.3)} ${F(SOL - 7.9)}q-0.9 1.6 -2.1 2.9M${F(TX - 0.5)} ${F(SOL - 7.2)}q-1.2 1.4 -3.3 2.6M${F(TX + 4.6)} ${F(SOL - 2)}q-0.4 -0.6 -1 -1M${F(EL[0] + 0.9)} ${F(EL[1] - 0.1)}q0.5 -0.7 1.2 -0.9`
+    + `M${F(ad(ER, 0.25)[0])} ${F(ad(ER, 0.25)[1] - 0.05)}q0.5 -0.9 0.4 -2M${F(ad(ER, 0.62)[0])} ${F(ad(ER, 0.62)[1] - 0.05)}q0.4 -0.8 0.5 -1.8`,
+  faitage: M([TX, SOL - 9.3], FA) + M(FA, ad(FA)) + M(ad(FA), [ad(FA)[0], ad(FA)[1] - 0.7]),
+  bavette: P([FBR, ad(FBR), [ad(FBR)[0], ad(FBR)[1] - 0.4], [FBR[0], FBR[1] - 0.4]]),
+  mat: M([TX + 0.3, SOL - 7.8], [TX + 0.3, SOL]),
+  liens: [SOL - 2.4, SOL - 4.3, SOL - 6.2].map((y) => `M${F(TX - 0.2)} ${F(y)}c-0.5 -0.3 -0.6 0.35 0 0.1c0.6 -0.25 0.5 0.4 0 0.05l-0.3 0.55M${F(TX - 0.2)} ${F(y)}l0.25 0.6`).join(""),
+};
+const sol = M([FBL[0] - 0.4, SOL], [ad(FBR)[0] + 0.6, SOL]);
+
+/* Haubans, sardines, tendeurs */
+const piquet = (p: Pt, sens: number) =>
+  P([[p[0] - 0.12, p[1] - 0.95], [p[0] + 0.12, p[1] - 0.95], [p[0] + 0.05 + sens * 0.25, p[1] + 0.25], [p[0] - 0.05 + sens * 0.25, p[1] + 0.25]]) + `M${F(p[0] - 0.12)} ${F(p[1] - 0.72)}h0.24`;
+const tendeur = (a: Pt, b: Pt) => {
+  const c = lerp(b, a, 0.22), ang = Math.atan2(a[1] - b[1], a[0] - b[0]);
+  const ux = Math.cos(ang) * 0.32, uy = Math.sin(ang) * 0.32, nx = -uy * 0.38, ny = ux * 0.38;
+  return P([[c[0] - ux + nx, c[1] - uy + ny], [c[0] + ux + nx, c[1] + uy + ny], [c[0] + ux - nx, c[1] + uy - ny], [c[0] - ux - nx, c[1] - uy - ny]]);
+};
+const SPIC: Pt = [TX, SOL - 9.25], P1: Pt = [54.5, SOL - 0.6];
+const haubans: [Pt, Pt, number][] = [
+  [SPIC, P1, -1],
+  [[ad(FA)[0], ad(FA)[1] - 0.6], [97.6, SOL - 2.2], 1],
+  [ER, [86.9, SOL - 0.5], 1], [ad(ER, 0.5), [90.6, SOL - 1.7], 1], [ad(ER), [94.3, SOL - 2.9], 1],
+  [EL, [69.3, SOL - 0.5], -1],
+];
+const cordes = haubans.map(([a, b]) => M(a, b)).join("");
+const sardines = haubans.map(([, b, s]) => piquet([b[0], b[1] + 0.6], s)).join("");
+const tendeurs = haubans.map(([a, b]) => tendeur(a, b)).join("");
+const surHauban = (x: number): Pt => [x, SPIC[1] + ((SPIC[0] - x) / (SPIC[0] - P1[0])) * (P1[1] - SPIC[1])];
+const NOEUD = surHauban(ST.noeud[0]);
+
+/* Le sac à dos, appuyé contre la tente, et la lanterne pendue au hauban */
+const SX = 66.6;
+const sac = {
+  corps: courbe([[SX - 0.95, SOL], [SX - 1.0, SOL - 1.6], [SX - 0.8, SOL - 2.7], [SX + 0.1, SOL - 3.05], [SX + 0.95, SOL - 2.75], [SX + 1.05, SOL - 1.5], [SX + 0.95, SOL]], true),
+  poche: courbe([[SX - 0.65, SOL - 0.2], [SX - 0.7, SOL - 1.25], [SX + 0.7, SOL - 1.3], [SX + 0.7, SOL - 0.2]], true),
+  rabat: courbe([[SX - 0.85, SOL - 2.45], [SX + 0.05, SOL - 2.15], [SX + 0.9, SOL - 2.4]]),
+  sangles: M([SX - 0.45, SOL - 2.3], [SX - 0.42, SOL - 0.05]) + M([SX + 0.45, SOL - 2.3], [SX + 0.42, SOL - 0.05]),
+  natte: P([[SX - 1.25, SOL - 3.05], [SX + 1.25, SOL - 3.05], [SX + 1.25, SOL - 3.65], [SX - 1.25, SOL - 3.65]]),
+  spirale: `M${F(SX + 1.25)} ${F(SOL - 3.35)}a0.3 0.3 0 1 1 -0.01 0.01m0.08 -0.02a0.16 0.16 0 1 0 0.01 0`,
+};
+const sacOmbre = hachuresDans([[SX + 0.1, SOL - 2.9], [SX + 1.0, SOL - 2.7], [SX + 1.05, SOL], [SX + 0.1, SOL]], 70, 0.2);
+const LH = surHauban(73.2);
+const lanterne = {
+  anse: `M${F(LH[0])} ${F(LH[1])}v0.3M${F(LH[0] - 0.28)} ${F(LH[1] + 0.85)}Q${F(LH[0])} ${F(LH[1] + 0.1)} ${F(LH[0] + 0.28)} ${F(LH[1] + 0.85)}`,
+  chapeau: P([[LH[0] - 0.12, LH[1] + 0.55], [LH[0] + 0.12, LH[1] + 0.55], [LH[0] + 0.32, LH[1] + 0.85], [LH[0] - 0.32, LH[1] + 0.85]]),
+  verre: courbe([[LH[0] - 0.26, LH[1] + 0.86], [LH[0] - 0.33, LH[1] + 1.3], [LH[0] - 0.24, LH[1] + 1.72], [LH[0] + 0.24, LH[1] + 1.72], [LH[0] + 0.33, LH[1] + 1.3], [LH[0] + 0.26, LH[1] + 0.86]], true),
+  garde: M([LH[0] - 0.12, LH[1] + 0.86], [LH[0] - 0.14, LH[1] + 1.72]) + M([LH[0] + 0.12, LH[1] + 0.86], [LH[0] + 0.14, LH[1] + 1.72]),
+  pied: P([[LH[0] - 0.36, LH[1] + 1.72], [LH[0] + 0.36, LH[1] + 1.72], [LH[0] + 0.33, LH[1] + 1.95], [LH[0] - 0.33, LH[1] + 1.95]]),
+};
+
+/* ---------- Le feu ---------- */
+const FX = ST.feu[0];
+for (let a = 200; a <= 340; a += 28) ajoutPierre(FX + Math.cos((a * Math.PI) / 180) * 3.4, SOL - 0.5 + Math.sin((a * Math.PI) / 180) * 0.9, 1.1 + r() * 0.4, 0.75);
+const pierresArriere = { ...pierres };
+pierres.c = ""; pierres.g = "";
+function buche(a: Pt, b: Pt, e: number) {
+  const c = [a, lerp(a, b, 0.5), b] as Pt[];
+  const { forme, g, d } = ruban(c, e);
+  const brule = ruban([lerp(a, b, 0.62), b], e * 1.02).forme;
+  return { forme: P(forme), brule: hachuresDans(brule, Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.3 + 90, 0.11) + P(ruban([lerp(a, b, 0.86), b], e * 1.02).forme), ecorce: ligne(g) + ligne(d) + M(lerp(a, b, 0.2), lerp(a, b, 0.42)), bout: `M${F(a[0] - e * 0.5)} ${F(a[1])}a${F(e * 0.5)} ${F(e * 0.28)} 0 1 0 ${F(e)} 0a${F(e * 0.5)} ${F(e * 0.28)} 0 1 0 ${F(-e)} 0` };
+}
+const sommet: Pt = [FX, SOL - 4.3];
+const buches = [[[FX - 2.7, SOL - 0.3], [FX - 0.12, SOL - 4.05]], [[FX + 2.8, SOL - 0.35], [FX + 0.14, SOL - 4.1]], [[FX + 1.4, SOL - 0.85], [FX + 0.05, SOL - 4.3]], [[FX - 1.2, SOL - 0.9], [FX - 0.05, SOL - 4.25]]]
+  .map(([a, b]) => buche(a as Pt, b as Pt, 0.44));
+function flamme(cx: number, base: number, w: number, h: number, pen: number): Pt[] {
+  return [[cx - w / 2, base], [cx - w * 0.46 + pen * 0.15, base - h * 0.3], [cx - w * 0.16 + pen * 0.55, base - h * 0.6], [cx + pen * 0.86 - w * 0.05, base - h * 0.86], [cx + pen, base - h],
+    [cx + w * 0.1 + pen * 0.72, base - h * 0.68], [cx + w * 0.36 + pen * 0.38, base - h * 0.4], [cx + w * 0.5, base - h * 0.12], [cx + w * 0.4, base]];
+}
+const flammes = [[FX + 0.1, 2.5, 3.9, 0.45], [FX - 1.15, 1.3, 2.5, -0.45], [FX + 1.3, 1.4, 2.9, 0.7]].map(([cx, w, h, pen]) => ({
+  forme: courbe(flamme(cx, SOL - 0.9, w, h, pen), true),
+  coeur: courbe(flamme(cx + pen * 0.08, SOL - 0.95, w * 0.48, h * 0.55, pen * 0.4).slice(0, -1)),
+}));
+const braises = Array.from({ length: 9 }, (_, i) => { const x = FX - 2 + i * 0.5 + r() * 0.3, y = SOL - 0.75 - r() * 0.3; return `M${F(x)} ${F(y)}h0.01`; }).join("");
+const etincelles = Array.from({ length: 7 }, () => [FX - 1.2 + r() * 2.6, SOL - 5.2 - r() * 2.6] as Pt);
+const fumees = [0, 1, 2].map((k) => courbe(Array.from({ length: 6 }, (_, i) => [FX + 0.3 + Math.sin(i * 1.3 + k * 2) * (0.5 + i * 0.25) + i * 0.35, SOL - 5.5 - i * 2.3 - k * 0.4] as Pt)));
+// le trépied brêlé et la marmite
+const TOP: Pt = [FX + 0.1, SOL - 8.6];
+const trepied = M([FX - 3.6, SOL + 0.1], [TOP[0] + 0.45, TOP[1] - 0.85]) + M([FX + 4.0, SOL], [TOP[0] - 0.5, TOP[1] - 0.85]);
+const trepiedFond = M([FX + 0.8, SOL - 1.1], [TOP[0], TOP[1] - 0.9]);
+const brelage = `M${F(TOP[0] - 0.3)} ${F(TOP[1] - 0.15)}l0.6 0.25M${F(TOP[0] - 0.3)} ${F(TOP[1] + 0.05)}l0.6 0.25M${F(TOP[0] - 0.28)} ${F(TOP[1] + 0.25)}l0.56 0.22`;
+const MY = SOL - 6.5;
+const marmite = {
+  chaine: M([TOP[0], TOP[1] + 0.35], [TOP[0], MY - 0.45]),
+  anse: `M${F(FX - 1.15)} ${F(MY)}Q${F(FX + 0.1)} ${F(MY - 1.1)} ${F(FX + 1.35)} ${F(MY)}`,
+  corps: courbe([[FX - 1.15, MY], [FX - 1.05, MY + 1.0], [FX - 0.6, MY + 1.5], [FX + 0.8, MY + 1.5], [FX + 1.25, MY + 1.0], [FX + 1.35, MY]], false) + "Z",
+  bord: `M${F(FX - 1.15)} ${F(MY)}a${F(1.25)} 0.22 0 1 0 2.5 0a1.25 0.22 0 1 0 -2.5 0`,
+  suie: hachuresDans([[FX - 1.1, MY + 0.55], [FX + 1.3, MY + 0.55], [FX + 1.25, MY + 1.0], [FX + 0.8, MY + 1.5], [FX - 0.6, MY + 1.5], [FX - 1.05, MY + 1.0]], 68, 0.13),
+  reflet: M([FX - 0.85, MY + 0.3], [FX - 0.8, MY + 0.95]),
+};
+
+/* Deux silhouettes assises, à contre-jour ; une bûche-siège sous chacune */
+type Pose = Pt[][];
+const assisMug: Pose = [
+  [[-0.2, -1.7], [-0.05, -2.9], [0.2, -4.2], [0.5, -4.75], [0.85, -4.8], [1.15, -4.5], [1.3, -3.7], [1.25, -2.6], [1.05, -1.65]],
+  [[-0.15, -1.95], [1.0, -2.3], [2.2, -2.45], [2.45, -2.1], [2.25, -1.72], [1.0, -1.5], [-0.05, -1.4]],
+  [[2.0, -2.2], [2.45, -2.25], [2.55, -1.2], [2.62, -0.3], [2.22, -0.28], [2.12, -1.2]],
+  [[2.3, -2.15], [2.72, -2.2], [2.86, -1.2], [2.95, -0.3], [2.55, -0.28], [2.44, -1.2]],
+  [[2.15, -0.42], [2.7, -0.48], [3.15, -0.3], [3.3, -0.05], [3.2, 0], [2.15, 0]],
+  [[2.5, -0.4], [3.0, -0.45], [3.45, -0.28], [3.6, -0.04], [3.5, 0], [2.5, 0]],
+  [[0.55, -4.55], [0.95, -4.6], [1.62, -3.25], [1.34, -3.05]],
+  [[1.34, -3.05], [1.62, -3.25], [2.05, -4.05], [1.78, -4.2]],
+  [[1.75, -4.35], [2.25, -4.35], [2.2, -3.75], [1.8, -3.75]],
+  ellipse(1.0, -5.3, 0.6, 0.62, 16),
+  [[0.45, -4.7], [0.8, -4.78], [0.22, -3.85]],
+];
+const assisMains: Pose = [
+  ...assisMug.slice(0, 6),
+  [[0.55, -4.55], [0.95, -4.6], [1.95, -3.15], [1.7, -2.85]],
+  [[1.7, -3.15], [1.95, -2.9], [2.95, -3.35], [2.85, -3.65]],
+  ellipse(3.05, -3.52, 0.3, 0.2, 12),
+  ellipse(1.0, -5.3, 0.6, 0.62, 16),
+  ellipse(0.85, -5.82, 0.74, 0.24, 14),
+];
+const silhouette = (pose: Pose, x: number, sens: number, dx = 0) =>
+  pose.map((pts) => courbe(horaire(pts.map(([u, v]) => [x + dx + u * sens, SOL + v] as Pt)), true)).join("");
+function siege(x: number) {
+  const c = ellipse(x, SOL - 0.88, 0.9, 0.88, 20, 0.06);
+  return { forme: courbe(c, true), cernes: `M${F(x - 0.55)} ${F(SOL - 0.88)}a0.55 0.52 0 1 0 1.1 0a0.55 0.52 0 1 0 -1.1 0M${F(x - 0.26)} ${F(SOL - 0.88)}a0.26 0.25 0 1 0 0.52 0a0.26 0.25 0 1 0 -0.52 0` + M([x, SOL - 0.88], [x + 0.7, SOL - 1.4]) + M([x, SOL - 0.88], [x - 0.3, SOL - 0.05]) };
+}
+const G1 = FX - 7.6, G2 = FX + 8;
+const sieges = [siege(G1 + 0.35), siege(G2 - 0.35)];
+const ombres = silhouette(assisMains, G1, 1) + silhouette(assisMug, G2, -1);
+const contreJour = silhouette(assisMains, G1, 1, 0.13) + silhouette(assisMug, G2, -1, -0.13);
+
+/* La boussole, posée sur une pierre */
+const BX = ST.boussole[0];
+ajoutPierre(BX, SOL - 0.3, 1.7, 0.62);
+const pierresAvant = { ...pierres };
+pierres.c = ""; pierres.g = "";
+for (let a = 25; a <= 155; a += 26) ajoutPierre(FX + Math.cos((a * Math.PI) / 180) * 3.6, SOL - 0.45 + Math.sin((a * Math.PI) / 180) * 0.5, 1.2 + r() * 0.45, 0.85);
+
+/* ---------- La porte du camp : deux mâts brêlés, le salut gravé, le fanion ---------- */
+const GX = ST.salut[0], GL = GX - 4.8, GR = GX + 4.8, GT = SOL - 24.4, GB = SOL - 22;
+const mat = (x: number) => P([[x - 0.27, SOL + 0.2], [x - 0.22, GT + 0.3], [x - 0.12, GT], [x + 0.14, GT + 0.05], [x + 0.22, GT + 0.3], [x + 0.27, SOL + 0.2]]);
+const ecorce = (x: number) => {
+  let s = "";
+  for (let y = GT + 1; y < SOL - 0.5; y += 0.9 + r() * 1.4) s += `M${F(x - 0.18 + r() * 0.2)} ${F(y)}l${F((r() - 0.3) * 0.12)} ${F(0.4 + r() * 0.8)}`;
+  return s + M([x + 0.12, GT + 0.4], [x + 0.14, SOL - 0.2]);
+};
+const brele = (x: number, y: number) => `M${F(x - 0.4)} ${F(y - 0.4)}l0.8 0.8M${F(x - 0.4)} ${F(y - 0.15)}l0.8 0.8M${F(x - 0.4)} ${F(y + 0.1)}l0.6 0.6M${F(x + 0.4)} ${F(y - 0.4)}l-0.8 0.8M${F(x + 0.4)} ${F(y - 0.15)}l-0.6 0.6`;
+const porte = {
+  mats: mat(GL) + mat(GR),
+  ecorce: ecorce(GL) + ecorce(GR),
+  traverse: P([[GL - 1.6, GB - 0.22], [GR + 1.6, GB - 0.3], [GR + 1.6, GB + 0.22], [GL - 1.6, GB + 0.26]]),
+  traverseFibres: M([GL - 1.4, GB - 0.02], [GR + 1.4, GB - 0.06]),
+  jambes: P(ruban([[GL + 0.15, GB + 4.6], [GL + 3.1, GB + 0.2]], 0.32).forme),
+  jambes2: P(ruban([[GR - 0.15, GB + 4.6], [GR - 3.1, GB + 0.2]], 0.32).forme),
+  brelages: brele(GL, GB) + brele(GR, GB) + brele(GL + 0.2, GB + 4.4) + brele(GR - 0.2, GB + 4.4),
+  suspentes: M([GX - 2.4, GB + 0.25], [GX - 2.6, GB + 2.3]) + M([GX + 2.4, GB + 0.25], [GX + 2.6, GB + 2.3]),
+};
+const PT = GB + 2.3, PB = PT + 7.6, PL = GX - 2.85, PR = GX + 2.85;
+const panneau = {
+  fond: P([[PL, PT], [PR, PT], [PR, PB], [PL, PB]]),
+  planches: M([GX - 0.95, PT], [GX - 0.95, PB]) + M([GX + 0.95, PT], [GX + 0.95, PB]),
+  fibres: [0, 1, 2].map((k) => { let s = ""; for (let i = 0; i < 3; i++) { const x = PL + k * 1.9 + 0.35 + i * 0.55 + r() * 0.1; s += `M${F(x)} ${F(PT + 0.3)}Q${F(x + (r() - 0.5) * 0.3)} ${F((PT + PB) / 2)} ${F(x + (r() - 0.5) * 0.2)} ${F(PB - 0.3)}`; } return s; }).join(""),
+  cadre: P([[PL + 0.35, PT + 0.35], [PR - 0.35, PT + 0.35], [PR - 0.35, PB - 0.35], [PL + 0.35, PB - 0.35]]),
+  clous: [[PL + 0.2, PT + 0.2], [PR - 0.2, PT + 0.2], [PL + 0.2, PB - 0.2], [PR - 0.2, PB - 0.2]].map(([x, y]) => `M${F(x)} ${F(y)}h0.01`).join(""),
+  ombre: hachuresDans([[PR - 0.6, PT], [PR, PT], [PR, PB], [PR - 0.6, PB]], 80, 0.16),
+};
+const sS = 6.1 / SALUT_BOX.h;
+const salutT = `translate(${F(GX - (SALUT_BOX.x + SALUT_BOX.w / 2) * sS)} ${F(PT + 0.75 - SALUT_BOX.y * sS)}) scale(${sS.toFixed(5)})`;
+const fanion = {
+  hampe: M([GL, GT], [GL, GT - 2.2]),
+  toile: courbe([[GL + 0.08, GT - 2.1], [GL + 1.8, GT - 1.55], [GL + 3.5, GT - 1.25], [GL + 1.9, GT - 0.75], [GL + 0.08, GT - 0.3]], false) + "Z",
+  hach: hachuresDans([[GL + 0.1, GT - 2.05], [GL + 3.3, GT - 1.27], [GL + 0.1, GT - 0.35]], 0, 0.22, { dens: (t) => 1.3 - t * 0.6 }),
+  ourlet: M([GL + 0.35, GT - 1.9], [GL + 0.35, GT - 0.45]),
+};
+const gHaubans = M([GL - 0.1, GT + 1.2], [GL - 4.4, SOL - 0.5]) + M([GR + 0.1, GT + 1.2], [GR + 4.6, SOL - 0.5]);
+const gSardines = piquet([GL - 4.4, SOL + 0.1], -1) + piquet([GR + 4.6, SOL + 0.1], 1);
+for (const x of [GL - 0.7, GL + 0.6, GR - 0.6, GR + 0.65]) ajoutPierre(x, SOL - 0.25, 0.85 + r() * 0.3, 0.5);
+const pierresPorte = { ...pierres };
+
+/* Herbes et brindilles */
+let herbes = "";
+for (const x of [31, 36, 46, 52, 60, 71.5, 88.5, 93, 99.2, 120.5, 123.5, 140.5, 145]) herbes += touffe(x, SOL + 0.05, 0.9 + r() * 0.9, r, 6 + Math.floor(r() * 4));
+
+/* ---------- Médaillons : le nœud plat, la boussole ---------- */
+// Nœud plat : deux brins égaux, deux ganses imbriquées, six croisements alternés.
+const arc = (cx: number, cy: number, rr: number, a0: number, a1: number, n = 10): Pt[] =>
+  Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; });
+// Couloirs : ±IN pour la paire enserrée, ±OUT pour la ganse qui l'enserre.
+const IN = 0.58, OUT = 1.52, RG = OUT, XG = 1.55;
+const brinA: Pt[] = [[-4.0, IN + 0.08], [-3.2, IN], [-2.2, IN], [-1.0, IN], [-0.35, IN + 0.18], [0.35, OUT - 0.18], [1.0, OUT], ...arc(XG, 0, RG, Math.PI / 2, -Math.PI / 2, 16).slice(1, -1), [1.0, -OUT], [0.35, -OUT + 0.18], [-0.35, -IN - 0.18], [-1.0, -IN], [-2.2, -IN], [-3.4, -IN - 0.05], [-4.6, -IN - 0.2], [-6.2, -IN - 0.45]];
+const brinB: Pt[] = brinA.map(([x, y]) => [-x, -y] as Pt);
+const rotN = -16;
+const EP = 0.74;
+const preparer = (pts: Pt[]) => {
+  const c = echantillons(pts, 6);
+  return { c, ...corde(c, EP), halo: P(ruban(c, EP + 0.34).forme) };
+};
+const nA = preparer(brinA), nB = preparer(brinB);
+const xc = XG + Math.sqrt(RG * RG - IN * IN);
+const croisements: { p: Pt; dessus: "A" | "B" }[] = [
+  { p: [-xc, -IN], dessus: "A" }, { p: [0, -(IN + OUT) / 2], dessus: "B" }, { p: [xc, -IN], dessus: "A" },
+  { p: [xc, IN], dessus: "B" }, { p: [0, (IN + OUT) / 2], dessus: "A" }, { p: [-xc, IN], dessus: "B" },
+];
+const surliure = (pts: Pt[]) => {
+  const a = pts[0], b = pts[1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const nx = -Math.sin(ang) * EP * 0.52, ny = Math.cos(ang) * EP * 0.52;
+  let s = "";
+  for (let k = 0; k < 5; k++) { const t = 0.18 + k * 0.1; const cx = a[0] + Math.cos(ang) * t, cy = a[1] + Math.sin(ang) * t; s += `M${F(cx + nx)} ${F(cy + ny)}L${F(cx - nx)} ${F(cy - ny)}`; }
+  return s + `M${F(a[0] + nx)} ${F(a[1] + ny)}L${F(a[0] - nx)} ${F(a[1] - ny)}`;
+};
+const bouts = surliure(nA.c) + surliure(nB.c);
+
+// Boussole : lunette graduée, rose des vents à huit pointes ombrées, aiguille, anneau.
+const RB = 2.5;
+let graduations = "";
+for (let i = 0; i < 72; i++) {
+  const a = (i / 72) * Math.PI * 2, l = i % 18 === 0 ? 0.42 : i % 6 === 0 ? 0.3 : i % 2 === 0 ? 0.18 : 0.1;
+  graduations += M([Math.sin(a) * (RB - 0.28), -Math.cos(a) * (RB - 0.28)], [Math.sin(a) * (RB - 0.28 - l), -Math.cos(a) * (RB - 0.28 - l)]);
+}
+const rose = { sombre: "", clair: "" };
+for (let k = 0; k < 8; k++) {
+  const a = (k / 8) * Math.PI * 2, R = k % 2 ? 0.95 : 1.42, b = 0.32;
+  const tip: Pt = [Math.sin(a) * R, -Math.cos(a) * R];
+  const g: Pt = [Math.sin(a - Math.PI / 8) * b, -Math.cos(a - Math.PI / 8) * b], d: Pt = [Math.sin(a + Math.PI / 8) * b, -Math.cos(a + Math.PI / 8) * b];
+  rose.sombre += P([[0, 0], tip, g]);
+  rose.clair += P([[0, 0], d, tip]);
+}
+const lettres = [["N", 0], ["E", 90], ["S", 180], ["O", 270]].map(([t, deg]) => {
+  const a = ((deg as number) * Math.PI) / 180;
+  return { t: t as string, x: F(Math.sin(a) * 1.78), y: F(-Math.cos(a) * 1.78 + 0.16) };
+});
+---
+{couche === "monde" ? (
+  <g class="camp" aria-hidden="true">
+    <!-- le jalon : la première marque du sentier -->
+    <g class="jalon"><path d={jalon.bois} class="bois-c" /><path d={jalon.fibres} class="fil-fin" /><path d={jalon.blanc} class="balise-b" /><path d={jalon.rouge} class="vermillon-plein" /></g>
+
+    <!-- la tente -->
+    <g class="tente-g" data-objet="carnet-camp">
+      <path d={tente.muret} class="toile-ombre" /><path d={tente.hachMuret} class="hach" />
+      <path d={tente.bavette} class="encre-plein" />
+      <path d={tente.toit} class="toile-mi" /><path d={tente.hachToit} class="hach" />
+      <path d={tente.pignon} class="toile" /><path d={tente.hachPignon} class="hach hach-l" />
+      <path d={tente.ouverture} class="nuit-interieure" />
+      <path d={tente.mat} class="fil-clair" />
+      <path d={rouleau.forme} class="toile" /><path d={rouleau.torsades} class="hach" /><path d={rouleau.bords} class="fil" />
+      <path d={tente.coutures} class="fil-fin" /><path d={tente.piqures} class="piqure" /><path d={tente.plis} class="fil-fin" />
+      <path d={tente.liens} class="fil-fin" />
+      <path d={P(pignon)} class="contour-v" /><path d={P(toit)} class="contour-v" /><path d={P(muret)} class="contour-v" />
+      <path d={tente.faitage} class="faitage" />
+      <path d={sol} class="fil" />
+    </g>
+    <g class="haubans"><path d={cordes} class="cordage" /><path d={tendeurs} class="bois-c" /><path d={sardines} class="bois-c" />
+      <circle cx={F(NOEUD[0])} cy={F(NOEUD[1])} r="0.2" class="noeud-point" /></g>
+    <g class="sac"><path d={sac.natte} class="toile-ombre" /><path d={sac.spirale} class="fil-fin" /><path d={sac.corps} class="toile-ombre contour-p" /><path d={sacOmbre} class="hach" /><path d={sac.poche} class="toile-mi contour-p" /><path d={sac.rabat} class="fil" /><path d={sac.sangles} class="fil" /></g>
+    <g class="lanterne"><path d={lanterne.anse} class="fil" /><path d={lanterne.verre} class="lanterne-verre" /><path d={lanterne.garde} class="fil-fin" /><path d={lanterne.chapeau} class="encre-plein" /><path d={lanterne.pied} class="encre-plein" /></g>
+
+    <!-- le feu -->
+    <g class="feu-g" data-objet="feu">
+      <path d={pierresArriere.c} class="pierre" /><path d={pierresArriere.g} class="grain" />
+      <path d={trepiedFond} class="perche" />
+      {buches.slice(2).map((b) => <><path d={b.forme} class="bois-c" /><path d={b.brule} class="brule" /><path d={b.ecorce} class="fil-fin" /></>)}
+      <g class="flammes">{flammes.map((fl, i) => <g class={`langue l${i}`}><path d={fl.forme} class="flamme-g" /><path d={fl.coeur} class="fil-fin" /></g>)}</g>
+      {buches.slice(0, 2).map((b) => <><path d={b.forme} class="bois-c" /><path d={b.brule} class="brule" /><path d={b.ecorce} class="fil-fin" /><path d={b.bout} class="fil-fin" /></>)}
+      <path d={braises} class="braise" />
+      <g class="etincelles">{etincelles.map(([x, y], i) => <circle cx={F(x)} cy={F(y)} r="0.07" style={`--i:${i}`} />)}</g>
+      <g class="fumee">{fumees.map((d, i) => <path d={d} style={`--i:${i}`} />)}</g>
+      <path d={trepied} class="perche" /><path d={brelage} class="fil" />
+      <path d={marmite.chaine} class="chaine" /><path d={marmite.anse} class="fil" />
+      <path d={marmite.corps} class="fonte" /><path d={marmite.suie} class="hach" /><path d={marmite.bord} class="fonte-bord" /><path d={marmite.reflet} class="fil-clair" />
+      <path d={pierresAvant.c} class="pierre" /><path d={pierresAvant.g} class="grain" />
+      <path d={pierres.c} class="pierre" /><path d={pierres.g} class="grain" />
+    </g>
+    <g class="veillee">
+      {sieges.map((s) => <><path d={s.forme} class="bois-c" /><path d={s.cernes} class="fil-fin" /></>)}
+      <path d={contreJour} class="contre-jour" /><path d={ombres} class="encre-plein" />
+    </g>
+    <g data-objet="boussole" class="boussole-sol"><ellipse cx={F(BX)} cy={F(SOL - 0.72)} rx="0.36" ry="0.12" class="fonte-bord" /><path d={M([BX - 0.2, SOL - 0.74], [BX + 0.22, SOL - 0.7])} class="fil" /></g>
+
+    <!-- la porte du camp -->
+    <g class="porte-camp" data-objet="salut">
+      <path d={gHaubans} class="cordage" /><path d={gSardines} class="bois-c" />
+      <path d={fanion.hampe} class="fil" /><path d={fanion.toile} class="toile" /><path d={fanion.hach} class="hach" /><path d={fanion.ourlet} class="piqure" />
+      <path d={porte.mats} class="bois-c" /><path d={porte.ecorce} class="fil-fin" />
+      <path d={porte.jambes + porte.jambes2} class="bois-c" />
+      <path d={porte.traverse} class="bois-c" /><path d={porte.traverseFibres} class="fil-fin" />
+      <path d={porte.brelages} class="brelage" />
+      <path d={porte.suspentes} class="cordage" />
+      <path d={panneau.fond} class="planche-claire" /><path d={panneau.fibres} class="fil-fin" /><path d={panneau.planches} class="fil" /><path d={panneau.ombre} class="hach" />
+      <path d={panneau.cadre} class="fil-fin" /><path d={panneau.clous} class="clou" />
+      <use href="#salut-main" transform={salutT} class="salut" />
+      <path d={pierresPorte.c} class="pierre" /><path d={pierresPorte.g} class="grain" />
+    </g>
+    <path d={pierres.c} class="pierre" />
+    <path d={herbes} class="herbe-fine" />
+    <text class="legende-fig" x={TX - 5} y={SOL + 2.1}>fig. 2 — le camp</text>
+  </g>
+) : (
+  <g class="notes-camp" aria-hidden="true">
+    <Medaillon id="noeud" c={[56.4, 930.8]} r={4.7} vers={NOEUD} lettre="A" legende="nœud plat · ×20" objet="noeud">
+      <g transform={`rotate(${rotN})`}>
+        <path d={nA.forme} class="brin-v" /><path d={nA.torsades} class="tors" /><path d={nA.bords} class="bord-brin" />
+        <path d={nB.forme} class="brin-c" /><path d={nB.torsades} class="tors" /><path d={nB.bords} class="bord-brin" />
+        {croisements.map(({ p, dessus }, i) => {
+          const n = dessus === "A" ? nA : nB;
+          return (
+            <g clip-path={`url(#cr-${i})`}>
+              <clipPath id={`cr-${i}`}><circle cx={p[0]} cy={p[1]} r="0.58" /></clipPath>
+              <path d={n.halo} class="m-fond-plein" />
+              <path d={n.forme} class={dessus === "A" ? "brin-v" : "brin-c"} /><path d={n.torsades} class="tors" /><path d={n.bords} class="bord-brin" />
+            </g>
+          );
+        })}
+        <path d={bouts} class="bord-brin" />
+      </g>
+    </Medaillon>
+    <Medaillon id="boussole" c={[119.4, 933]} r={3.4} vers={[BX, SOL - 0.85]} lettre="B" legende="boussole · ×8" objet="boussole">
+      <path d={`M0 ${-RB - 0.02}a0.3 0.3 0 1 0 -0.01 0M0 ${-RB - 0.62}C-0.6 -4.2 0.7 -4.6 0.2 -6`} class="fil" />
+      <circle r={RB} class="fonte" /><circle r={RB - 0.28} class="cadran" />
+      <path d={graduations} class="fil-fin" />
+      <path d={rose.clair} class="rose-c" /><path d={rose.sombre} class="encre-plein" />
+      {lettres.map((l) => <text class="m-n" x={l.x} y={l.y} text-anchor="middle">{l.t}</text>)}
+      <g transform="rotate(-9)">
+        <path d="M0 -1.95L0.17 0L-0.17 0Z" class="aiguille-n" /><path d="M0 1.95L0.17 0L-0.17 0Z" class="aiguille-s" />
+      </g>
+      <circle r="0.15" class="encre-plein" /><circle r="0.06" class="m-fond-plein" />
+      <path d={`M${F(Math.cos(3.6) * 2.0)} ${F(Math.sin(3.6) * 2.0)}A2 2 0 0 1 ${F(Math.cos(4.3) * 2.0)} ${F(Math.sin(4.3) * 2.0)}`} class="reflet-verre" />
+    </Medaillon>
+    <g class="repere" data-objet="feu"><path d={`M${FX - 4.2} ${SOL + 1.1}v-0.6M${FX - 4.2} ${SOL + 0.8}H${FX + 4.4}M${FX + 4.4} ${SOL + 1.1}v-0.6`} /><text x={FX} y={SOL + 2.3} text-anchor="middle">le feu</text></g>
+    <g class="repere" data-objet="carnet-camp"><path d={`M${TX - 5.6} ${SOL + 1.1}v-0.6M${TX - 5.6} ${SOL + 0.8}H${TX + 13}M${TX + 13} ${SOL + 1.1}v-0.6`} /><text x={TX + 3.7} y={SOL + 2.3} text-anchor="middle">la tente</text></g>
+  </g>
+)}

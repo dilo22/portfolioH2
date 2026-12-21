@@ -66,16 +66,26 @@ if (racine && donneesEl) {
   }
 
   /* ---------- images clés positionnées dans la page ---------- */
+  // Les grandeurs interpolées d'une clé à l'autre ; une grandeur absente vaut sa valeur par défaut.
+  const VARS = ["p", "theatre", "nuit", "rev", "com", "ann", "cage", "rideau"] as const;
+  type Var = (typeof VARS)[number];
+  const DEFAUT: Partial<Record<Var, number>> = {};
   type Ancre = Cle & { y: number; interp?: (t: number) => Cam };
   let ancres: Ancre[] = [];
   let portrait = false;
+  // Téléphone, tablette en portrait : le monde devient un bandeau au-dessus du texte.
+  const bandeau = matchMedia("(max-width: 760px), (orientation: portrait) and (max-width: 1100px)");
+  const boite = () => ({ w: racine!.clientWidth || innerWidth, h: racine!.clientHeight || innerHeight });
   function mesurer() {
-    portrait = innerWidth / innerHeight < 0.85;
+    const { w, h } = boite();
+    portrait = bandeau.matches || w / h < 0.85;
+    // en bandeau, le texte arrive par le bas : la caméra part un peu plus tôt pour l'attendre
+    const avance = bandeau.matches ? innerHeight * 0.62 : 0;
     ancres = [];
     for (const s of sections) {
       const cles = D.cameras[s.dataset.chapitre!] || [];
       const top = s.getBoundingClientRect().top + scrollY;
-      for (const k of cles) ancres.push({ ...k, y: top + k.at * s.offsetHeight });
+      for (const k of cles) ancres.push({ ...k, y: Math.max(0, top + k.at * s.offsetHeight - (top > 0 ? avance : 0)) });
     }
     ancres.sort((a, b) => a.y - b.y);
     for (let i = 0; i < ancres.length - 1; i++) {
@@ -86,8 +96,16 @@ if (racine && donneesEl) {
   const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const etape = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
 
-  type Etat = { c: Pt; w: number; p: number; theatre: number; nuit: number; rev: number; com: number };
+  type Etat = { c: Pt; w: number; foyer: Pt } & Record<Var, number>;
+  // Mise au point (développement seulement) : ?cam=x,y,w&nuit=0.8… fige la caméra pour inspecter une vignette.
+  const reglage = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  const camFixe = reglage?.get("cam")?.split(",").map(Number);
   function cible(): Etat | null {
+    if (camFixe && camFixe.length === 3) {
+      const e = { c: [camFixe[0], camFixe[1]] as Pt, w: camFixe[2], foyer: D.feu } as Etat;
+      for (const k of VARS) e[k] = Number(reglage!.get(k) ?? DEFAUT[k] ?? 0);
+      return e;
+    }
     if (!ancres.length) return null;
     const y = scrollY;
     let i = ancres.findIndex((a) => a.y > y) - 1;
@@ -97,14 +115,19 @@ if (racine && donneesEl) {
     if (reduit()) t = t < 0.5 ? 0 : 1; // coupe franche, sans mouvement de caméra
     const te = lisse(t);
     const cam = A.interp && A !== B ? A.interp(te) : portrait ? A.m : A.d;
-    const v = (k: "theatre" | "nuit" | "rev" | "com" | "p") => { const a = A[k] ?? 0, b = B[k] ?? 0; return a + (b - a) * te; };
-    return { c: [cam.c[0], cam.c[1]], w: cam.w, p: v("p"), theatre: v("theatre"), nuit: v("nuit"), rev: v("rev"), com: v("com") };
+    // une hauteur minimale à garder (bandeaux larges des tablettes) : on élargit le cadre si besoin
+    const ha = (portrait ? A.m : A.d).h ?? 0, hb = (portrait ? B.m : B.d).h ?? 0, { w: bw, h: bh } = boite();
+    const hMin = ha + (hb - ha) * te;
+    const e = { c: [cam.c[0], cam.c[1]] as Pt, w: Math.max(cam.w, hMin * (bw / bh)), foyer: (te < 0.5 ? A.foyer ?? B.foyer : B.foyer ?? A.foyer) ?? D.feu } as Etat;
+    for (const k of VARS) { const a = A[k] ?? DEFAUT[k] ?? 0, b = B[k] ?? DEFAUT[k] ?? 0; e[k] = a + (b - a) * te; }
+    return e;
   }
 
   let E: Etat | null = null; // état affiché
-  let dernier = "", dernierP = -1;
+  let dernier = "", dernierP = -1, dernierCle = "";
   function afficher(e: Etat) {
-    const ratio = innerWidth / innerHeight;
+    const { w: bw, h: bh } = boite();
+    const ratio = bw / bh;
     const w = e.w, h = w / ratio;
     const vb = (dx = 0, dy = 0) => `${(e.c[0] - w / 2 + dx).toFixed(3)} ${(e.c[1] - h / 2 + dy).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}`;
     const cle = vb();
@@ -116,21 +139,23 @@ if (racine && donneesEl) {
       planSvg(1)?.setAttribute("viewBox", vb((e.c[0] - 600) * 0.04 * par, (e.c[1] - 690) * 0.025 * par));
     }
     const st = racine!.style;
+    // niveaux de détail : de près, les hachures lointaines deviendraient des rayures
     st.setProperty("--lod-loin", etape(w, 45, 140).toFixed(3));
+    st.setProperty("--lod-1", etape(w, 90, 420).toFixed(3));
+    // les médaillons de détail n'ont de sens que de près
+    st.setProperty("--notes", (1 - etape(w, 170, 340)).toFixed(3));
     racine!.classList.toggle("profond", w < 140);
-    st.setProperty("--nuit", e.nuit.toFixed(3));
-    st.setProperty("--rev", e.rev.toFixed(3));
-    st.setProperty("--com", e.com.toFixed(3));
-    st.setProperty("--feu-x", (((D.feu[0] - (e.c[0] - w / 2)) / w) * 100).toFixed(2));
-    st.setProperty("--feu-y", (((D.feu[1] - 3 - (e.c[1] - h / 2)) / h) * 100).toFixed(2));
+    for (const k of ["nuit", "rev", "com", "ann", "cage", "rideau", "theatre"] as const) st.setProperty(`--${k}`, e[k].toFixed(3));
+    st.setProperty("--feu-x", (((e.foyer[0] - (e.c[0] - w / 2)) / w) * 100).toFixed(2));
+    st.setProperty("--feu-y", (((e.foyer[1] - (e.c[1] - h / 2)) / h) * 100).toFixed(2));
     racine!.classList.toggle("theatre", e.theatre > 0.5 && !reduit());
     if (trace) trace.setAttribute("width", String(760 * etape(e.rev, 0.3, 0.95)));
-    if (Math.abs(e.p - dernierP) > 1e-5) {
-      dernierP = e.p;
+    if (Math.abs(e.p - dernierP) > 1e-5 || cle !== dernierCle) {
+      dernierP = e.p; dernierCle = cle;
       const { d, pt } = parcours(e.p);
       sentierEl?.setAttribute("d", d);
-      // le marcheur reste à l'échelle des personnages de près, et grandit un peu de loin pour rester visible
-      const k = Math.min(2.6, Math.max(0.6, w / 150));
+      // le marcheur garde l'échelle des personnages de près (7 unités), et grandit un peu de loin pour rester visible
+      const k = Math.min(2.4, Math.max(1, w / 140));
       marcheur?.setAttribute("transform", `translate(${pt[0].toFixed(2)} ${pt[1].toFixed(2)}) scale(${k.toFixed(3)})`);
     }
     if (marcheur) marcheur.style.opacity = String(1 - e.rev);
@@ -146,14 +171,10 @@ if (racine && donneesEl) {
       const dt = Math.min(0.1, (t - (t0 || t)) / 1000);
       const k = 1 - Math.exp(-dt / 0.14);
       const lw = Math.log(E.w) + (Math.log(c.w) - Math.log(E.w)) * k;
-      E = {
-        c: [E.c[0] + (c.c[0] - E.c[0]) * k, E.c[1] + (c.c[1] - E.c[1]) * k], w: Math.exp(lw),
-        p: E.p + (c.p - E.p) * k, theatre: c.theatre, nuit: E.nuit + (c.nuit - E.nuit) * k,
-        rev: E.rev + (c.rev - E.rev) * k, com: E.com + (c.com - E.com) * k,
-      };
-      const proche = Math.abs(Math.log(c.w / E.w)) < 1e-4 && Math.hypot(c.c[0] - E.c[0], c.c[1] - E.c[1]) < E.w * 1e-4
-        && Math.abs(c.p - E.p) < 1e-4 && Math.abs(c.rev - E.rev) < 1e-3 && Math.abs(c.nuit - E.nuit) < 1e-3 && Math.abs(c.com - E.com) < 1e-3;
-      if (proche) E = c;
+      const n = { c: [E.c[0] + (c.c[0] - E.c[0]) * k, E.c[1] + (c.c[1] - E.c[1]) * k] as Pt, w: Math.exp(lw), foyer: [E.foyer[0] + (c.foyer[0] - E.foyer[0]) * k, E.foyer[1] + (c.foyer[1] - E.foyer[1]) * k] as Pt } as Etat;
+      let proche = Math.abs(Math.log(c.w / E.w)) < 1e-4 && Math.hypot(c.c[0] - E.c[0], c.c[1] - E.c[1]) < E.w * 1e-4;
+      for (const v of VARS) { n[v] = v === "theatre" ? c[v] : E[v] + (c[v] - E[v]) * k; if (Math.abs(c[v] - E[v]) > 1e-3) proche = false; }
+      E = proche ? c : n;
     }
     t0 = t;
     afficher(E);
@@ -167,7 +188,7 @@ if (racine && donneesEl) {
   addEventListener("resize", () => { mesurer(); dernier = ""; E = cible(); planifier(); });
   addEventListener("load", () => { mesurer(); planifier(); });
   addEventListener("h2:mouvement", planifier);
-  new ResizeObserver(() => { mesurer(); planifier(); }).observe(document.body);
+  new ResizeObserver(() => { mesurer(); dernier = ""; planifier(); }).observe(document.body);
   document.addEventListener("visibilitychange", () => racine.classList.toggle("pause", document.hidden));
 
   // chapitre courant (sommaire)
@@ -182,9 +203,16 @@ if (racine && donneesEl) {
   const g = racine.querySelector<SVGGElement>("[data-graphe]");
   function chemin(cibleId: string) {
     const ch = dijkstra(D.graphe, D.source, cibleId);
-    g?.querySelectorAll<SVGElement>(".arete").forEach((e) => {
+    // les arêtes du chemin se tracent l'une après l'autre, dans le sens du parcours
+    const aretes = [...(g?.querySelectorAll<SVGElement>(".arete") ?? [])];
+    aretes.forEach((e) => e.classList.remove("active"));
+    void g?.getBoundingClientRect();
+    aretes.forEach((e) => {
       const i = ch ? ch.ordre.indexOf(e.dataset.a!) : -1, j = ch ? ch.ordre.indexOf(e.dataset.b!) : -1;
-      e.classList.toggle("active", i >= 0 && j >= 0 && Math.abs(i - j) === 1);
+      if (!(i >= 0 && j >= 0 && Math.abs(i - j) === 1)) return;
+      e.style.setProperty("--k", String(Math.min(i, j)));
+      e.style.setProperty("--dir", j > i ? "1" : "-1");
+      e.classList.add("active");
     });
     g?.querySelectorAll<SVGElement>(".sommet").forEach((n) => {
       n.classList.toggle("actif", !!ch && ch.ordre.includes(n.dataset.id!));
@@ -217,20 +245,13 @@ if (racine && donneesEl) {
   const coteTxt = racine.querySelector<SVGTextElement>("[data-cote-texte]");
   const zones = [...document.querySelectorAll<HTMLElement>("[data-zone]")];
   const libelle = document.querySelector<HTMLElement>("[data-distance-sortie]");
-  function distance() {
-    if (!curseur) return;
-    const cm = Number(curseur.value);
-    // la tête du fût droit glisse le long de la liaison ; à 80 cm, le logo est exact
-    const dx = clamp(66 * Math.log(cm / 80), -110, 132);
+  // La tête glisse jusqu'à sa nouvelle place (amortie), la voix et la cote la suivent.
+  let dxVu = 0, dxCible = 0, animDx = 0;
+  function dessinerVoix(dx: number, z: string) {
     racine!.style.setProperty("--dx", dx.toFixed(2));
-    const z = cm < 45 ? "intime" : cm < 120 ? "personnelle" : cm < 360 ? "sociale" : "publique";
-    zones.forEach((el) => (el.hidden = el.dataset.zone !== z));
-    const txt = `${cm < 100 ? cm + " cm" : (cm / 100).toFixed(1).replace(".", ",") + " m"} — distance ${z}`;
-    if (libelle) libelle.textContent = txt;
-    curseur.setAttribute("aria-valuetext", txt);
     const [ax, ay] = D.bouches.a, [bx0, by0] = D.bouches.b;
     const x0 = ax + 4, y0 = ay, x1 = bx0 + dx - 4, y1 = by0 + dx * D.pente;
-    const amp = { intime: 0, personnelle: 2, sociale: 5, publique: 10 }[z];
+    const amp = ({ intime: 0, personnelle: 2, sociale: 5, publique: 10 } as Record<string, number>)[z] ?? 2;
     const n = Math.max(2, Math.round((x1 - x0) / 18));
     let d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;
     for (let i = 1; i <= n; i++) {
@@ -239,7 +260,29 @@ if (racine && donneesEl) {
     }
     voix?.setAttribute("d", d);
     cote?.setAttribute("d", `M${ax} 606H${(bx0 + dx).toFixed(1)}`);
-    if (coteTxt) { coteTxt.setAttribute("x", ((ax + bx0 + dx) / 2).toFixed(1)); coteTxt.textContent = `distance ${z}`; }
+    if (coteTxt) coteTxt.setAttribute("x", ((ax + bx0 + dx) / 2).toFixed(1));
+  }
+  let zone = "personnelle";
+  function glisser() {
+    dxVu += (dxCible - dxVu) * 0.16;
+    if (Math.abs(dxCible - dxVu) < 0.05 || reduit()) dxVu = dxCible;
+    dessinerVoix(dxVu, zone);
+    animDx = dxVu === dxCible ? 0 : requestAnimationFrame(glisser);
+  }
+  function distance() {
+    if (!curseur) return;
+    const cm = Number(curseur.value);
+    // la tête du fût droit glisse le long de la liaison ; à 80 cm, le logo est exact
+    dxCible = clamp(66 * Math.log(cm / 80), -110, 132);
+    zone = cm < 45 ? "intime" : cm < 120 ? "personnelle" : cm < 360 ? "sociale" : "publique";
+    zones.forEach((el) => (el.hidden = el.dataset.zone !== zone));
+    racine!.dataset.zone = zone;
+    document.querySelector("[data-hall]")?.setAttribute("data-zone", zone);
+    const txt = `${cm < 100 ? cm + " cm" : (cm / 100).toFixed(1).replace(".", ",") + " m"} — distance ${zone}`;
+    if (libelle) libelle.textContent = txt;
+    curseur.setAttribute("aria-valuetext", txt);
+    if (coteTxt) coteTxt.textContent = `distance ${zone}`;
+    if (!animDx) animDx = requestAnimationFrame(glisser);
   }
   curseur?.addEventListener("input", distance);
   distance();

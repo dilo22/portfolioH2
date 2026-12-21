@@ -8,7 +8,7 @@ import { chapitres } from "../data/chapitres";
 import { devProjets } from "../data/dev";
 import { construireGraphe, dijkstra } from "../lib/graphe";
 import { cameras, sentier, ST, pontY } from "../lib/monde/poi";
-import { salut, SALUT_VIEWBOX } from "../lib/monde/salut";
+import { SALUT_VIEWBOX } from "../lib/monde/salut";
 
 /* Le graphe sous le pont : onze projets réels, reliés par leurs vrais points communs. */
 const choix: [string, string][] = [
@@ -87,7 +87,7 @@ const donnees = {
           <p data-objet-panneau="carnet-camp" hidden>Monter un camp. Tenir ses comptes.</p>
           <p data-objet-panneau="noeud" hidden>Coordonner, avec peu de moyens.</p>
           <figure class="salut-fig">
-            <svg viewBox={SALUT_VIEWBOX} role="img" aria-label="Dessin d'une main faisant le salut scout"><path d={salut} /></svg>
+            <svg viewBox={SALUT_VIEWBOX} role="img" aria-label="Dessin d'une main faisant le salut scout"><use href="#salut-main" /></svg>
             <figcaption>Trois doigts levés, trois devoirs. Le reste du geste a aussi un sens.<Ref id="salut" /></figcaption>
           </figure>
           <a class="lien-fleche" href="/origines/#foulard">La fiche du foulard</a>
@@ -198,6 +198,10 @@ const donnees = {
             <input type="range" min="15" max="600" step="5" value="80" data-distance />
             <output class="mono" data-distance-sortie>80 cm — distance personnelle</output>
           </label>
+          <div class="hall" data-hall data-zone="personnelle" aria-hidden="true">
+            <span class="h-z" data-z="intime" style="--l:5.13%"></span><span class="h-z" data-z="personnelle" style="--l:12.82%"></span><span class="h-z" data-z="sociale" style="--l:41.03%"></span><span class="h-z" data-z="publique" style="--l:41.03%"></span>
+            <span class="h-t" style="--x:5.13%">45 cm</span><span class="h-t" style="--x:17.95%">1,2 m</span><span class="h-t" style="--x:58.97%">3,6 m</span>
+          </div>
           <div class="zones">
             <div data-zone="intime" hidden><p>Écrire. Dire. De très près.</p></div>
             <div data-zone="personnelle"><p>L'équipe. Écouter avant de répondre.</p></div>
@@ -224,6 +228,7 @@ const donnees = {
             <li><a class="bouton" href="/la-suite/#contact">Me contacter</a></li>
           </ul>
           <a class="lien-fleche" href="/references/">Ce que vous n'avez peut-être pas remarqué</a>
+          <a class="lien-fleche retour" href="#scoutisme">Reprendre le sentier depuis le camp</a>
         </div>
       </div>
     </section>
@@ -239,12 +244,14 @@ const donnees = {
   :global(body.accueil main) { position: relative; }
   :global(body.accueil .monde) { margin-bottom: -100svh; }
   .recit { position: relative; z-index: 2; }
-  .chap { min-height: 230svh; position: relative; }
-  .chap-ouverture { min-height: 170svh; }
-  .chap-court { min-height: 180svh; }
-  .chap-theatre { min-height: 300svh; }
-  .chap-nuit { min-height: 280svh; }
-  .chap-fin { min-height: 260svh; }
+  /* Longueurs de défilement : juste ce qu'il faut pour que chaque mouvement de caméra se lise */
+  .chap { min-height: 190svh; position: relative; }
+  .chap-ouverture { min-height: 130svh; }
+  .chap-court { min-height: 150svh; }
+  .chap-theatre { min-height: 260svh; }
+  .chap-nuit { min-height: 220svh; }
+  #communication { min-height: 180svh; }
+  .chap-fin { min-height: 200svh; }
   /* la porte est absolue : sa hauteur en % se rapporte à la vraie hauteur du chapitre */
   .porte { position: absolute; top: 0; left: 0; right: 0; height: 84%; box-sizing: border-box; }
   .chap-ouverture .porte { height: 70%; padding-top: calc(var(--header-h) + 4svh); }
@@ -286,13 +293,21 @@ const donnees = {
   .citation-src span { font-family: var(--f-body, inherit); font-style: normal; color: var(--texte-2); font-size: var(--t-xs); }
   .destinations { border: 0; padding: 0; margin: 1rem 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
   .destinations legend { font-size: var(--t-xs); color: var(--texte-2); margin-bottom: 0.5rem; padding: 0; }
-  .destinations label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-xs); padding: 0.25rem 0.55rem; border: 1px solid var(--filet); cursor: pointer; min-height: 32px; }
+  .destinations label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-xs); padding: 0.2rem 0.5rem; border: 1px solid var(--filet); cursor: pointer; min-height: 32px; }
+  .destinations label:has(input:focus-visible) { outline: 2px solid var(--vermillon); outline-offset: 2px; }
   .destinations label:has(input:checked) { border-color: var(--vermillon); color: var(--accent-texte); }
   .destinations input { accent-color: #D93824; margin: 0; }
   .sortie { font-family: var(--f-mono); font-size: var(--t-xs) !important; background: #E7E3D6; padding: 0.6rem 0.75rem; min-height: 4.5rem; }
   .sortie :global(.pas) { color: var(--texte-2); }
   .curseur { display: grid; gap: 0.4rem; margin: 1rem 0; }
   .curseur input { width: 100%; accent-color: #D93824; min-height: 32px; }
+  /* l'échelle de Hall, alignée sous le curseur (15 cm → 6 m) */
+  .hall { position: relative; display: flex; height: 0.45rem; margin: -0.5rem 0 1.6rem; }
+  .h-z { flex: 0 0 var(--l); border-left: 1px solid #171717; background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(23, 23, 23, 0.25) 3px 4px); transition: background-color 0.3s; }
+  .h-z:last-of-type { border-right: 1px solid #171717; }
+  .hall[data-zone="intime"] [data-z="intime"], .hall[data-zone="personnelle"] [data-z="personnelle"],
+  .hall[data-zone="sociale"] [data-z="sociale"], .hall[data-zone="publique"] [data-z="publique"] { background: #D93824; }
+  .h-t { position: absolute; top: 0.65rem; left: var(--x); transform: translateX(-50%); font-family: var(--f-mono); font-size: 0.6875rem; color: var(--texte-2); white-space: nowrap; }
   .zones h3 { margin-top: 0.25rem !important; }
   .didascalie { font-style: italic; color: var(--texte-2); border-left: 1px solid var(--filet); padding-left: 0.8rem; }
   .face-t { color: var(--accent-texte); }
@@ -331,15 +346,38 @@ const donnees = {
   .sommaire a:hover .s-t, .sommaire a:focus-visible .s-t { opacity: 1; transform: none; }
   .sommaire a[aria-current] .s-n { background: #D93824; border-color: #D93824; color: #171717; }
 
-  @media (max-width: 760px) {
+  .retour { display: block; }
+
+  /* Écrans bas (portables 1366 × 768, paysage) : des panneaux plus compacts, sans défilement interne */
+  @media (max-height: 820px) and (min-width: 761px) {
+    .panneau { padding: 1.1rem 1.25rem 1rem; top: calc(var(--header-h) + 0.75rem); max-height: calc(100svh - var(--header-h) - 1.5rem); }
+    .panneau h2 { font-size: var(--t-l); margin-bottom: 0.6rem; }
+    .panneau p { line-height: 1.45; margin-bottom: 0.6rem; }
+    .fort { font-size: var(--t-m, 1.1rem) !important; }
+    .indice { margin-top: 0.75rem; padding-top: 0.5rem; }
+    .destinations { margin: 0.6rem 0 0.5rem; gap: 0.3rem 0.35rem; }
+    .sortie { min-height: 3.6rem; padding: 0.45rem 0.6rem; }
+    .salut-fig { margin-top: 0.6rem; padding-top: 0.5rem; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .panneau, .ouverture { width: min(24rem, 46vw); }
+    .ouverture { padding: 1rem 1.1rem; top: calc(var(--header-h) + 0.5rem); }
+    .chap-ouverture .porte { padding-top: calc(var(--header-h) + 0.5rem); }
+    .nom { font-size: 2.2rem; }
+  }
+
+  /* Téléphones et tablettes en portrait : le monde devient un bandeau fixe en haut,
+     le texte défile dessous. Aucun panneau ne recouvre plus ce qu'il décrit. */
+  @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+    :global(body.accueil .monde) { top: var(--header-h); height: min(50svh, 100vw); margin-bottom: 0; z-index: 3; border-bottom: 1px solid #171717; }
     .sommaire { display: none; }
-    .chap { min-height: 210svh; }
-    .porte { padding-top: 46svh; height: 80%; }
-    .chap-ouverture .porte { padding-top: 34svh; }
-    .chap-court { min-height: 190svh; }
-    .ouverture, .panneau, .chap-theatre .panneau { position: relative; top: auto; margin: 0 auto; width: calc(100% - 1.5rem); max-height: none; }
-    .chap-fin .porte { padding-top: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
-    .fin { position: sticky; top: auto; bottom: 0.75rem; margin: 0 auto 0.75rem; width: calc(100% - 1.5rem); padding: 1rem 1.1rem; }
+    .chap, .chap-court, .chap-nuit, .chap-theatre, #communication, .chap-fin { min-height: 0; padding-bottom: 42svh; }
+    .chap-nuit, .chap-theatre { padding-bottom: 70svh; }
+    .chap-ouverture { min-height: 0; padding-bottom: 20svh; }
+    .porte, .chap-ouverture .porte, .chap-fin .porte { position: relative; height: auto; padding: 1.25rem 0 0; display: block; }
+    .ouverture, .panneau, .chap-theatre .panneau, .fin { position: relative; top: auto; bottom: auto; margin: 0 auto; width: min(36rem, calc(100% - 1.5rem)); max-height: none; overflow: visible; }
+    .panneau { box-shadow: none; }
+    .fin { padding: 1rem 1.1rem; }
     .fin h2 { font-size: var(--t-l); }
   }
   /* Sans JavaScript : le paysage reste fixe, tous les textes restent lisibles */

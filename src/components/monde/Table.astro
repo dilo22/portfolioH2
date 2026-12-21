@@ -1,0 +1,144 @@
+---
+/**
+ * 2 · De l'autre côté de la table : une distribution de repas, vue comme une organisation.
+ * Tables à tréteaux et nappe de papier ; cagette de pommes, sac de baguettes, barquettes,
+ * conserves ; la liste du coordinateur sur son porte-bloc ; cartons empilés, diable chargé,
+ * cabas au pied de la table ; un chevalet qui annonce la distribution. Personne n'est montré :
+ * seuls les gestes, agrandis dans le médaillon C (recevoir, donner, rendre).
+ */
+import { rng, f, courbe, hachuresDans, fibres, poly, ruban, type Pt } from "../../lib/monde/gravure";
+import { SOL, ST } from "../../lib/monde/poi";
+import Medaillon from "./Medaillon.astro";
+interface Props { couche: "monde" | "notes" }
+const { couche } = Astro.props;
+const r = rng(303);
+const F = (n: number) => f(n, 2);
+const P = (pts: Pt[]) => poly(pts);
+const M = (a: Pt, b: Pt) => `M${F(a[0])} ${F(a[1])}L${F(b[0])} ${F(b[1])}`;
+const rect = (x: number, y: number, w: number, h: number): Pt[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const cercle = (cx: number, cy: number, rr: number) => `M${F(cx - rr)} ${F(cy)}a${F(rr)} ${F(rr)} 0 1 0 ${F(rr * 2)} 0a${F(rr)} ${F(rr)} 0 1 0 ${F(-rr * 2)} 0`;
+const ell = (cx: number, cy: number, rx: number, ry: number) => `M${F(cx - rx)} ${F(cy)}a${F(rx)} ${F(ry)} 0 1 0 ${F(rx * 2)} 0a${F(rx)} ${F(ry)} 0 1 0 ${F(-rx * 2)} 0`;
+
+const TB = ST.table[0];
+const HT = SOL - 3.0; // dessus de la table (75 cm)
+const XL = TB - 6.6, XR = TB + 6.6;
+
+/* Tables à tréteaux */
+const plateau = { face: P(rect(XL, HT, XR - XL, 0.28)), dessus: P([[XL + 0.3, HT - 0.42], [XR + 0.3, HT - 0.42], [XR, HT], [XL, HT]]), fibres: fibres(XL, HT, XR - XL, 0.28, r, 1) };
+const treteau = (x: number) => ({
+  pieds: P(ruban([[x - 1.05, SOL], [x - 0.15, HT + 0.28]], 0.24).forme) + P(ruban([[x + 1.05, SOL], [x + 0.15, HT + 0.28]], 0.24).forme),
+  barre: P(rect(x - 0.78, SOL - 1.15, 1.56, 0.2)), tete: P(rect(x - 0.5, HT + 0.28, 1.0, 0.3)),
+});
+const treteaux = [treteau(XL + 1.4), treteau(XR - 1.4)];
+// nappe de papier : retombée ondulée, plis verticaux
+const nappeBas: Pt[] = [];
+for (let x = XR; x >= XL - 0.01; x -= 0.55) nappeBas.push([x, HT + 0.95 + Math.sin(x * 2.1) * 0.06 + (r() - 0.5) * 0.05]);
+const nappe = courbe([[XL - 0.05, HT], [XR + 0.05, HT], ...nappeBas.map(([x, y]) => [Math.min(XR + 0.05, Math.max(XL - 0.05, x)), y] as Pt)], true);
+let plisNappe = "";
+for (let x = XL + 0.7; x < XR - 0.3; x += 0.9 + r() * 0.8) plisNappe += `M${F(x)} ${F(HT + 0.32)}q${F((r() - 0.5) * 0.15)} 0.3 ${F((r() - 0.5) * 0.1)} ${F(0.55 + r() * 0.05)}`;
+const ombreNappe = hachuresDans(rect(XL, HT + 0.3, XR - XL, 0.62), 72, 0.22, { dens: (t) => 1.6 - t });
+
+/* Sur la table */
+const C1 = TB - 5.0; // cagette de pommes
+const cagette = { caisse: P(rect(C1 - 1.25, HT - 1.15, 2.5, 1.15)), lattes: M([C1 - 1.25, HT - 0.78], [C1 + 1.25, HT - 0.78]) + M([C1 - 1.25, HT - 0.4], [C1 + 1.25, HT - 0.4]) + M([C1 - 1.0, HT - 1.15], [C1 - 1.0, HT]) + M([C1 + 1.0, HT - 1.15], [C1 + 1.0, HT]), fibres: fibres(C1 - 1.0, HT - 1.15, 2.0, 0.37, r, 1) + fibres(C1 - 1.0, HT - 0.4, 2.0, 0.37, r, 1) };
+const pommes = [[-0.78, -1.2], [-0.26, -1.32], [0.27, -1.22], [0.78, -1.3], [0.0, -1.55], [-0.52, -1.6], [0.55, -1.62]].map(([dx, dy]) => [C1 + dx, HT + dy] as Pt);
+const pomme = { corps: pommes.map(([x, y]) => cercle(x, y, 0.27)).join(""), queue: pommes.map(([x, y]) => `M${F(x + 0.02)} ${F(y - 0.24)}q0.03 -0.12 0.1 -0.16`).join(""), modele: pommes.map(([x, y]) => `M${F(x + 0.06)} ${F(y + 0.06)}a0.18 0.18 0 0 0 0.16 -0.14M${F(x + 0.02)} ${F(y + 0.16)}a0.22 0.22 0 0 0 0.22 -0.12`).join("") };
+const B1 = TB - 2.4; // sac de baguettes
+const sacPain = { sac: courbe([[B1 - 0.55, HT], [B1 - 0.6, HT - 1.2], [B1 - 0.48, HT - 1.55], [B1 + 0.5, HT - 1.55], [B1 + 0.62, HT - 1.2], [B1 + 0.55, HT]], false) + "Z", plis: `M${F(B1 - 0.35)} ${F(HT - 1.45)}l0.08 0.5M${F(B1 + 0.25)} ${F(HT - 1.5)}l-0.05 0.4M${F(B1 - 0.6)} ${F(HT - 1.25)}h1.2`, ombre: hachuresDans([[B1 + 0.15, HT - 1.5], [B1 + 0.6, HT - 1.2], [B1 + 0.55, HT], [B1 + 0.15, HT]], 75, 0.15) };
+const baguette = (a: Pt, b: Pt) => { const fo = ruban([a, b], 0.36); const n = 4; let s = ""; for (let k = 1; k <= n; k++) { const t = k / (n + 1); const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; s += `M${F(x - 0.08)} ${F(y + 0.1)}l0.22 -0.16`; } return { forme: courbe([...fo.g, ...fo.d.reverse()] as Pt[], true), grignes: s }; };
+const baguettes = [baguette([B1 - 0.25, HT - 1.2], [B1 - 1.0, HT - 3.0]), baguette([B1 + 0.05, HT - 1.2], [B1 + 0.2, HT - 3.3]), baguette([B1 + 0.3, HT - 1.2], [B1 + 1.0, HT - 2.85])];
+const R1 = TB + 0.2; // barquettes empilées
+const barquettes = [0, 1, 2].map((k) => ({ corps: P([[R1 - 0.95, HT - k * 0.5], [R1 + 0.95, HT - k * 0.5], [R1 + 1.05, HT - 0.38 - k * 0.5], [R1 - 1.05, HT - 0.38 - k * 0.5]]), couvercle: M([R1 - 1.08, HT - 0.42 - k * 0.5], [R1 + 1.08, HT - 0.42 - k * 0.5]), etiquette: P(rect(R1 - 0.35, HT - 0.3 - k * 0.5, 0.7, 0.17)) }));
+const K1 = TB + 2.3; // conserves
+const boites = [[-0.55, 0], [0.12, 0], [0.75, 0], [-0.2, -0.86]].map(([dx, dy]) => {
+  const x = K1 + dx, y = HT + dy;
+  return { corps: P(rect(x - 0.3, y - 0.82, 0.6, 0.82)), haut: ell(x, y - 0.82, 0.3, 0.07), bande: M([x - 0.3, y - 0.55], [x + 0.3, y - 0.55]) + M([x - 0.3, y - 0.28], [x + 0.3, y - 0.28]), cercles: M([x - 0.3, y - 0.12], [x + 0.3, y - 0.12]), ombre: hachuresDans(rect(x + 0.12, y - 0.82, 0.18, 0.82), 90, 0.07) };
+});
+const Q1 = TB + 4.35; // porte-bloc et liste
+const bloc = { planche: P([[Q1 - 0.7, HT], [Q1 - 0.3, HT - 1.85], [Q1 + 0.95, HT - 1.78], [Q1 + 0.75, HT]]), feuille: P([[Q1 - 0.55, HT - 0.12], [Q1 - 0.2, HT - 1.62], [Q1 + 0.82, HT - 1.57], [Q1 + 0.62, HT - 0.12]]), pince: P([[Q1 - 0.0, HT - 1.95], [Q1 + 0.55, HT - 1.92], [Q1 + 0.52, HT - 1.7], [Q1 - 0.02, HT - 1.72]]) };
+let liste = "";
+for (let k = 0; k < 5; k++) {
+  const y = HT - 1.38 + k * 0.26, x0 = Q1 - 0.17 - k * 0.055;
+  liste += `M${F(x0)} ${F(y)}h0.13v0.13h-0.13Z` + `M${F(x0 + 0.22)} ${F(y + 0.08)}h${F(0.5 + r() * 0.2)}`;
+  if (k < 3) liste += `M${F(x0 + 0.01)} ${F(y + 0.05)}l0.05 0.07l0.12 -0.18`;
+}
+const crayon = M([Q1 + 1.05, HT - 0.06], [Q1 + 2.05, HT - 0.32]);
+
+/* Cartons, diable, cabas, chevalet */
+const carton = (x: number, y: number, w: number, h: number, rabats = false) => {
+  const c = P(rect(x - w / 2, y - h, w, h));
+  const scotch = M([x - w / 2, y - h + 0.02], [x + w / 2, y - h + 0.02]) + M([x - 0.12, y - h], [x - 0.12, y - h + h * 0.28]) + M([x + 0.12, y - h], [x + 0.12, y - h + h * 0.28]);
+  const fleches = `M${F(x + w / 2 - 0.75)} ${F(y - h * 0.5)}v-0.42m-0.12 0.14l0.12 -0.14l0.12 0.14M${F(x + w / 2 - 0.45)} ${F(y - h * 0.5)}v-0.42m-0.12 0.14l0.12 -0.14l0.12 0.14`;
+  const cannelure = M([x - w / 2 + 0.08, y - h + 0.1], [x - w / 2 + 0.08, y - 0.1]);
+  const ombre = hachuresDans(rect(x + w / 2 - 0.35, y - h, 0.35, h), 80, 0.12);
+  const ouvert = rabats ? P([[x - w / 2, y - h], [x - w / 2 - 0.55, y - h - 0.6], [x - 0.15, y - h - 0.7], [x - 0.05, y - h]]) + P([[x + w / 2, y - h], [x + w / 2 + 0.35, y - h - 0.75], [x + 0.25, y - h - 0.55], [x + 0.05, y - h]]) : "";
+  return { c, scotch, fleches, cannelure, ombre, ouvert };
+};
+const KX = XR + 2.2;
+const cartons = [carton(KX, SOL, 3.0, 2.1), carton(KX - 0.15, SOL - 2.1, 2.6, 1.8), carton(KX + 0.1, SOL - 3.9, 2.1, 1.45, true)];
+const DX = XR + 6.4;
+const diable = {
+  montants: M([DX - 0.15, SOL - 0.2], [DX + 0.6, SOL - 5.2]) + M([DX + 0.6, SOL - 5.2], [DX + 1.25, SOL - 5.55]),
+  bec: M([DX - 0.95, SOL - 0.05], [DX + 0.05, SOL - 0.05]),
+  roue: cercle(DX + 0.35, SOL - 0.62, 0.62), moyeu: cercle(DX + 0.35, SOL - 0.62, 0.15),
+  rayons: [0, 1, 2, 3, 4, 5].map((k) => { const a = (k / 6) * Math.PI * 2; return M([DX + 0.35 + Math.cos(a) * 0.17, SOL - 0.62 + Math.sin(a) * 0.17], [DX + 0.35 + Math.cos(a) * 0.55, SOL - 0.62 + Math.sin(a) * 0.55]); }).join(""),
+};
+const cartonsDiable = [carton(DX - 0.7, SOL - 0.1, 1.9, 1.7), carton(DX - 0.45, SOL - 1.8, 1.6, 1.4)];
+const CB = XL - 2.2;
+const cabas = (x: number, h: number) => ({ c: P([[x - 0.75, SOL], [x - 0.85, SOL - h], [x + 0.85, SOL - h], [x + 0.75, SOL]]), anses: `M${F(x - 0.5)} ${F(SOL - h)}q0.15 -1.1 0.5 -1.1q0.35 0 0.5 1.1`, ombre: hachuresDans([[x + 0.2, SOL - h], [x + 0.85, SOL - h], [x + 0.75, SOL], [x + 0.2, SOL]], 78, 0.15) });
+const sacs = [cabas(CB, 1.7), cabas(CB - 1.55, 1.45)];
+const poireaux = `M${F(CB - 0.2)} ${F(SOL - 1.7)}q-0.3 -1.2 -0.9 -1.9M${F(CB)} ${F(SOL - 1.7)}q0.1 -1.3 0.5 -2.1M${F(CB + 0.25)} ${F(SOL - 1.7)}q0.4 -0.9 1.1 -1.3M${F(CB - 0.05)} ${F(SOL - 1.7)}q-0.1 -1 -0.3 -1.6`;
+const EX = XL - 6.6;
+const chevalet = {
+  pieds: M([EX - 1.5, SOL], [EX - 0.2, SOL - 5.6]) + M([EX + 1.5, SOL], [EX + 0.2, SOL - 5.6]) + M([EX + 0.1, SOL - 5.6], [EX + 0.9, SOL]),
+  tableau: P([[EX - 1.25, SOL - 5.3], [EX + 1.25, SOL - 5.3], [EX + 1.45, SOL - 1.7], [EX - 1.45, SOL - 1.7]]),
+  craie: `M${F(EX - 0.9)} ${F(SOL - 3.6)}h1.8M${F(EX - 0.7)} ${F(SOL - 3.1)}h1.2M${F(EX - 0.8)} ${F(SOL - 2.6)}h1.0M${F(EX - 0.8)} ${F(SOL - 2.2)}h1.5`,
+  chaine: M([EX - 0.9, SOL - 1.2], [EX + 0.9, SOL - 1.2]),
+};
+
+/* ---------- Médaillon C : les mains, le sac ---------- */
+// Main gauche paume ouverte (on reçoit), main gauche qui tient une anse (on donne) ;
+// la main droite est leur reflet. Le sac de papier kraft est au centre.
+const paume: Pt[] = [[-5.6, 1.62], [-4.2, 1.7], [-3.1, 1.75], [-2.0, 1.66], [-0.95, 1.46], [0.05, 1.2], [0.42, 0.92], [0.45, 0.66], [0.18, 0.6], [-0.4, 0.78], [-1.1, 0.86], [-1.7, 0.8], [-2.25, 0.62], [-2.15, 0.15], [-1.75, -0.32], [-1.35, -0.48], [-1.2, -0.3], [-1.45, 0.08], [-1.85, 0.52], [-2.6, 0.62], [-3.3, 0.6], [-4.2, 0.55], [-5.6, 0.5]];
+const paumeDoigts = "M-0.95 0.98L0.25 0.85M-1.0 1.16L0.12 1.05M-1.6 0.86Q-1.25 1.02 -0.95 1.0M-2.95 1.0Q-2.3 1.1 -1.75 0.95";
+const prise: Pt[] = [[-5.6, -1.45], [-4.3, -1.75], [-3.2, -2.05], [-2.25, -2.42], [-1.5, -2.95], [-0.95, -3.3], [-0.4, -3.32], [-0.08, -3.1], [-0.02, -2.7], [-0.15, -2.3], [-0.5, -2.05], [-0.95, -1.95], [-1.55, -1.85], [-2.35, -1.55], [-3.3, -1.05], [-4.3, -0.72], [-5.6, -0.55]];
+const priseDoigts = "M-1.0 -2.0Q-0.55 -2.4 -0.4 -2.95M-1.35 -1.9Q-0.95 -2.35 -0.85 -3.15M-1.75 -1.85Q-1.4 -2.4 -1.35 -3.1M-0.95 -3.3Q-1.35 -3.15 -1.6 -2.85";
+const manche = (haut: number, bas: number): Pt[] => [[-7, haut - 0.12], [-5.25, haut - 0.12], [-5.15, bas + 0.12], [-7, bas + 0.12]];
+const mancheHach = (haut: number, bas: number) => hachuresDans(manche(haut, bas), 70, 0.18) + `M-5.25 ${F(haut - 0.12)}L-5.15 ${F(bas + 0.12)}M-5.6 ${F(haut)}L-5.55 ${F(bas)}`;
+const sacK = { corps: P([[-1.35, -1.55], [1.35, -1.55], [1.45, 0.58], [-1.45, 0.58]]), soufflet: M([-0.95, -1.55], [-1.05, 0.58]) + M([0.95, -1.55], [1.05, 0.58]), rebord: M([-1.35, -1.32], [1.35, -1.32]), fond: M([-1.45, 0.58], [-1.2, 0.2]) + M([1.45, 0.58], [1.2, 0.2]), ombre: hachuresDans([[0.55, -1.55], [1.35, -1.55], [1.45, 0.58], [0.6, 0.58]], 82, 0.13, { dens: (t) => 1.4 - t }), anses: "M-0.75 -1.55C-0.85 -2.6 -0.6 -3.25 -0.32 -3.25C-0.05 -3.25 0.05 -2.6 -0.05 -1.55M0.05 -1.55C-0.05 -2.6 0.1 -3.25 0.38 -3.25C0.66 -3.25 0.85 -2.6 0.75 -1.55", pain: "M-0.6 -1.55L-0.95 -2.55L-0.7 -2.62L-0.35 -1.55M0.35 -1.55L0.6 -2.4L0.85 -2.32L0.6 -1.55" };
+---
+{couche === "monde" ? (
+  <g class="table-g" aria-hidden="true">
+    <g class="chevalet"><path d={chevalet.pieds} class="perche" /><path d={chevalet.tableau} class="ardoise" /><path d={chevalet.craie} class="craie" /><text x={F(EX)} y={F(SOL - 4.35)} text-anchor="middle" class="craie-t">DISTRIBUTION</text><path d={chevalet.chaine} class="fil-fin" /></g>
+    {sacs.map((s) => <><path d={s.anses} class="fil" /><path d={s.c} class="kraft" /><path d={s.ombre} class="hach" /></>)}
+    <path d={poireaux} class="fil" />
+    {treteaux.map((t) => <><path d={t.pieds} class="bois-c" /><path d={t.barre} class="bois-c" /><path d={t.tete} class="bois-c" /></>)}
+    <path d={plateau.dessus} class="toile-mi contour-p" /><path d={nappe} class="toile contour-p" /><path d={ombreNappe} class="hach hach-l" /><path d={plisNappe} class="fil-fin" />
+    <g class="cagette"><path d={pomme.corps} class="pomme" /><path d={pomme.modele} class="fil-fin" /><path d={pomme.queue} class="fil" /><path d={cagette.caisse} class="bois-c" /><path d={cagette.fibres} class="fil-fin" /><path d={cagette.lattes} class="fil" /></g>
+    {baguettes.map((b) => <><path d={b.forme} class="croute" /><path d={b.grignes} class="fil" /></>)}
+    <path d={sacPain.sac} class="kraft" /><path d={sacPain.ombre} class="hach" /><path d={sacPain.plis} class="fil-fin" />
+    {barquettes.map((b) => <><path d={b.corps} class="toile contour-p" /><path d={b.couvercle} class="fil" /><path d={b.etiquette} class="fil-fin" /></>)}
+    {boites.map((b) => <><path d={b.corps} class="fer" /><path d={b.ombre} class="hach" /><path d={b.bande} class="fil-fin" /><path d={b.cercles} class="fil-fin" /><path d={b.haut} class="fer" /></>)}
+    <g class="bloc" data-objet="liste"><path d={bloc.planche} class="bois-c" /><path d={bloc.feuille} class="toile contour-p" /><path d={liste} class="fil-fin" /><path d={bloc.pince} class="fer" /><path d={crayon} class="perche" /></g>
+    <path d={plateau.face} class="bois-c" /><path d={plateau.fibres} class="fil-fin" />
+    {cartons.map((c) => <><path d={c.ouvert} class="carton" /><path d={c.c} class="carton" /><path d={c.ombre} class="hach" /><path d={c.cannelure} class="fil-fin" /><path d={c.scotch} class="scotch" /><path d={c.fleches} class="fil-fin" /></>)}
+    <g class="diable"><path d={diable.roue} class="fer" /><path d={diable.rayons} class="fil-fin" /><path d={diable.moyeu} class="encre-plein" />
+      {cartonsDiable.map((c) => <><path d={c.c} class="carton" /><path d={c.ombre} class="hach" /><path d={c.scotch} class="scotch" /></>)}
+      <path d={diable.montants} class="perche" /><path d={diable.bec} class="perche" /></g>
+    <text class="legende-fig" x={F(XL)} y={F(SOL + 2.1)}>fig. 3 — la table</text>
+  </g>
+) : (
+  <g class="notes-table" aria-hidden="true">
+    <Medaillon id="mains" c={[TB - 0.6, SOL - 12.6]} r={5.2} vers={[TB - 1.6, HT - 1.6]} lettre="C" legende="recevoir · donner · rendre" objet="mains">
+      <g class="mains" data-mains data-geste="recevoir">
+        <g class="sac-k"><path d={sacK.pain} class="croute" /><path d={sacK.anses} class="cordage-m" /><path d={sacK.corps} class="kraft" /><path d={sacK.ombre} class="hach" /><path d={sacK.soufflet + sacK.rebord + sacK.fond} class="fil-fin" /></g>
+        {[1, -1].map((s) => (
+          <g transform={`scale(${s} 1)`} class={s === 1 ? "main-moi" : "main-autre"}>
+            <g class="m-paume"><path d={P(manche(0.5, 1.75))} class="toile-mi" /><path d={mancheHach(0.5, 1.75)} class="hach" /><path d={courbe(paume, true)} class="peau" /><path d={paumeDoigts} class="fil" /></g>
+            <g class="m-prise"><path d={P(manche(-1.75, -0.5).map(([x, y]) => [x, y + (x + 5.2) * 0.32] as Pt))} class="toile-mi" /><path d={courbe(prise, true)} class="peau" /><path d={priseDoigts} class="fil" /></g>
+          </g>
+        ))}
+      </g>
+    </Medaillon>
+  </g>
+)}

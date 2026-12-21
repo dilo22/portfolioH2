@@ -14,7 +14,7 @@ import { axeTraverse, axeDeux } from "../logo";
 import type { Pt } from "./gravure";
 
 export const SOL = 946;
-export const PLATEAU = 936; // plancher de la scène, entre les deux fûts
+export const PLATEAU = 942; // plancher de la scène, entre les deux fûts (1 m au-dessus du sol)
 
 /** Hauteur de l'axe du pont à l'abscisse x (interpolation sur l'axe de la liaison). */
 export function pontY(x: number) {
@@ -36,11 +36,12 @@ export function pontE(x: number) {
 
 /** Les stations, dans l'ordre du parcours. */
 export const ST = {
-  depart: [26, SOL] as Pt,
-  noeud: [60, 939] as Pt, // sur le hauban de la tente
-  tente: [80, SOL] as Pt,
+  depart: [24, SOL] as Pt,
+  noeud: [64, 942.3] as Pt, // sur le hauban de faîtage de la tente (détail A)
+  tente: [78, SOL] as Pt,
   feu: [104, SOL] as Pt,
-  salut: [132, SOL] as Pt, // poteau gravé du salut scout
+  boussole: [115.8, SOL] as Pt, // posée sur une pierre (détail B)
+  salut: [131, SOL] as Pt, // la porte du camp, qui porte le salut gravé
   table: [226, SOL] as Pt,
   chapiteau: [528, PLATEAU] as Pt,
   micro: [565, PLATEAU] as Pt,
@@ -59,9 +60,9 @@ const lisser = (pts: Pt[], n = 2): Pt[] => {
   return p;
 };
 const sol: Pt[] = [
-  ST.depart, ST.noeud, [70, SOL], ST.tente, ST.feu, ST.salut, [180, SOL + 1], ST.table,
-  [270, SOL + 3], [330, SOL + 5], [400, SOL + 5], [470, SOL + 4], [502, SOL - 2],
-  [512, PLATEAU], ST.chapiteau, ST.micro, ST.chaise, ST.echelle,
+  ST.depart, [44, SOL + 0.6], [64, SOL + 0.8], ST.tente, [90, SOL + 0.6], ST.feu, [118, SOL + 0.6], ST.salut, [180, SOL + 1],
+  [206, SOL + 0.5], ST.table, [270, SOL + 3], [330, SOL + 5], [400, SOL + 5], [470, SOL + 4], [492, SOL + 0.4],
+  [500, PLATEAU], ST.chapiteau, [551.5, PLATEAU], ST.micro, [595, PLATEAU], ST.chaise, ST.echelle,
 ];
 const pont: Pt[] = axeTraverse
   .filter(([x]) => x > ST.echelle[0] + 2)
@@ -84,54 +85,73 @@ export function avance(p: Pt) {
 const pSur = (x: number) => avance([x, pontY(x)]);
 
 /* ---------- Caméra ---------- */
-export type Cam = { c: [number, number]; w: number };
-export type Cle = { at: number; d: Cam; m: Cam; p: number; theatre?: number; nuit?: number; rev?: number; com?: number };
+/** Une caméra : centre, largeur visible, et (facultatif) hauteur minimale à garder visible. */
+export type Cam = { c: [number, number]; w: number; h?: number };
+/**
+ * Une image clé. Outre la caméra : p (avancée sur le sentier), nuit, theatre (plans
+ * décrochés), com (les profils bougent), rev (le monogramme), ann (les annotations
+ * de la révélation), cage (la frise et les rideaux descendent des cintres),
+ * rideau (0 ouvert, 1 fermé), foyer (où tombe la lumière quand il fait sombre).
+ */
+export type Cle = {
+  at: number; d: Cam; m: Cam; p: number;
+  theatre?: number; nuit?: number; rev?: number; com?: number; ann?: number; cage?: number; rideau?: number; foyer?: Pt;
+};
 
 /**
  * Cadre un sujet (x, y) de largeur w. Sur grand écran, le texte occupe la gauche
- * (ou la droite) : le sujet est décalé de l'autre côté. Sur téléphone, le texte
- * arrive par le bas : le sujet monte dans le tiers supérieur.
+ * (ou la droite) : le sujet est décalé de l'autre côté et occupe les deux tiers libres.
+ * Sur téléphone et tablette en portrait, le monde est un bandeau au-dessus du texte :
+ * le sujet y est centré (wm = largeur visible).
  */
-function cadre(x: number, y: number, w: number, cote: "g" | "d" = "g", wm = w * 0.62): { d: Cam; m: Cam } {
+function cadre(x: number, y: number, w: number, cote: "g" | "d" = "g", wm = w * 0.66, hm?: number): { d: Cam; m: Cam } {
   const dx = cote === "g" ? -0.17 * w : 0.17 * w;
-  return { d: { c: [x + dx, y], w }, m: { c: [x, y + 0.24 * wm * 2.16], w: wm } };
+  return { d: { c: [x + dx, y], w }, m: { c: [x, y], w: wm, h: hm } };
 }
 
-const vue = { d: { c: [540, 612] as [number, number], w: 1560 }, m: { c: [560, 700] as [number, number], w: 1080 } };
-const fin = { d: { c: [470, 572] as [number, number], w: 1640 }, m: { c: [658, 1010] as [number, number], w: 920 } };
+const vue = { d: { c: [540, 612] as [number, number], w: 1560 }, m: { c: [600, 620] as [number, number], w: 820, h: 780 } };
+const fin = { d: { c: [470, 590] as [number, number], w: 1500 }, m: { c: [658, 600] as [number, number], w: 860, h: 780 } };
 
-const camp = cadre(92, 926, 150), noeud = cadre(62, 936, 34, "g", 26), salut = cadre(122, 926, 74, "g", 52);
-const table = cadre(226, 934, 70), chapiteau = cadre(528, 922, 66), micro = cadre(568, 924, 48);
-const scene = cadre(565, 792, 580, "d", 420), pontV = cadre(650, 680, 600, "g", 420), visages = cadre(600, 505, 470, "g", 330);
+const foyerFeu: Pt = [ST.feu[0], SOL - 3];
+const camp = cadre(84, 931, 124, "g", 74), campNuit = cadre(92, 932, 104, "g", 62), porte = cadre(129, 933, 46, "g", 34);
+const table = cadre(227, 933, 56, "g", 38);
+const chapiteau = cadre(530, 932, 62, "g", 46), micro = cadre(567, 933, 38, "g", 27);
+const scene = cadre(568, 866, 440, "d", 300, 190), echelle = cadre(612, 800, 300, "d", 220, 260);
+const pontV = cadre(572, 706, 440, "g", 270, 230), visages = cadre(590, 530, 480, "g", 330, 280);
+const servante: Pt = [588.5, PLATEAU - 5];
+// Le voyageur s'arrête juste avant chaque étape, pour ne jamais cacher ce qu'il regarde.
+const halte = { camp: avance([44, SOL]), feu: avance([90, SOL]), table: avance([206, SOL]), chapiteau: avance([500, PLATEAU]), micro: avance([551.5, PLATEAU]), scene: avance([595, PLATEAU]) };
 
 export const cameras: Record<string, Cle[]> = {
   paysage: [
     { at: 0, ...vue, p: 0 },
-    { at: 0.5, ...vue, p: 0 },
+    { at: 0.45, ...vue, p: 0 },
   ],
   scoutisme: [
-    { at: 0, ...camp, p: avance(ST.noeud), nuit: 0.3 },
-    { at: 0.3, ...noeud, p: avance(ST.noeud), nuit: 0.75 },
-    { at: 0.6, ...salut, p: avance(ST.salut), nuit: 0.9 },
-    { at: 0.8, ...salut, p: avance(ST.salut), nuit: 0.9 },
+    { at: 0, ...camp, p: halte.camp, nuit: 0.25, foyer: foyerFeu },
+    { at: 0.3, ...campNuit, p: halte.feu, nuit: 0.8, foyer: foyerFeu },
+    { at: 0.6, ...porte, p: avance(ST.salut), nuit: 0.9, foyer: foyerFeu },
+    { at: 0.8, ...porte, p: avance(ST.salut), nuit: 0.9, foyer: foyerFeu },
   ],
   organisations: [
-    { at: 0, ...table, p: avance(ST.table), nuit: 0.1 },
-    { at: 0.6, ...table, p: avance(ST.table), nuit: 0 },
+    { at: 0, ...table, p: halte.table, nuit: 0.05, foyer: foyerFeu },
+    { at: 0.6, ...table, p: halte.table, nuit: 0 },
   ],
   animation: [
-    { at: 0, ...chapiteau, p: avance(ST.chapiteau) },
-    { at: 0.6, ...chapiteau, p: avance(ST.chapiteau) },
+    { at: 0, ...chapiteau, p: halte.chapiteau },
+    { at: 0.6, ...chapiteau, p: halte.chapiteau },
   ],
   poesie: [
-    { at: 0, ...micro, p: avance(ST.micro) },
-    { at: 0.6, ...micro, p: avance(ST.micro) },
+    { at: 0, ...micro, p: halte.micro, nuit: 0.4, foyer: [ST.micro[0] + 3, PLATEAU - 4] },
+    { at: 0.6, ...micro, p: halte.micro, nuit: 0.45, foyer: [ST.micro[0] + 3, PLATEAU - 4] },
   ],
   theatre: [
-    { at: 0, ...scene, p: avance(ST.chaise), theatre: 0 },
-    { at: 0.18, ...scene, p: avance(ST.chaise), theatre: 1 },
-    { at: 0.78, ...scene, p: avance(ST.chaise), theatre: 1 },
-    { at: 0.95, ...scene, p: avance(ST.echelle), theatre: 0 },
+    { at: 0, ...scene, p: halte.scene, nuit: 0.45, cage: 0, rideau: 1, foyer: servante },
+    { at: 0.14, ...scene, p: halte.scene, nuit: 0.5, cage: 1, rideau: 1, foyer: servante },
+    { at: 0.28, ...scene, p: halte.scene, nuit: 0.5, cage: 1, rideau: 0, foyer: servante },
+    { at: 0.38, ...scene, p: halte.scene, nuit: 0.3, cage: 1, theatre: 1, foyer: servante },
+    { at: 0.8, ...scene, p: halte.scene, nuit: 0.3, cage: 1, theatre: 1, foyer: servante },
+    { at: 0.95, ...echelle, p: avance(ST.echelle), cage: 1, theatre: 0 },
   ],
   informatique: [
     { at: 0, ...pontV, p: avance(ECHELLE_HAUT) },
@@ -142,8 +162,10 @@ export const cameras: Record<string, Cle[]> = {
     { at: 0.65, ...visages, p: pSur(760), com: 1 },
   ],
   revelation: [
-    { at: 0, d: { c: [600, 600], w: 1100 }, m: { c: [640, 700], w: 760 }, p: pSur(840), rev: 0 },
-    { at: 0.4, ...fin, p: 1, rev: 1 },
-    { at: 1, ...fin, p: 1, rev: 1 },
+    { at: 0, d: { c: [600, 600], w: 1100 }, m: { c: [640, 620], w: 700, h: 720 }, p: pSur(840), rev: 0 },
+    { at: 0.32, ...fin, p: 1, rev: 0.75, ann: 1 },
+    { at: 0.55, ...fin, p: 1, rev: 1, ann: 1 },
+    { at: 0.85, ...fin, p: 1, rev: 1, ann: 0 },
+    { at: 1, ...fin, p: 1, rev: 1, ann: 0 },
   ],
 };

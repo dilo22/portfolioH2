@@ -12,10 +12,16 @@
  * Ce composant est décoratif (aria-hidden) : chaque information est aussi dans le HTML.
  */
 import { LOGO_VIEWBOX, hibaStem, hedilTete, hedilPied, liaison, axeTraverse } from "../../lib/logo";
-import { rng, f, crete, hachuresSous, sapin, feuillu, nuage, ondes, strates, hachuresRect, niveaux, silhouette, ligne, type Pt } from "../../lib/monde/gravure";
-import { SOL, PLATEAU, ST, ECHELLE_HAUT, sentier, pontY, pontE } from "../../lib/monde/poi";
-import { salut, SALUT_BOX } from "../../lib/monde/salut";
+import { rng, f, crete, hachuresSous, sapin, feuillu, pinParasol, cypres, olivier, buisson, nuage, ondes, strates, hachuresRect, niveaux, ligne, poly, ruban, type Pt } from "../../lib/monde/gravure";
+import { SOL, ST, sentier, pontY, pontE } from "../../lib/monde/poi";
+import { salut } from "../../lib/monde/salut";
 import type { Graphe } from "../../lib/graphe";
+import "./monde.css";
+import Camp from "./Camp.astro";
+import Table from "./Table.astro";
+import Plateau from "./Plateau.astro";
+import Chapiteau from "./Chapiteau.astro";
+import Pupitre from "./Pupitre.astro";
 
 interface Props { graphe: Graphe; labels: Record<string, string>; source: string; chemin: string[] }
 const { graphe, labels, source, chemin } = Astro.props;
@@ -52,10 +58,10 @@ for (let y = soleil.y - soleil.r; y < soleil.y + soleil.r; y += 2.2) {
 
 /* ---------- PLAN 1 : le lointain ---------- */
 const ri = rng(3);
-const crLoin = crete(-700, 1900, 780, 260, ri);
-const crMoyen = crete(-700, 1900, 850, 140, ri);
-const crColl = crete(-700, 1900, 905, 60, ri);
-const ferme = (pts: Pt[], bas: number) => ligne(pts) + `L1900 ${bas}L-700 ${bas}Z`;
+const crLoin = crete(-560, 1760, 780, 260, ri);
+const crMoyen = crete(-560, 1760, 850, 140, ri);
+const crColl = crete(-560, 1760, 905, 60, ri);
+const ferme = (pts: Pt[], bas: number) => ligne(pts) + `L1760 ${bas}L-560 ${bas}Z`;
 const lointain = {
   loin: { fond: ferme(crLoin, SOL), trait: ligne(crLoin), hach: hachuresSous(crLoin, ri, 14, 4.5, 0.45) },
   moyen: { fond: ferme(crMoyen, SOL), trait: ligne(crMoyen), hach: hachuresSous(crMoyen, ri, 10, 3.2, 0.4) },
@@ -72,7 +78,8 @@ const topo = niveaux(1380, 860, 150, 52, 7, ri) + niveaux(-330, 880, 120, 40, 6,
 
 /* ---------- PLAN 2 : les falaises (les fûts) et le pont (la liaison) ---------- */
 const rf = rng(5);
-const strataD = strates(270, 870, 372, SOL + 2, rf);
+// les strates ne sont tracées que là où sont les fûts (le reste serait masqué)
+const strataD = strates(268, 440, 372, SOL + 2, rf) + strates(694, 872, 372, SOL + 2, rf);
 const ombreG = hachuresRect(398, 372, 434, SOL, 2.1);
 const ombreD = hachuresRect(742, 372, 779, SOL, 2.1);
 const ombreSerifs = hachuresRect(270, 900, 870, SOL, 2.6, 0.7);
@@ -134,39 +141,42 @@ const angleTexte = -52;
 
 /* ---------- PLAN 3 : la vallée et les étapes ---------- */
 const rv = rng(23);
-const foret = { contour: "", hach: "" };
-const ajouter = (t: { contour: string; hach: string }) => { foret.contour += t.contour; foret.hach += t.hach; };
-for (let x = -700; x < 1900; x += 9 + rv() * 14) {
-  const prof = rv(), h = 16 + prof * 10 + rv() * 26;
-  if ((x > 270 && x < 870) || (x > 36 && x < 150) || (x > 200 && x < 252)) continue;
-  ajouter(rv() < 0.78 ? sapin(x, SOL - prof * 18, h, rv) : feuillu(x, SOL - prof * 18, h * 0.8, rv));
+// La forêt : sapins et feuillus côté camp, pins parasols, cyprès et oliviers au-delà des fûts
+// (c'est la Méditerranée, Toulon). Les arbres du fond sont tracés d'abord.
+const arbres: { prof: number; t: { contour: string; hach: string } }[] = [];
+for (let x = -340; x < 1420; x += 7 + rv() * 12) {
+  const prof = rv(), y = SOL - 2 - prof * 16;
+  if (x > 262 && x < 878) continue; // les fûts
+  if (x > 22 && x < 146 && prof < 0.55) continue; // le camp reste dégagé au premier rang
+  if (x > 196 && x < 258 && prof < 0.7) continue; // la table aussi
+  const k = rv();
+  let t;
+  if (x < 262) t = k < 0.74 ? sapin(x, y, 22 + prof * 10 + rv() * 22, rv) : feuillu(x, y, 16 + rv() * 16, rv);
+  else t = k < 0.34 ? pinParasol(x, y, 30 + rv() * 18, rv) : k < 0.62 ? cypres(x, y, 24 + rv() * 22, rv) : k < 0.86 ? olivier(x, y, 13 + rv() * 8, rv) : buisson(x, y + 1, 8 + rv() * 8, rv);
+  arbres.push({ prof, t });
 }
+arbres.sort((a, b) => b.prof - a.prof);
+const foret = { contour: arbres.map((a) => a.t.contour).join(""), hach: arbres.map((a) => a.t.hach).join("") };
 const rivR = rng(31);
-const riviere = ondes(-700, 1900, SOL + 10, SOL + 34, rivR, 1);
-const rivFrisure = ondes(-700, 1900, SOL + 12, SOL + 32, rivR, 0.6);
-const berge = ligne(crete(-700, 1900, SOL + 8, 6, rivR, 6));
-const bergeBas = ligne(crete(-700, 1900, SOL + 36, 6, rivR, 6));
+const riviere = ondes(-400, 1500, SOL + 10, SOL + 34, rivR, 1);
+const rivFrisure = ondes(-400, 1500, SOL + 12, SOL + 32, rivR, 0.6);
+const berge = ligne(crete(-420, 1520, SOL + 8, 6, rivR, 5));
+const bergeBas = ligne(crete(-420, 1520, SOL + 36, 6, rivR, 5));
 
-// Le camp
-const [tx] = ST.tente, [fx] = ST.feu, [sx] = ST.salut;
-const sS = 18 / SALUT_BOX.h; // la main gravée mesure 18 unités
-// La scène
-let lattes = "";
-for (let x = 504; x < 630; x += 4) lattes += `M${x} ${PLATEAU + 1}V${SOL}`;
-// Le chapiteau
-const [cx] = ST.chapiteau;
-let rayures = "";
-for (let x = cx - 10; x < cx + 10; x += 4) rayures += `M${x} ${PLATEAU}h2v-8h-2Z`;
-// L'échelle de corde, accrochée sous le pont
-const [ex] = ST.echelle, eyH = ECHELLE_HAUT[1];
-let barreaux = "";
-for (let y = PLATEAU - 3; y > eyH + 2; y -= 3.4) barreaux += `M${ex - 2.2} ${f(y)}h4.4`;
-// La poursuite : le projecteur sous le pont éclaire la chaise
-const [chx] = ST.chaise;
-const proj = [chx + 6, pontY(chx + 6) + pontE(chx + 6) / 2] as Pt;
-
-// Le sentier et le marcheur
+// Le sentier et le marcheur : un voyageur à l'échelle des personnages (7 unités), bâton, sac,
+// foulard vermillon. Il marche vers la droite, comme le récit.
 const sentierD = ligne(sentier, 2);
+const bras = (pts: Pt[], e: number) => poly(ruban(pts, e).forme, 2);
+const voyageur = {
+  corps: bras([[0.05, -3.7], [0.52, -1.95], [0.9, -0.2]], 0.44) + bras([[-0.05, -3.7], [-0.34, -1.9], [-0.8, -0.3]], 0.44)
+    + poly([[0.7, -0.32], [1.38, -0.08], [1.36, 0.05], [0.66, 0.05]], 2) + poly([[-1.02, -0.45], [-0.52, -0.16], [-0.6, 0.02], [-1.12, -0.2]], 2)
+    + poly([[-0.28, -5.98], [0.52, -5.96], [0.42, -3.5], [-0.4, -3.55]], 2)
+    + bras([[-0.08, -5.6], [-0.42, -4.6], [-0.3, -3.86]], 0.32) + bras([[0.28, -5.6], [0.74, -4.85], [1.16, -4.6]], 0.32)
+    + "M0.74 -6.5a0.44 0.44 0 1 0 -0.88 0a0.44 0.44 0 1 0 0.88 0Z"
+    + poly([[-1.1, -5.86], [-0.3, -5.96], [-0.26, -3.98], [-1.02, -4.08]], 2) + bras([[1.22, -5.1], [1.52, 0.05]], 0.14),
+  sangle: "M-0.95 -5.2h0.62M-0.95 -4.6h0.62",
+  foulard: poly([[-0.34, -6.02], [0.54, -5.98], [0.08, -5.2]], 2) + poly([[0.02, -5.5], [0.36, -4.96], [0.16, -4.9]], 2),
+};
 
 // Les deux profils : la tête du fût droit glisse le long de la liaison
 const [lx, ly] = LOGO_VIEWBOX.split(" ").map(Number);
@@ -175,7 +185,7 @@ const pente = (pontY(760) - pontY(700)) / 60;
 /* ---------- PLAN 4 : premier plan ---------- */
 const r4 = rng(41);
 let herbes = "";
-for (let x = -700; x < 1900; x += 1.2 + r4() * 3) {
+for (let x = -420; x < 1520; x += 1.4 + r4() * 3.2) {
   const y = SOL + 40 + r4() * 26, h = 4 + r4() * 12;
   herbes += `M${f(x)} ${f(y)}q${f((r4() - 0.3) * 3)} ${f(-h * 0.6)} ${f((r4() - 0.5) * 6)} ${f(-h)}`;
 }
@@ -185,7 +195,7 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
   rochers += hachuresRect(x, y - w * 0.4, x + w * 0.45, y, 1.6);
 }
 ---
-<div class="monde" data-monde aria-hidden="true">
+<div class="monde" data-monde data-eclaire="feu" aria-hidden="true">
   <div class="scene" data-scene>
     <!-- Plan 0 : le ciel -->
     <div class="plan" data-plan="0" style="--z:-520px">
@@ -204,12 +214,12 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
     <!-- Plan 1 : le lointain -->
     <div class="plan" data-plan="1" style="--z:-340px">
       <svg class="vue" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice">
-        <path d={lointain.loin.fond} class="fond-loin" /><path d={lointain.loin.hach} class="hach hach-loin" /><path d={lointain.loin.trait} class="trait" />
-        <path d={lointain.moyen.fond} class="fond-moyen" /><path d={lointain.moyen.hach} class="hach" /><path d={lointain.moyen.trait} class="trait" />
-        <path d={lointain.coll.fond} class="fond-coll" /><path d={lointain.coll.hach} class="hach" /><path d={lointain.coll.trait} class="trait" />
-        <path d={lisiere} class="encre-plein" />
+        <path d={lointain.loin.fond} class="fond-loin" /><path d={lointain.loin.hach} class="hach hach-loin lod-1" /><path d={lointain.loin.trait} class="trait" />
+        <path d={lointain.moyen.fond} class="fond-moyen" /><path d={lointain.moyen.hach} class="hach lod-1" /><path d={lointain.moyen.trait} class="trait" />
+        <path d={lointain.coll.fond} class="fond-coll" /><path d={lointain.coll.hach} class="hach lod-1" /><path d={lointain.coll.trait} class="trait" />
+        <g class="lod-1"><path d={lisiere} class="encre-plein" />
         <path d={topo} class="topo" />
-        <text class="note" x="1300" y="808">courbes de niveau, équidistance arbitraire</text>
+        <text class="note" x="1300" y="808">courbes de niveau, équidistance arbitraire</text></g>
       </svg>
     </div>
 
@@ -217,26 +227,30 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
     <div class="plan" data-plan="2" style="--z:-160px">
       <svg class="vue" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <clipPath id="c-futs"><path d={hibaStem} /><path d={hedilPied} /></clipPath>
-          <clipPath id="c-tete"><path d={hedilTete} /></clipPath>
-          <clipPath id="c-liaison"><path d={liaison} /></clipPath>
+          <!-- les tracés du logo ne sont écrits qu'une fois ; tout le reste les réutilise -->
+          <path id="l-fut-a" d={hibaStem} /><path id="l-tete" d={hedilTete} /><path id="l-pied" d={hedilPied} /><path id="l-liaison" d={liaison} />
+          <clipPath id="c-futs"><use href="#l-fut-a" /><use href="#l-pied" /></clipPath>
+          <clipPath id="c-tete"><use href="#l-tete" /></clipPath>
+          <clipPath id="c-liaison"><use href="#l-liaison" /></clipPath>
         </defs>
         <g class="falaises">
-          <path d={hibaStem} class="roche" /><path d={hedilPied} class="roche" />
-          <g clip-path="url(#c-futs)"><path d={strataD} class="strate" /><path d={ombreG + ombreD} class="hach hach-ombre" /><path d={ombreSerifs} class="hach" /></g>
-          <path d={hibaStem} class="contour" /><path d={hedilPied} class="contour" />
+          <use href="#l-fut-a" class="roche" /><use href="#l-pied" class="roche" />
+          <g clip-path="url(#c-futs)"><path id="strates" d={strataD} class="strate" /><path d={ombreG + ombreD} class="hach hach-ombre" /><path d={ombreSerifs} class="hach" /></g>
+          <use href="#l-fut-a" class="contour" /><use href="#l-pied" class="contour" />
         </g>
         <path d={plateaux.contour} class="arbre" /><path d={plateaux.hach} class="hach" />
+        <!-- la cage de scène : les fûts sont le manteau d'arlequin, le pont porte les cintres -->
+        <Plateau couche="cage" />
         <g class="pont">
-          <path d={liaison} class="tablier" />
+          <use href="#l-liaison" class="tablier" />
           <g clip-path="url(#c-liaison)"><path d={planches} class="planche" /></g>
           <path d={ligne(l1) + ligne(l2)} class="lisse" /><path d={montants} class="lisse" />
         </g>
         <!-- la tête du fût droit : détachée par la liaison, elle peut glisser le long du trait -->
         <g class="tete" data-tete style={`--pente:${pente.toFixed(4)}`}>
-          <path d={hedilTete} class="roche" />
-          <g clip-path="url(#c-tete)"><path d={strataD} class="strate" /><path d={ombreD} class="hach hach-ombre" /></g>
-          <path d={hedilTete} class="contour" />
+          <use href="#l-tete" class="roche" />
+          <g clip-path="url(#c-tete)"><use href="#strates" /><path d={ombreD} class="hach hach-ombre" /></g>
+          <use href="#l-tete" class="contour" />
         </g>
         <!-- la voix entre les deux profils -->
         <g class="voix">
@@ -249,27 +263,28 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
           <circle cx="664" cy="480" r="58" class="construction" />
           <path d="M470 480L664 480" class="construction" />
           <text class="note" x="446" y="372">profil A</text><text class="note" x="640" y="372">profil B</text>
-          <text class="note" x="440" y="720">x 433 · y 676 — la liaison naît du fût</text>
+          <path d="M184 676H433" class="construction" /><text class="note" x="262" y="671" text-anchor="end">x 433 · y 676 — la liaison naît du fût</text>
           <text class="note" x="300" y="962">fig. 1 — H², élévation</text>
         </g>
         <!-- le diagramme en arcs : les projets de développement, sous le tablier -->
         <g class="graphe" data-graphe>
           {graphe.aretes.map((e) => {
             const a = arc(e.a, e.b);
-            return <path d={a.d} class:list={["arete", { active: surChemin(e.a, e.b) }]} data-a={e.a} data-b={e.b} />;
+            return <path d={a.d} pathLength="1" class:list={["arete", { active: surChemin(e.a, e.b) }]} data-a={e.a} data-b={e.b} />;
           })}
           {graphe.aretes.map((e) => { const a = arc(e.a, e.b); return <text class="poids" x={a.bas[0]} y={a.bas[1] + 2.6}>{e.poids}</text>; })}
           {ordre.map((id) => {
             const p = pos.get(id)!;
             return (
               <g class:list={["sommet", { actif: chemin.includes(id), source: id === source }]} data-id={id} transform={`translate(${f(p.x)} ${f(p.y)})`}>
-                <circle r="2.2" class="sommet-pt" />
+                <path d="M0 -3.4V-1.9" class="suspente" />
+                <circle r="2.2" class="sommet-pt" /><circle r="0.7" class="sommet-c" />
                 <text class="sommet-nom" x="4" y="-9" transform={`rotate(${angleTexte})`}>{labels[id]}</text>
               </g>
             );
           })}
-          <text class="note-g" x="452" y="868">Königsberg comptait sept ponts ; celui-ci relie onze projets.</text>
-          <text class="note-g" x="452" y="874">V − E + F = 2 · H = − Σ pᵢ log₂ pᵢ</text>
+          <text class="note-g" x="456" y="771">Königsberg comptait sept ponts ; celui-ci relie onze projets.</text>
+          <text class="note-g" x="456" y="777">V − E + F = 2 · H = − Σ pᵢ log₂ pᵢ</text>
         </g>
       </svg>
     </div>
@@ -277,102 +292,29 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
     <!-- Plan 3 : la vallée, le sentier et les étapes -->
     <div class="plan" data-plan="3" style="--z:0px">
       <svg class="vue" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice">
+        <defs><path id="salut-main" d={salut} /></defs>
         <clipPath id="c-riv"><rect x="-700" y={SOL + 10} width="2600" height="26" /></clipPath>
         <path d={`M-700 ${SOL}H1900`} class="trait" />
         <path d={berge + bergeBas} class="trait-fin" />
         <g class="riviere"><path d={riviere} class="eau" /><path d={rivFrisure} class="eau eau-2" /></g>
-        <g transform={`translate(0 ${2 * SOL + 20}) scale(1 -1)`} clip-path="url(#c-riv)"><path d={hibaStem + hedilTete + hedilPied} class="reflet-f" /></g>
+        <g transform={`translate(0 ${2 * SOL + 20}) scale(1 -1)`} clip-path="url(#c-riv)"><use href="#l-fut-a" class="reflet-f" /><use href="#l-tete" class="reflet-f" /><use href="#l-pied" class="reflet-f" /></g>
         <path d={foret.contour} class="arbre" /><path d={foret.hach} class="hach" />
 
-        <!-- 1 · Le camp : la tente, le nœud sur le hauban, le feu, le poteau du salut -->
-        <g class="camp" data-objet="feu">
-          <g transform={`translate(${tx} ${SOL})`} data-objet="carnet-camp">
-            <path d="M-13 0L0 -15L13 0ZM0 -15L-1.5 0M0 -15L4 0" class="tente" />
-            <path d="M-11 0L-1 -12M-9 0L-1.2 -9M-7 0L-1.3 -6" class="hach" />
-            <path d="M0 -15L0 -17.5" class="trait-fin" />
-          </g>
-          <path d={`M${tx - 8} ${SOL - 9}L${ST.noeud[0] - 9} ${SOL}`} class="hauban" />
-          <g class="noeud-monde" data-objet="noeud" transform={`translate(${ST.noeud[0]} ${ST.noeud[1]}) rotate(42) scale(0.0042)`}>
-            <path class="brin brin-b" d="M1000 -420C500 -420 0 -150 -300 -150A150 150 0 0 0 -300 150C0 150 500 420 1000 420" />
-            <path class="brin-jour" d="M-1000 -420C-500 -420 0 -150 300 -150" clip-path="url(#c-noeud-haut)" />
-            <path class="brin brin-a" d="M-1000 -420C-500 -420 0 -150 300 -150A150 150 0 0 1 300 150C0 150 -500 420 -1000 420" />
-            <path class="brin-jour" d="M-300 150C0 150 500 420 1000 420" clip-path="url(#c-noeud-bas)" />
-            <path class="brin brin-b" d="M-300 150C0 150 500 420 1000 420" clip-path="url(#c-noeud-bas)" />
-            <clipPath id="c-noeud-haut"><rect x="-160" y="-380" width="320" height="200" /></clipPath>
-            <clipPath id="c-noeud-bas"><rect x="-160" y="150" width="320" height="200" /></clipPath>
-          </g>
-          <g transform={`translate(${fx} ${SOL})`} class="feu">
-            <path d="M-4 0L4 -1.6M-4 -1.6L4 0" class="bois" />
-            <path d="M0 -1.6C-2.2 -3.4 -1 -5.2 0 -7.2C0.6 -5.6 2.4 -4.4 1.4 -2.2C1 -1.6 0.5 -1.4 0 -1.6Z" class="flamme" />
-            <g class="fumee"><circle cx="0.3" cy="-10" r="1.2" /><circle cx="1.2" cy="-14" r="1.6" /><circle cx="0.2" cy="-19" r="2" /></g>
-          </g>
-          <g transform={`translate(${fx + 8} ${SOL - 0.6})`} data-objet="boussole" class="boussole"><circle r="1.4" class="trait-fin" /><path d="M0 -1.1L0.3 0L0 1.1L-0.3 0Z" class="aiguille" /></g>
-          <path d={silhouette(fx - 8, SOL, 8, 1) + silhouette(fx + 15, SOL, 7.5, -1)} class="encre-plein" />
-          <g class="poteau">
-            <path d={`M${sx} ${SOL}V${SOL - 36}`} class="bois-poteau" />
-            <rect x={sx - 8} y={SOL - 40} width="16" height="22" class="panneau-bois" />
-            <g transform={`translate(${f(sx - (SALUT_BOX.x + SALUT_BOX.w / 2) * sS)} ${f(SOL - 39.5 - SALUT_BOX.y * sS)}) scale(${sS.toFixed(5)})`}><path d={salut} class="salut" /></g>
-            <path d={`M${sx - 3} ${SOL - 17}l3 4l3 -4Z`} class="vermillon-plein" />
-          </g>
-          <text class="note-p" x={tx - 14} y={SOL + 6}>fig. 2 — le camp</text>
-        </g>
+        <!-- 1 · Le camp -->
+        <Camp couche="monde" />
 
-        <!-- 2 · La table : un repas qui circule, des colis -->
-        <g class="table-g" transform={`translate(${ST.table[0]} ${SOL})`} data-objet="table">
-          <path d="M-16 -9H16M-14 -9V0M14 -9V0M-15 -8.2H15" class="table" />
-          <path d="M-14 -5H14" class="hach" />
-          <g transform="translate(-6 -9)"><path d="M-2.5 0h5l-0.6 -1.4h-3.8Z" class="trait-fin" /><path d="M-1.6 -1.8q1.6 -1 3.2 0" class="trait-fin" /></g>
-          <g transform="translate(5 -9)"><path d="M-2.5 0h5l-0.6 -1.4h-3.8Z" class="trait-fin" /></g>
-          <g class="mains" data-mains>
-            <path class="main main-g" d="M-14 -11.6c2 -0.4 4 -0.2 5.4 0.2l1.6 0.4c0.3 0.1 0.3 0.5 0 0.6l-1.4 0.2l1.8 0.3c0.3 0.1 0.3 0.5 0 0.6l-2.3 0.1c-1.8 0.1 -3.7 -0.1 -5.1 -0.7" />
-            <path class="main main-d" d="M2 -11.4c-2 -0.4 -3.6 -0.1 -5 0.4l-1.4 0.5c-0.3 0.1 -0.2 0.5 0.1 0.5l1.3 0.1l-1.6 0.4c-0.3 0.1 -0.2 0.5 0.1 0.5l2.2 0c1.7 0 3.4 -0.3 4.6 -0.9" />
-          </g>
-          <g class="colis"><path d="M19 0v-6h8v6ZM19 -6l2 -2h8l-2 2M27 0l2 -2v-6M23 -6v6" class="carton" /><path d="M21 -14v-5h6v5ZM21 -19l1.6 -1.4h6l-1.6 1.4M27 -14l1.6 -1.4v-5" class="carton" transform="translate(0 8)" /></g>
-          <text class="note-p" x="-16" y="6">fig. 3 — la table</text>
-        </g>
+        <!-- 2 · La table -->
+        <Table couche="monde" />
 
-        <!-- 3, 4, 5 · La scène entre les deux fûts : chapiteau, micro, chaise -->
-        <g class="plateau-scene">
-          <path d={`M500 ${PLATEAU}H632V${SOL}H500Z`} class="planches-scene" />
-          <path d={lattes} class="hach" />
-          <path d={`M498 ${PLATEAU}H634`} class="trait" />
-        </g>
-        <g class="chapiteau">
-          <path d={rayures} class="encre-plein" />
-          <path d={`M${cx - 11} ${PLATEAU}V${PLATEAU - 8}H${cx + 11}V${PLATEAU}M${cx - 12} ${PLATEAU - 8}L${cx} ${PLATEAU - 19}L${cx + 12} ${PLATEAU - 8}Z`} class="toile-c" />
-          <path d={`M${cx - 9} ${PLATEAU - 9}L${cx} ${PLATEAU - 17.5}M${cx - 4} ${PLATEAU - 9}L${cx} ${PLATEAU - 17}`} class="hach" />
-          <path d={`M${cx} ${PLATEAU - 19}V${PLATEAU - 24}`} class="trait-fin" /><path d={`M${cx} ${PLATEAU - 24}l4 1.2l-4 1.2Z`} class="encre-plein" />
-          <path d={`M${cx - 13} ${PLATEAU - 2}C${cx - 16} ${PLATEAU - 8} ${cx - 15} ${PLATEAU - 13} ${cx - 17} ${PLATEAU - 17}M${cx - 13} ${PLATEAU - 2}C${cx - 13} ${PLATEAU - 9} ${cx - 12} ${PLATEAU - 14} ${cx - 13} ${PLATEAU - 20}`} class="trait-fin" />
-          <ellipse cx={cx - 17} cy={PLATEAU - 19.4} rx="1.9" ry="2.4" class="ballon" /><ellipse cx={cx - 13} cy={PLATEAU - 22.4} rx="1.9" ry="2.4" class="ballon" />
-          <path d={`M${cx + 14} ${PLATEAU}v-4h6v4Z`} class="malle" /><circle cx={cx + 17} cy={PLATEAU - 5.3} r="1.3" class="vermillon-plein" />
-          <text class="note-p" x={cx - 18} y={SOL + 6}>fig. 4 — le chapiteau</text>
-        </g>
-        <g class="micro">
-          <path d={`M${ST.micro[0]} ${PLATEAU}V${PLATEAU - 11}M${ST.micro[0] - 3} ${PLATEAU}l3 -2l3 2M${ST.micro[0]} ${PLATEAU - 11}l1.8 -1.6`} class="trait" />
-          <rect x={ST.micro[0] + 1.3} y={PLATEAU - 13.9} width="1.1" height="2" rx="0.55" transform={`rotate(48 ${ST.micro[0] + 1.85} ${PLATEAU - 12.9})`} class="encre-plein" />
-          <path d={`M${ST.micro[0]} ${PLATEAU - 1}c-3 2 -7 0 -6 -1.4c1.4 -1.2 3 1 1 1.8`} class="trait-fin" />
-          <path d={`M${ST.micro[0] + 9} ${PLATEAU}V${PLATEAU - 8}M${ST.micro[0] + 7} ${PLATEAU}h4`} class="trait" />
-          <path d={`M${ST.micro[0] + 5.5} ${PLATEAU - 7.6}L${ST.micro[0] + 12.5} ${PLATEAU - 10}L${ST.micro[0] + 12.7} ${PLATEAU - 9.2}L${ST.micro[0] + 5.7} ${PLATEAU - 6.8}Z`} class="pupitre" />
-          <path d={`M${ST.micro[0] + 6} ${PLATEAU - 8.6}l3 -1.1l3.4 -0.3M${ST.micro[0] + 6.6} ${PLATEAU - 9.4}l2.6 -0.9M${ST.micro[0] + 9.6} ${PLATEAU - 10.1}l2.4 -0.4`} class="trait-fin" />
-          <circle cx={ST.micro[0] + 9} cy={PLATEAU - 6} r="1.1" class="rosette" /><path d={`M${ST.micro[0] + 8.5} ${PLATEAU - 5}l-0.6 2M${ST.micro[0] + 9.5} ${PLATEAU - 5}l0.6 2`} class="trait-fin" />
-          <text class="note-p" x={ST.micro[0] - 6} y={SOL + 6}>fig. 5 — le micro</text>
-        </g>
-        <g class="theatre-g">
-          <path d={`M${proj[0]} ${proj[1]}L${chx - 7} ${PLATEAU}M${proj[0]} ${proj[1]}L${chx + 6} ${PLATEAU}`} class="poursuite" />
-          <path d={`M${proj[0] - 1.6} ${proj[1]}h3.2v2.6h-3.2Z`} class="encre-plein" />
-          <g transform={`translate(${chx} ${PLATEAU})`}><path d="M-2 0v-7M2 0v-3.8M-2 -3.8h4.2M-2 -7l0.5 -0.1M-1.9 -5.6h0.4" class="trait" /></g>
-          <text class="note-p" x={chx - 4} y={SOL + 6}>côté cour</text>
-          <text class="note-p" x="503" y={SOL + 6}>côté jardin</text>
-        </g>
-        <g class="echelle">
-          <path d={`M${ex - 2.2} ${PLATEAU}V${f(eyH)}M${ex + 2.2} ${PLATEAU}V${f(eyH)}`} class="corde" />
-          <path d={barreaux} class="trait-fin" />
-        </g>
+        <!-- 3, 4, 5 · La scène entre les deux fûts : le chapiteau, le micro, la chaise -->
+        <Plateau couche="monde" />
+        <Chapiteau />
+        <Pupitre couche="monde" />
 
         <!-- Le sentier : la part parcourue est vermillon, le reste attend en pointillés -->
         <path d={sentierD} class="sentier-a-venir" />
         <path d={sentierD} class="sentier" data-sentier />
-        <g class="marcheur" data-marcheur><path d={silhouette(0, 0, 6, 1)} class="encre-plein" /><circle r="0.9" cy="-6.6" class="vermillon-plein" /></g>
+        <g class="marcheur" data-marcheur><path d={voyageur.corps} class="encre-plein" /><path d={voyageur.sangle} class="fil-clair" /><path d={voyageur.foulard} class="vermillon-plein" /></g>
       </svg>
     </div>
 
@@ -389,177 +331,26 @@ for (const [x, y, w] of [[-120, 1000, 60], [140, 1000, 40], [980, 998, 70], [124
     <div class="lueur" data-lueur></div>
     <svg class="vue astres" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice"><path d={etoiles.join("")} class="etoiles-nuit" /></svg>
 
+    <!-- Les notes de la planche : médaillons de détail et repères, au-dessus de la nuit -->
+    <svg class="vue notes" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice">
+      <Camp couche="notes" />
+      <Table couche="notes" />
+      <Pupitre couche="notes" />
+    </svg>
+
     <!-- Le monogramme : il était là depuis le début -->
     <svg class="vue logo-final" viewBox="80 410 960 540" preserveAspectRatio="xMidYMid slice">
       <defs><clipPath id="c-trace"><rect data-trace x={lx - 2} y={ly - 10} width="0" height="720" /></clipPath></defs>
-      <path d={hibaStem} class="lf-fut" /><path d={hedilTete} class="lf-fut" /><path d={hedilPied} class="lf-fut" />
-      <path d={liaison} class="lf-liaison lf-fond" />
-      <path d={liaison} class="lf-liaison" clip-path="url(#c-trace)" />
+      <use href="#l-fut-a" class="lf-fut" /><use href="#l-tete" class="lf-fut" /><use href="#l-pied" class="lf-fut" />
+      <use href="#l-liaison" class="lf-liaison lf-fond" />
+      <use href="#l-liaison" class="lf-liaison" clip-path="url(#c-trace)" />
+      <g class="annotations">
+        <path d="M352 360V336" /><circle cx="352" cy="362" r="2.2" /><text x="372" y="326" text-anchor="middle">les falaises — les fûts</text>
+        <path d="M560 662V700" /><circle cx="560" cy="660" r="2.2" /><text x="560" y="720" text-anchor="middle">le pont — la liaison</text>
+        <path d="M948 452L990 548" /><circle cx="948" cy="450" r="2.2" /><text x="984" y="568" text-anchor="middle">le sentier — le 2</text>
+        <path d="M486 520L540 470M650 520L594 470" /><text x="567" y="460" text-anchor="middle">les visages — les profils</text>
+      </g>
     </svg>
   </div>
 
-  <!-- Coulisses : le dos des plans de décor -->
-  <div class="regie" data-regie>
-    <div class="guinde g1"></div><div class="guinde g2"></div><div class="guinde g3"></div>
-    <svg class="chaise" viewBox="0 0 200 320" data-chaise>
-      <ellipse cx="120" cy="300" rx="120" ry="14" class="ombre-sol" />
-      <path class="ombre-comedien" d="M150 300c-6 -36 -10 -70 -4 -96c10 -8 30 -10 44 -4c8 -22 6 -46 -10 -58c-18 -12 -40 -6 -48 12c-6 16 0 34 10 44c-22 4 -36 18 -40 40l-12 62Z" />
-      <path class="chaise-t" d="M40 300V40M120 300V170M40 170H128M40 180H128M40 40C60 34 100 34 120 40V170M48 70H112M48 100H112" />
-      <path class="chaise-h" d="M40 170L120 170L128 180L48 180Z" />
-    </svg>
-  </div>
 </div>
-
-<style is:global>
-  .monde { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #E7E3D6; z-index: 0; }
-  .scene { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1.2s var(--ease); }
-  .plan { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .vue { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .monde svg { overflow: hidden; }
-  .monde text { font-family: var(--f-mono); }
-  /* une gravure garde la même finesse de trait à tous les grossissements */
-  .monde .vue :is(path, circle, rect, ellipse):not(.brin):not(.brin-jour) { vector-effect: non-scaling-stroke; }
-
-  .ciel { fill: #EDEAE0; }
-  .trait { fill: none; stroke: #171717; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
-  .trait-fin { fill: none; stroke: #171717; stroke-width: 0.7; stroke-linecap: round; }
-  .hach { fill: none; stroke: #171717; stroke-width: 0.5; opacity: 0.8; }
-  .hach-loin { opacity: 0.45; }
-  .hach-ombre { stroke-width: 0.6; opacity: 0.7; }
-  .encre-plein { fill: #171717; }
-  .vermillon-plein { fill: #D93824; }
-  .fond-loin { fill: #E2DED0; } .fond-moyen { fill: #DCD7C7; } .fond-coll { fill: #D5CFBD; }
-  .topo { fill: none; stroke: #5C5850; stroke-width: 0.5; opacity: 0.6; }
-  .construction { fill: none; stroke: #5C5850; stroke-width: 0.6; stroke-dasharray: 3 3; opacity: 0.7; }
-  .note { font-size: 7px; fill: #5C5850; letter-spacing: 0.04em; }
-  .note-p { font-size: 1.7px; fill: #5C5850; letter-spacing: 0.04em; }
-  .etoiles { fill: none; stroke: #5C5850; stroke-width: 0.6; }
-  .constel { fill: none; stroke: #5C5850; stroke-width: 0.5; stroke-dasharray: 1 3; }
-  .astre { fill: #5C5850; }
-  .nuage-c { fill: #F1EFE6; stroke: #171717; stroke-width: 0.8; }
-  .roche { fill: #CFC9B8; }
-  .strate { fill: none; stroke: #171717; stroke-width: 0.6; opacity: 0.8; }
-  .contour { fill: none; stroke: #171717; stroke-width: 1.5; }
-  .arbre { fill: #E7E3D6; stroke: #171717; stroke-width: 0.6; stroke-linejoin: round; }
-  .tablier { fill: #3A3833; }
-  .planche { fill: none; stroke: #CFC9B8; stroke-width: 0.7; }
-  .lisse { fill: none; stroke: #171717; stroke-width: 0.7; }
-  .eau { fill: none; stroke: #5C5850; stroke-width: 0.6; }
-  .eau-2 { stroke: #171717; opacity: 0.5; }
-  .reflet-f { fill: #5C5850; opacity: 0.18; }
-  .rocher { fill: #DCD7C7; stroke: #171717; stroke-width: 0.8; }
-  .herbe { fill: none; stroke: #171717; stroke-width: 0.6; }
-
-  /* le sentier */
-  .sentier-a-venir { fill: none; stroke: #5C5850; stroke-width: 1; stroke-dasharray: 1 4; opacity: 0.7; }
-  .sentier { fill: none; stroke: #D93824; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .marcheur { transition: opacity 0.4s; }
-
-  /* les étapes */
-  .tente { fill: #F1EFE6; stroke: #171717; stroke-width: 0.8; stroke-linejoin: round; }
-  .hauban { fill: none; stroke: #171717; stroke-width: 0.6; }
-  .brin { fill: none; stroke-width: 64; stroke-linecap: round; }
-  .brin-jour { fill: none; stroke: #E7E3D6; stroke-width: 110; }
-  .brin-a { stroke: #D93824; } .brin-b { stroke: #171717; }
-  .bois, .bois-poteau { fill: none; stroke: #171717; stroke-width: 0.9; }
-  .bois-poteau { stroke-width: 1.6; }
-  .panneau-bois { fill: #EFE9DA; stroke: #171717; stroke-width: 0.9; }
-  .salut { fill: #171717; }
-  .flamme { fill: #D93824; transform-box: fill-box; transform-origin: 50% 100%; }
-  .fumee circle { fill: none; stroke: #5C5850; stroke-width: 0.5; transform-box: fill-box; transform-origin: center; }
-  .aiguille { fill: #D93824; }
-  .table { fill: none; stroke: #171717; stroke-width: 0.9; }
-  .carton { fill: #E4DAC4; stroke: #171717; stroke-width: 0.7; stroke-linejoin: round; }
-  .main { fill: #F1EFE6; stroke: #171717; stroke-width: 0.7; transition: transform 0.8s var(--ease); }
-  [data-geste="donner"] .main-g { transform: translateX(3px); }
-  [data-geste="recevoir"] .main-d { transform: translateX(-3px); }
-  [data-geste="rendre"] .main-g { transform: translate(2px, -1px); }
-  [data-geste="rendre"] .main-d { transform: translate(-2px, -1px); }
-  .planches-scene { fill: #E2D6BC; }
-  .toile-c { fill: #F1EFE6; fill-opacity: 0.0; stroke: #171717; stroke-width: 0.9; stroke-linejoin: round; }
-  .chapiteau .toile-c { fill-opacity: 0; }
-  .ballon { fill: #F1EFE6; stroke: #171717; stroke-width: 0.8; }
-  .malle { fill: #CFC9B8; stroke: #171717; stroke-width: 0.8; }
-  .pupitre { fill: #CFC9B8; stroke: #171717; stroke-width: 0.8; stroke-linejoin: round; }
-  .rosette { fill: #F1EFE6; stroke: #D93824; stroke-width: 1; }
-  .poursuite { fill: none; stroke: #171717; stroke-width: 0.6; stroke-dasharray: 2 3; opacity: 0.6; }
-  .corde { fill: none; stroke: #171717; stroke-width: 0.9; }
-
-  /* le graphe sous le pont */
-  .arete { fill: none; stroke: #5C5850; stroke-width: 0.6; opacity: 0.75; transition: stroke 0.4s, stroke-width 0.4s, opacity 0.4s; }
-  .arete.active { stroke: #D93824; stroke-width: 2.2; opacity: 1; }
-  .poids { font-size: 3px; fill: #5C5850; text-anchor: middle; }
-  .sommet-pt { fill: #F1EFE6; stroke: #171717; stroke-width: 0.9; }
-  .sommet.actif .sommet-pt { stroke: #D93824; stroke-width: 1.6; }
-  .sommet.cible .sommet-pt, .sommet.source .sommet-pt { fill: #D93824; }
-  .sommet-nom { font-size: 5.4px; fill: #171717; font-family: var(--f-display) !important; font-style: italic; }
-  .note-g { font-size: 4px; fill: #5C5850; }
-
-  /* la tête du fût droit et la voix */
-  .tete { transform: translate(calc(var(--dx, 0) * var(--com, 0) * 1px), calc(var(--dx, 0) * var(--pente, 0) * var(--com, 0) * 1px)); }
-  .voix { opacity: var(--com, 0); }
-  .lien-voix { fill: none; stroke: #D93824; stroke-width: 2; stroke-linecap: round; }
-  .cote { fill: none; stroke: #5C5850; stroke-width: 0.7; marker-start: none; }
-  .voix .note-p { font-size: 3.4px; }
-  .camp .note-p, .table-g .note-p, .chapiteau .note-p, .micro .note-p, .theatre-g .note-p { font-size: 1.7px; }
-
-  /* la nuit (scoutisme) */
-  .nuit { position: absolute; inset: 0; background: #171717; mix-blend-mode: multiply; opacity: calc(var(--nuit, 0) * 0.62); pointer-events: none; }
-  .lueur { position: absolute; width: 60vmax; height: 60vmax; left: calc(var(--feu-x, 50) * 1%); top: calc(var(--feu-y, 50) * 1%); transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(241, 239, 230, 0.75) 0, rgba(217, 56, 36, 0.18) 18%, transparent 52%); mix-blend-mode: screen; opacity: var(--nuit, 0); pointer-events: none; }
-  .astres { opacity: var(--nuit, 0); pointer-events: none; }
-  .etoiles-nuit { fill: none; stroke: #F1EFE6; stroke-width: 0.8; }
-
-  /* la révélation : le monogramme, entier */
-  .logo-final { pointer-events: none; opacity: var(--rev, 0); }
-  .lf-fut { fill: #000; }
-  .lf-liaison { fill: #000; }
-  .lf-fond { fill: #171717; opacity: 0.12; }
-  .plan[data-plan="0"], .plan[data-plan="1"], .plan[data-plan="3"], .plan[data-plan="4"] { opacity: calc(1 - var(--rev, 0)); }
-  .plan[data-plan="2"] { opacity: calc(1 - var(--rev, 0) * 0.92); }
-  .profond .plan[data-plan="4"] { opacity: var(--lod-loin, 1); }
-
-  /* le théâtre : les plans deviennent des châssis suspendus */
-  .monde { perspective: 1600px; perspective-origin: 50% 40%; }
-  .theatre .plan { transform: translateZ(var(--z)); outline: 1px solid rgba(23, 23, 23, 0.55); outline-offset: -1px; }
-  .theatre .scene { transform: rotateY(-24deg) rotateX(4deg) scale(0.62) translateX(-6%); }
-  .theatre.coulisses .scene { transform: rotateY(150deg) rotateX(4deg) scale(0.62) translateX(6%); }
-  .plan::after { content: ""; position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); opacity: 0; pointer-events: none;
-    background: repeating-linear-gradient(90deg, #CDBF9F 0 38px, #C4B592 38px 40px), #CDBF9F; border: 14px solid #8B7A57; }
-  .theatre .plan::after { opacity: 1; }
-  .plan[data-plan="0"]::after { content: "CHÂSSIS 0 — CIEL · JARDIN ← → COUR"; color: #3A3833; font: 500 22px/1 var(--f-mono); display: grid; place-items: start center; padding-top: 6%; }
-  .plan[data-plan="2"]::after { content: "CHÂSSIS 2 — FALAISES · PROFIL A / PROFIL B"; color: #3A3833; font: 500 22px/1 var(--f-mono); display: grid; place-items: start center; padding-top: 6%; }
-  .plan[data-plan="3"]::after { content: "PRATICABLE 3 — VALLÉE · TOP LUMIÈRE 4"; color: #3A3833; font: 500 22px/1 var(--f-mono); display: grid; place-items: start center; padding-top: 6%; }
-  .plan .vue { backface-visibility: hidden; }
-  .regie { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
-  .theatre .regie { opacity: 1; }
-  .guinde { position: absolute; top: 0; width: 1px; height: 16%; background: #D93824; }
-  .g1 { left: 30%; } .g2 { left: 52%; height: 11%; background: #171717; } .g3 { left: 71%; height: 14%; background: #171717; }
-  .chaise { position: absolute; left: 9%; bottom: 4%; height: 46%; width: auto; opacity: 0; transition: opacity 1s 0.4s; }
-  .theatre .chaise { opacity: 1; }
-  .chaise-t { fill: none; stroke: #171717; stroke-width: 4; stroke-linecap: round; }
-  .chaise-h { fill: #171717; }
-  .ombre-sol { fill: rgba(23, 23, 23, 0.14); }
-  .ombre-comedien { fill: rgba(23, 23, 23, 0.16); }
-
-  /* le paysage vit, à peine */
-  @media (prefers-reduced-motion: no-preference) {
-    html:not([data-mouvement="reduit"]) .nuage { animation: derive 140s ease-in-out infinite alternate; }
-    html:not([data-mouvement="reduit"]) .nuage.n1 { animation-duration: 190s; animation-delay: -40s; }
-    html:not([data-mouvement="reduit"]) .nuage.n2 { animation-duration: 230s; animation-delay: -90s; }
-    html:not([data-mouvement="reduit"]) .fumee circle { animation: fumee 7s ease-out infinite; }
-    html:not([data-mouvement="reduit"]) .fumee circle:nth-child(2) { animation-delay: -2.3s; }
-    html:not([data-mouvement="reduit"]) .fumee circle:nth-child(3) { animation-delay: -4.6s; }
-    html:not([data-mouvement="reduit"]) .flamme { animation: flamme 1.6s ease-in-out infinite alternate; }
-    html:not([data-mouvement="reduit"]) .eau-2 { animation: courant 9s linear infinite; }
-    html:not([data-mouvement="reduit"]) .ballon { animation: flotte 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-    html:not([data-mouvement="reduit"]) .astre { animation: scintille 5s ease-in-out infinite alternate; }
-  }
-  @keyframes derive { to { transform: translateX(40px); } }
-  @keyframes fumee { from { transform: translate(0, 4px) scale(0.6); opacity: 0.9; } to { transform: translate(3px, -6px) scale(1.4); opacity: 0; } }
-  @keyframes flamme { to { transform: scale(0.86, 1.12) skewX(4deg); } }
-  @keyframes courant { to { transform: translateX(-14px); } }
-  @keyframes flotte { to { transform: rotate(4deg) translateY(-0.4px); } }
-  @keyframes scintille { to { opacity: 0.45; } }
-  .pause * { animation-play-state: paused !important; }
-</style>

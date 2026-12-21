@@ -1,0 +1,109 @@
+---
+/**
+ * 4 · Le micro : un micro à capsule sur pied, son câble lové au sol, un pupitre de bois
+ * avec un livre ouvert, la rosette épinglée sur la tablette. Un médaillon (D) agrandit
+ * le livre et la rosette ; le ruban de la rosette est le seul vermillon de l'étape.
+ */
+import { rng, f, poly, hachuresDans, courbe, type Pt } from "../../lib/monde/gravure";
+import { PLATEAU, ST } from "../../lib/monde/poi";
+import Medaillon from "./Medaillon.astro";
+interface Props { couche: "monde" | "notes" }
+const { couche } = Astro.props;
+const r = rng(606);
+const F = (n: number) => f(n, 2);
+const P = (pts: Pt[]) => poly(pts);
+const cercle = (cx: number, cy: number, rr: number) => `M${F(cx - rr)} ${F(cy)}a${F(rr)} ${F(rr)} 0 1 0 ${F(rr * 2)} 0a${F(rr)} ${F(rr)} 0 1 0 ${F(-rr * 2)} 0`;
+const Y = PLATEAU, MX = ST.micro[0];
+
+/* le pied de micro : embase en fonte, tube, rotule, capsule grillagée */
+const HM = 6.3; // la capsule est à hauteur de bouche
+const pied = {
+  embase: `M${F(MX - 1.25)} ${F(Y)}C${F(MX - 1.25)} ${F(Y - 0.42)} ${F(MX + 1.25)} ${F(Y - 0.42)} ${F(MX + 1.25)} ${F(Y)}Z`,
+  tube: `M${F(MX)} ${F(Y - 0.3)}V${F(Y - HM + 0.9)}`,
+  bague: P([[MX - 0.14, Y - 3.6], [MX + 0.14, Y - 3.6], [MX + 0.14, Y - 3.2], [MX - 0.14, Y - 3.2]]),
+  col: `M${F(MX)} ${F(Y - HM + 0.9)}q0.05 -0.35 0.32 -0.5`,
+};
+const cap = { x: MX + 0.48, y: Y - HM };
+const capsule = {
+  corps: `M${F(cap.x - 0.42)} ${F(cap.y + 0.1)}C${F(cap.x - 0.5)} ${F(cap.y - 0.9)} ${F(cap.x + 0.5)} ${F(cap.y - 0.9)} ${F(cap.x + 0.42)} ${F(cap.y + 0.1)}C${F(cap.x + 0.38)} ${F(cap.y + 0.55)} ${F(cap.x - 0.38)} ${F(cap.y + 0.55)} ${F(cap.x - 0.42)} ${F(cap.y + 0.1)}Z`,
+  grille: [-0.45, -0.25, -0.05, 0.15, 0.35].map((dy) => { const w = 0.4 * Math.sqrt(1 - ((dy + 0.1) / 0.75) ** 2); return `M${F(cap.x - w)} ${F(cap.y + dy)}h${F(2 * w)}`; }).join(""),
+  axe: `M${F(cap.x)} ${F(cap.y - 0.62)}V${F(cap.y + 0.42)}`,
+};
+// le câble : il descend le long du tube, puis se love sur le plancher
+const cable = `M${F(cap.x)} ${F(cap.y + 0.45)}C${F(MX + 0.3)} ${F(cap.y + 1.6)} ${F(MX - 0.12)} ${F(Y - 3)} ${F(MX - 0.12)} ${F(Y - 0.6)}`
+  + `C${F(MX - 0.2)} ${F(Y + 0.2)} ${F(MX - 3.6)} ${F(Y + 0.4)} ${F(MX - 3.4)} ${F(Y - 0.15)}C${F(MX - 3.2)} ${F(Y - 0.55)} ${F(MX - 1.6)} ${F(Y - 0.5)} ${F(MX - 1.9)} ${F(Y + 0.25)}`
+  + `C${F(MX - 2.2)} ${F(Y + 0.6)} ${F(MX - 4.6)} ${F(Y + 0.55)} ${F(MX - 5.6)} ${F(Y + 0.3)}`;
+
+/* le pupitre : un fût, un pied en croix, une tablette inclinée avec sa butée */
+const LX = MX + 7.2;
+const tab: Pt[] = [[LX - 2.4, Y - 4.75], [LX + 2.3, Y - 5.65], [LX + 2.42, Y - 5.25], [LX - 2.28, Y - 4.35]];
+const pupitre = {
+  fut: P([[LX - 0.22, Y - 0.35], [LX + 0.22, Y - 0.35], [LX + 0.18, Y - 4.7], [LX - 0.18, Y - 4.6]]),
+  pied: `M${F(LX - 1.7)} ${F(Y)}L${F(LX)} ${F(Y - 0.5)}L${F(LX + 1.7)} ${F(Y)}M${F(LX - 0.9)} ${F(Y + 0.25)}L${F(LX)} ${F(Y - 0.45)}L${F(LX + 0.9)} ${F(Y + 0.2)}`,
+  tablette: P(tab), chant: hachuresDans(tab, -11, 0.18, { de: 0.55 }), console: `M${F(LX - 0.18)} ${F(Y - 4.6)}L${F(LX - 1.3)} ${F(Y - 4.55)}M${F(LX + 0.18)} ${F(Y - 4.7)}L${F(LX + 1.2)} ${F(Y - 4.95)}`,
+  ombre: hachuresDans([[LX + 0.02, Y - 0.35], [LX + 0.22, Y - 0.35], [LX + 0.18, Y - 4.7], [LX + 0.02, Y - 4.65]], 90, 0.12),
+};
+// le livre ouvert, vu de côté, posé sur la tablette
+const ang = Math.atan2(tab[1][1] - tab[0][1], tab[1][0] - tab[0][0]);
+const surTab = (s: number, h: number): Pt => [tab[0][0] + (tab[1][0] - tab[0][0]) * s + Math.sin(ang) * h, tab[0][1] + (tab[1][1] - tab[0][1]) * s - Math.cos(ang) * h];
+const livre = {
+  pages: courbe([surTab(0.12, 0), surTab(0.2, 0.32), surTab(0.36, 0.42), surTab(0.5, 0.06), surTab(0.64, 0.42), surTab(0.8, 0.32), surTab(0.88, 0)], false) + "Z",
+  tranche: `M${F(surTab(0.5, 0.06)[0])} ${F(surTab(0.5, 0.06)[1])}L${F(surTab(0.5, -0.05)[0])} ${F(surTab(0.5, -0.05)[1])}`,
+  signet: `M${F(surTab(0.52, 0.1)[0])} ${F(surTab(0.52, 0.1)[1])}q0.2 0.8 0.05 1.5`,
+  couv: `M${F(surTab(0.1, 0.02)[0])} ${F(surTab(0.1, 0.02)[1])}L${F(surTab(0.9, 0.02)[0])} ${F(surTab(0.9, 0.02)[1])}`,
+  feuillets: `M${F(surTab(0.2, 0.22)[0])} ${F(surTab(0.2, 0.22)[1])}Q${F(surTab(0.35, 0.3)[0])} ${F(surTab(0.35, 0.3)[1])} ${F(surTab(0.48, 0.08)[0])} ${F(surTab(0.48, 0.08)[1])}M${F(surTab(0.8, 0.22)[0])} ${F(surTab(0.8, 0.22)[1])}Q${F(surTab(0.65, 0.3)[0])} ${F(surTab(0.65, 0.3)[1])} ${F(surTab(0.52, 0.08)[0])} ${F(surTab(0.52, 0.08)[1])}`,
+};
+// la rosette, épinglée sur le chant de la tablette
+const RO: Pt = [LX - 0.55, Y - 3.7];
+let petales = "";
+for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; petales += `M${F(RO[0])} ${F(RO[1])}L${F(RO[0] + Math.cos(a) * 0.4)} ${F(RO[1] + Math.sin(a) * 0.4)}`; }
+const rosette = { fond: cercle(RO[0], RO[1], 0.42), coeur: cercle(RO[0], RO[1], 0.17), petales, rubans: P([[RO[0] - 0.22, RO[1] + 0.25], [RO[0] - 0.06, RO[1] + 0.3], [RO[0] - 0.16, RO[1] + 1.2], [RO[0] - 0.3, RO[1] + 1.05], [RO[0] - 0.44, RO[1] + 1.16]]) + P([[RO[0] + 0.06, RO[1] + 0.3], [RO[0] + 0.22, RO[1] + 0.25], [RO[0] + 0.45, RO[1] + 1.1], [RO[0] + 0.3, RO[1] + 1.0], [RO[0] + 0.2, RO[1] + 1.16]]) };
+const tabouret = { assise: `M${F(MX - 9.4)} ${F(Y - 2.9)}h2.6`, pieds: `M${F(MX - 9.2)} ${F(Y)}L${F(MX - 9)} ${F(Y - 2.9)}M${F(MX - 6.9)} ${F(Y)}L${F(MX - 7.1)} ${F(Y - 2.9)}M${F(MX - 8.1)} ${F(Y - 0.2)}V${F(Y - 2.9)}M${F(MX - 9.05)} ${F(Y - 1.1)}h2.1` };
+const verre = { forme: P([[MX - 8.7, Y - 2.95], [MX - 8.1, Y - 2.95], [MX - 8.18, Y - 3.95], [MX - 8.62, Y - 3.95]]), eau: `M${F(MX - 8.66)} ${F(Y - 3.5)}h0.52` };
+
+/* médaillon D : le livre ouvert et la rosette, de face */
+const RM = 4.2;
+let lignesG = "", lignesD = "";
+for (let i = 0; i < 9; i++) {
+  const y = -1.55 + i * 0.36, w = 1.7 - (i === 3 || i === 7 ? 0.9 : r() * 0.3);
+  lignesG += `M${F(-2.05 + 0.1 * Math.sin(i))} ${F(y + 0.06 * (i / 9))}h${F(w)}`;
+  lignesD += `M${F(0.35)} ${F(y + 0.06 * (i / 9))}h${F(i === 8 ? 0.7 : w)}`;
+}
+const livreM = {
+  gauche: "M0 -2.05C-0.8 -2.3 -1.6 -2.25 -2.35 -2.05L-2.35 1.85C-1.6 1.65 -0.8 1.7 0 1.95Z",
+  droite: "M0 -2.05C0.8 -2.3 1.6 -2.25 2.35 -2.05L2.35 1.85C1.6 1.65 0.8 1.7 0 1.95Z",
+  couv: "M-2.55 -1.9L-2.55 2.05C-1.6 1.85 -0.7 1.9 0 2.2C0.7 1.9 1.6 1.85 2.55 2.05L2.55 -1.9",
+  gouttiere: hachuresDans([[-0.45, -2.2], [0, -2.05], [0, 1.95], [-0.45, 1.8]], 90, 0.09),
+  signet: "M0.15 1.9l0.12 1.1l0.18 -0.25l0.16 0.3l-0.06 -1.15Z",
+};
+const RC: Pt = [2.6, 1.9];
+let petM = "";
+for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, b = ((i + 0.5) / 18) * Math.PI * 2; petM += `M${F(RC[0] + Math.cos(a) * 0.5)} ${F(RC[1] + Math.sin(a) * 0.5)}Q${F(RC[0] + Math.cos(b) * 1.05)} ${F(RC[1] + Math.sin(b) * 1.05)} ${F(RC[0] + Math.cos(a + 0.35) * 0.5)} ${F(RC[1] + Math.sin(a + 0.35) * 0.5)}`; }
+const rosetteM = { petales: petM, fond: cercle(RC[0], RC[1], 1.02), coeur: cercle(RC[0], RC[1], 0.48), anneau: cercle(RC[0], RC[1], 0.36), rubans: P([[RC[0] - 0.42, RC[1] + 0.7], [RC[0] - 0.05, RC[1] + 0.85], [RC[0] - 0.4, RC[1] + 2.6], [RC[0] - 0.72, RC[1] + 2.25], [RC[0] - 1.05, RC[1] + 2.5]]) + P([[RC[0] + 0.05, RC[1] + 0.85], [RC[0] + 0.42, RC[1] + 0.7], [RC[0] + 1.05, RC[1] + 2.4], [RC[0] + 0.72, RC[1] + 2.2], [RC[0] + 0.48, RC[1] + 2.55]]) };
+---
+{couche === "monde" ? (
+  <g class="pupitre-g" aria-hidden="true">
+    <path d={cable} class="cable" />
+    <path d={pied.embase} class="fonte" /><path d={pied.tube + pied.col} class="fil" /><path d={pied.bague} class="encre-plein" />
+    <path d={capsule.corps} class="fer" /><path d={capsule.grille} class="fil-fin" /><path d={capsule.axe} class="fil-fin" />
+    <path d={pupitre.pied} class="fil" /><path d={pupitre.fut} class="bois-c" /><path d={pupitre.ombre} class="fil-fin" /><path d={pupitre.console} class="fil" />
+    <path d={pupitre.tablette} class="bois-c" /><path d={pupitre.chant} class="fil-fin" />
+    <path d={livre.couv} class="couv-livre" /><path d={livre.pages} class="toile contour-p" /><path d={livre.tranche + livre.signet + livre.feuillets} class="fil-fin" />
+    <path d={rosette.rubans} class="vermillon-plein" /><path d={rosette.fond} class="toile contour-p" /><path d={rosette.petales} class="fil-fin" /><path d={rosette.coeur} class="vermillon-plein" />
+    <path d={tabouret.pieds + tabouret.assise} class="fil" /><path d={verre.forme} class="lanterne-verre" /><path d={verre.eau} class="fil-fin" />
+    <text class="legende-fig" x={MX - 4} y={Y + 2.6}>fig. 5 — le micro</text>
+  </g>
+) : (
+  <Medaillon id="livre" c={[LX + 1.6, Y - 13.4]} r={RM} vers={[LX, Y - 5.1]} lettre="D" legende="le livre, la rosette · ×6">
+    <g class="livre-m" transform="rotate(-6)">
+      <path d={livreM.couv} class="fonte" />
+      <path d={livreM.gauche} class="toile" /><path d={livreM.droite} class="toile" />
+      <path d={livreM.gouttiere} class="fil-fin" />
+      <path d={lignesG + lignesD} class="ligne-texte" />
+      <path d={livreM.gauche + livreM.droite} class="contour-v" />
+      <path d={livreM.signet} class="encre-plein" />
+    </g>
+    <path d={rosetteM.rubans} class="vermillon-plein" /><path d={rosetteM.fond} class="toile" /><path d={rosetteM.petales} class="fil" /><path d={rosetteM.coeur} class="vermillon-plein" /><path d={rosetteM.anneau} class="fil-clair" /><path d={rosetteM.fond} class="contour-v" />
+    <text class="m-n" x={-1.2} y={-2.55} text-anchor="middle" style="font-size:0.32px">21 · III · 2018</text>
+  </Medaillon>
+)}

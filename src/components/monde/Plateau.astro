@@ -1,0 +1,161 @@
+---
+/**
+ * 3, 4, 5 · La scène entre les deux fûts. Les fûts sont le manteau d'arlequin, le pont est
+ * la passerelle des cintres : le graphe des programmes y pend, caché derrière la frise,
+ * comme toute la machinerie d'un théâtre.
+ *
+ * couche « cage » (plan 2, avec les fûts) : frise et rideaux, poulies, guindes, râtelier,
+ *   sac de lest, projecteurs. Les rideaux sont repliés ; --rideau les ferme (0 → 1).
+ * couche « monde » (plan 3) : plancher, escalier, rampe, chaise dans la poursuite,
+ *   servante (la lampe qu'on laisse allumée sur un plateau vide), échelle de cordage.
+ * Le mot qu'on ne prononce pas sur un plateau n'est écrit nulle part.
+ */
+import { rng, f, courbe, hachuresDans, fibres, poly, type Pt } from "../../lib/monde/gravure";
+import { SOL, PLATEAU, ST, ECHELLE_HAUT, pontY, pontE } from "../../lib/monde/poi";
+interface Props { couche: "cage" | "monde" }
+const { couche } = Astro.props;
+const r = rng(505);
+const F = (n: number) => f(n, 2);
+const P = (pts: Pt[]) => poly(pts);
+const M = (a: Pt, b: Pt) => `M${F(a[0])} ${F(a[1])}L${F(b[0])} ${F(b[1])}`;
+const rect = (x: number, y: number, w: number, h: number): Pt[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const cercle = (cx: number, cy: number, rr: number) => `M${F(cx - rr)} ${F(cy)}a${F(rr)} ${F(rr)} 0 1 0 ${F(rr * 2)} 0a${F(rr)} ${F(rr)} 0 1 0 ${F(-rr * 2)} 0`;
+const dessous = (x: number) => pontY(x) + pontE(x) / 2;
+
+/* ---------- Cage de scène ---------- */
+const XG = 433.6, XD = 702.4, XM = (XG + XD) / 2;
+const FT = 784, FB = 797.5; // frise d'arlequin
+let festonsFrise = `M${XG - 1} ${FT}H${XD + 1}V${FB}`;
+const nF = 18;
+for (let k = nF; k > 0; k--) {
+  const x1 = XD + 1 - ((XD - XG + 2) * (k - 1)) / nF, x0 = XD + 1 - ((XD - XG + 2) * k) / nF;
+  festonsFrise += `Q${F((x0 + x1) / 2)} ${F(FB + 4.2)} ${F(x0)} ${F(FB)}`;
+}
+festonsFrise += "Z";
+let franges = "";
+for (let x = XG; x <= XD; x += 0.9) { const t = ((x - XG) / ((XD - XG + 2) / nF)) % 1; const y = FB + 4.2 * 4 * t * (1 - t) * 0.5 + 0.5; franges += `M${F(x)} ${F(y)}v1.6`; }
+let plisFrise = "";
+for (let x = XG + 0.6; x < XD; x += 0.9 + r() * 1.4) plisFrise += `M${F(x)} ${F(FT + 0.6)}V${F(FB + (r() < 0.5 ? 0 : 1.2))}`;
+const frise = { forme: festonsFrise, franges, plis: plisFrise, perche: M([XG - 4, FT - 0.6], [XD + 4, FT - 0.6]) };
+
+// Un rideau : des plis verticaux, un ourlet ondulé ; dessiné fermé, il se replie par une échelle en x.
+const LR = XM - XG, HR = PLATEAU - FB;
+function rideau() {
+  const n = 15, pas = LR / n;
+  let ourlet = `M0 0H${F(LR)}V${F(HR - 1)}`;
+  for (let k = n; k > 0; k--) ourlet += `Q${F((k - 0.5) * pas)} ${F(HR + 1.4)} ${F((k - 1) * pas)} ${F(HR - 1)}`;
+  ourlet += "Z";
+  let creux = "", cretes = "";
+  for (let k = 0; k < n; k++) {
+    const x0 = k * pas;
+    for (let j = 0; j < 5; j++) { const x = x0 + pas * (0.52 + j * 0.09); creux += `M${F(x)} 1.5Q${F(x + (r() - 0.5) * 1.2)} ${F(HR * 0.55)} ${F(x + 0.3)} ${F(HR - 0.8)}`; }
+    cretes += `M${F(x0 + pas * 0.25)} 0.8Q${F(x0 + pas * 0.2)} ${F(HR * 0.5)} ${F(x0 + pas * 0.28)} ${F(HR - 0.3)}`;
+  }
+  return { ourlet, creux, cretes };
+}
+const ri = rideau();
+// Gréement : deux poulies sous le pont ; la guinde de cour descend au râtelier.
+const PG: Pt = [441, dessous(441) + 2.4], PD: Pt = [699.2, dessous(699.2) + 2.4];
+const poulie = ([x, y]: Pt) => ({ chape: M([x, y - 2.4], [x, y - 1.2]) + P([[x - 1.1, y - 1.25], [x + 1.1, y - 1.25], [x + 1.1, y + 0.4], [x - 1.1, y + 0.4]]), reas: cercle(x, y, 0.9), axe: cercle(x, y, 0.22) });
+const poulies = [poulie(PG), poulie(PD)];
+const RAT: Pt = [697.2, 852];
+const ratelier = { rail: P(rect(RAT[0] - 5.2, RAT[1], 7.6, 1.3)), fibres: fibres(RAT[0] - 5.2, RAT[1], 7.6, 1.3, r, 1), cabillots: [-4, -1.6, 0.8].map((dx) => P(rect(RAT[0] + dx - 0.25, RAT[1] - 2.2, 0.5, 4.2))).join("") };
+const guindes = {
+  gauche: M([PG[0] - 0.9, PG[1]], [PG[0] - 0.9, FT - 0.6]) + M([PG[0] + 0.9, PG[1]], [PG[0] + 0.9, 846]),
+  droite: M([PD[0] + 0.9, PD[1]], [PD[0] + 0.9, FT - 0.6]),
+  cour: `M${F(PD[0] - 0.9)} ${F(PD[1])}L${F(RAT[0] - 1.6)} ${F(RAT[1] - 1.8)}`,
+  tours: `M${F(RAT[0] - 2.1)} ${F(RAT[1] - 1.3)}l1 0.8M${F(RAT[0] - 2.1)} ${F(RAT[1] - 0.6)}l1 -0.6M${F(RAT[0] - 2.1)} ${F(RAT[1] + 0.2)}l1 0.7`,
+  glene: `M${F(RAT[0] - 1.6)} ${F(RAT[1] + 1.4)}c-1.6 2 -1.2 6 0.2 6.6c1.2 0.4 1.4 -3.8 0.4 -6.4M${F(RAT[0] - 1.3)} ${F(RAT[1] + 1.4)}c-0.8 2.4 -0.2 5.4 0.9 5.2`,
+  lest: M([RAT[0] - 4, RAT[1] - 2.2], [RAT[0] - 4, RAT[1] + 9]),
+};
+const taquetG = { corps: P([[434.6, 845.4], [438.4, 845.4], [438, 846.4], [435, 846.4]]), tours: "M435.6 845.3l1.6 1.2M436.4 845.3l1.4 1.1M437 846.5c-0.9 2 -0.6 4.6 0.4 5.2" };
+const lest = courbe([[RAT[0] - 5.2, RAT[1] + 9.2], [RAT[0] - 5.5, RAT[1] + 11.8], [RAT[0] - 4, RAT[1] + 12.6], [RAT[0] - 2.5, RAT[1] + 11.8], [RAT[0] - 2.8, RAT[1] + 9.2]], false) + `L${F(RAT[0] - 4)} ${F(RAT[1] + 8.6)}Z`;
+// Deux projecteurs pincés sur la perche de frise, braqués vers le centre du plateau.
+function projecteur(x: number, sens: number) {
+  const y = FT - 1.2;
+  const corps: Pt[] = [[-1.4, -1.5], [2.6, -1.9], [2.9, 1.9], [-1.4, 1.5]];
+  const a = sens > 0 ? 58 : 122, rad = (a * Math.PI) / 180;
+  const rot = (p: Pt): Pt => [x + p[0] * Math.cos(rad) - p[1] * Math.sin(rad), y + 3.4 + p[0] * Math.sin(rad) + p[1] * Math.cos(rad)];
+  const c = corps.map(rot);
+  const volets = [[[2.9, -1.9], [4.3, -2.9]], [[2.9, 1.9], [4.3, 2.9]]].map(([p, q]) => M(rot(p as Pt), rot(q as Pt))).join("");
+  const lentille = M(rot([2.75, -1.6]), rot([2.95, 1.6]));
+  const lyre = `M${F(x - 2.2)} ${F(y + 3.4)}C${F(x - 2.4)} ${F(y + 0.4)} ${F(x + 2.4)} ${F(y + 0.4)} ${F(x + 2.2)} ${F(y + 3.4)}M${F(x)} ${F(y + 1.1)}V${F(y - 0.4)}`;
+  const crochet = P(rect(x - 0.7, y - 1.4, 1.4, 1.1));
+  const securite = `M${F(x + 0.6)} ${F(y - 0.9)}c1.4 0.6 1.6 2.6 0.6 3.8`;
+  return { corps: P(c), volets, lentille, lyre, crochet, securite, ombre: hachuresDans(c, a + 90, 0.35) };
+}
+const projecteurs = [projecteur(468, 1), projecteur(668, -1)];
+
+/* ---------- Plancher ---------- */
+const X0 = 500, X1 = 632;
+let lattes = "";
+for (let x = X0 + 2.2; x < X1; x += 2.2) lattes += `M${F(x)} ${F(PLATEAU + 0.6)}V${SOL}`;
+const plancher = { face: P(rect(X0, PLATEAU, X1 - X0, SOL - PLATEAU)), nez: P(rect(X0 - 0.6, PLATEAU - 0.15, X1 - X0 + 1.2, 0.75)), lattes, ombre: hachuresDans(rect(X0, PLATEAU + 0.6, X1 - X0, 1.6), 20, 0.3) };
+const NM = 5, CM = (SOL - PLATEAU) / NM, GM = 1.15; // cinq marches de 20 cm
+const marches = [...Array(NM)].map((_, i) => { const x = X0 - (NM - i) * GM, y = SOL - (i + 1) * CM; return P(rect(x, y, GM + 0.02, SOL - y)) + `M${F(x)} ${F(y + 0.18)}h${F(GM)}`; }).join("");
+const limon = `M${F(X0 - NM * GM)} ${SOL}L${X0} ${F(PLATEAU + 0.4)}`;
+let rampe = "";
+for (let x = X0 + 6; x < X1 - 3; x += 8) rampe += `M${F(x - 0.65)} ${PLATEAU - 0.15}a0.65 0.55 0 0 1 1.3 0Z`;
+// la chaise courbée, dans la poursuite
+const CX = ST.chaise[0], Y = PLATEAU;
+const chaise = {
+  pieds: `M${F(CX - 0.85)} ${Y}L${F(CX - 0.62)} ${F(Y - 1.8)}M${F(CX + 0.9)} ${Y}L${F(CX + 0.66)} ${F(Y - 1.8)}M${F(CX + 0.55)} ${Y}L${F(CX + 0.5)} ${F(Y - 1.75)}`,
+  dossier: `M${F(CX + 0.7)} ${F(Y - 1.82)}C${F(CX + 0.75)} ${F(Y - 2.8)} ${F(CX + 1.0)} ${F(Y - 3.6)} ${F(CX + 0.8)} ${F(Y - 4.05)}C${F(CX + 0.6)} ${F(Y - 4.4)} ${F(CX + 0.15)} ${F(Y - 4.2)} ${F(CX + 0.25)} ${F(Y - 3.6)}C${F(CX + 0.32)} ${F(Y - 3.1)} ${F(CX + 0.45)} ${F(Y - 2.5)} ${F(CX + 0.42)} ${F(Y - 1.82)}`,
+  assise: `M${F(CX - 0.95)} ${F(Y - 1.8)}a0.95 0.22 0 1 0 1.9 0a0.95 0.22 0 1 0 -1.9 0`,
+  cercle: `M${F(CX - 0.74)} ${F(Y - 0.75)}a0.78 0.16 0 1 0 1.56 0`,
+};
+// la servante : un pied, une ampoule nue dans sa cage
+const SV = 588.5;
+const servante = {
+  pied: M([SV, Y - 0.5], [SV, Y - 6.2]) + `M${F(SV - 1.1)} ${Y}L${F(SV)} ${F(Y - 0.6)}L${F(SV + 1.1)} ${Y}M${F(SV)} ${F(Y - 0.6)}L${F(SV + 0.3)} ${F(Y - 0.1)}`,
+  roues: cercle(SV - 1.1, Y - 0.15, 0.15) + cercle(SV + 1.1, Y - 0.15, 0.15),
+  douille: P(rect(SV - 0.18, Y - 6.55, 0.36, 0.4)),
+  ampoule: `M${F(SV)} ${F(Y - 6.55)}c-0.7 -0.1 -0.75 -1.25 0 -1.25c0.75 0 0.7 1.15 0 1.25Z`,
+  cage: `M${F(SV - 0.55)} ${F(Y - 6.6)}C${F(SV - 0.7)} ${F(Y - 7.6)} ${F(SV + 0.7)} ${F(Y - 7.6)} ${F(SV + 0.55)} ${F(Y - 6.6)}M${F(SV)} ${F(Y - 7.86)}V${F(Y - 6.6)}M${F(SV - 0.62)} ${F(Y - 7.1)}h1.24`,
+  cable: `M${F(SV)} ${F(Y - 0.4)}c-1.6 0.5 -3.4 0.1 -5 0.4`,
+};
+// la poursuite : le projecteur de cour découpe un cercle autour de la chaise
+const PJ: Pt = [664.6, FT + 4.6];
+const faisceau = {
+  cone: P([PJ, [CX - 4.2, Y + 0.3], [CX + 4.6, Y + 0.3]]),
+  bords: `M${F(PJ[0])} ${F(PJ[1])}L${F(CX - 4.2)} ${F(Y + 0.3)}M${F(PJ[0])} ${F(PJ[1])}L${F(CX + 4.6)} ${F(Y + 0.3)}`,
+  tache: `M${F(CX - 4.4)} ${F(Y + 0.05)}a4.5 0.55 0 1 0 9 0a4.5 0.55 0 1 0 -9 0`,
+};
+// échelle de cordage, du plancher au pont
+const EX = ST.echelle[0], EH = ECHELLE_HAUT[1];
+let echelons = "";
+for (let y = PLATEAU - 1.4; y > EH + 1; y -= 1.2) echelons += `M${F(EX - 1.05)} ${F(y)}h2.1`;
+let noeuds = "";
+for (let y = PLATEAU - 1.4; y > EH + 1; y -= 1.2) noeuds += `M${F(EX - 1.1)} ${F(y - 0.15)}v0.3M${F(EX + 1.1)} ${F(y - 0.15)}v0.3`;
+---
+{couche === "cage" ? (
+  <g class="cage-scene" aria-hidden="true">
+    <path d={frise.perche} class="perche" />
+    <g class="rideau rideau-j" style={`--x0:${XG}px`}>
+      <g transform={`translate(${XG} ${FB})`}><path d={ri.ourlet} class="velours" /><path d={ri.creux} class="hach-velours" /><path d={ri.cretes} class="velours-reflet" /><path d={ri.ourlet} class="contour-v" /></g>
+    </g>
+    <g class="rideau rideau-c" style={`--x0:${XD}px`}>
+      <g transform={`translate(${XD} ${FB}) scale(-1 1)`}><path d={ri.ourlet} class="velours" /><path d={ri.creux} class="hach-velours" /><path d={ri.cretes} class="velours-reflet" /><path d={ri.ourlet} class="contour-v" /></g>
+    </g>
+    <path d={frise.forme} class="velours" /><path d={frise.plis} class="hach-velours" /><path d={frise.franges} class="fil-fin" /><path d={frise.forme} class="contour-v" />
+    <path d={guindes.gauche + guindes.droite} class="cordage" />
+    <path d={guindes.cour} class="guinde" />
+    {poulies.map((p) => <><path d={p.chape} class="fer" /><path d={p.reas} class="fonte-bord" /><path d={p.axe} class="encre-plein" /></>)}
+    <path d={taquetG.corps} class="fer" /><path d={taquetG.tours} class="fil" />
+    <path d={guindes.lest} class="cordage" /><path d={lest} class="toile-mi contour-p" /><path d={`M${RAT[0] - 5.3} ${RAT[1] + 10.4}h2.6`} class="fil-fin" />
+    <path d={ratelier.cabillots} class="bois-c" /><path d={ratelier.rail} class="bois-c" /><path d={ratelier.fibres} class="fil-fin" /><path d={guindes.tours} class="fil" /><path d={guindes.glene} class="cordage" />
+    {projecteurs.map((p) => <><path d={p.securite} class="fil-fin" /><path d={p.crochet} class="fer" /><path d={p.lyre} class="fil" /><path d={p.corps} class="fonte" /><path d={p.ombre} class="hach-clair" /><path d={p.volets} class="fil" /><path d={p.lentille} class="fil-clair" /></>)}
+  </g>
+) : (
+  <g class="plateau-scene" aria-hidden="true">
+    <path d={plancher.face} class="bois-c" /><path d={plancher.lattes} class="fil-fin" /><path d={plancher.ombre} class="hach hach-l" /><path d={plancher.nez} class="bois-c" />
+    <path d={marches} class="bois-c" /><path d={limon} class="fil-fin" />
+    <path d={faisceau.cone} class="faisceau" /><path d={faisceau.bords} class="faisceau-bord" /><path d={faisceau.tache} class="tache-lumiere" />
+    <path d={rampe} class="rampe" />
+    <g class="echelle-g"><path d={`M${EX - 1.1} ${PLATEAU}V${F(EH)}M${EX + 1.1} ${PLATEAU}V${F(EH)}`} class="cordage-e" /><path d={echelons} class="echelon" /><path d={noeuds} class="fil" /></g>
+    <g class="servante"><path d={servante.cable} class="fil-fin" /><path d={servante.pied} class="fil" /><path d={servante.roues} class="encre-plein" /><path d={servante.ampoule} class="ampoule" /><path d={servante.douille} class="encre-plein" /><path d={servante.cage} class="fil-fin" /></g>
+    <g class="chaise-p"><path d={chaise.pieds} class="fil" /><path d={chaise.cercle} class="fil-fin" /><path d={chaise.dossier} class="bois-courbe" /><path d={chaise.assise} class="cannage" /></g>
+    <text class="legende-fig" x="502" y={PLATEAU + 2.6}>côté jardin</text>
+    <text class="legende-fig" x="621" y={PLATEAU + 2.6}>côté cour</text>
+  </g>
+)}
