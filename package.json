@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:a11y": "node scripts/audit.mjs"
+    "check:a11y": "node scripts/audit.mjs",
+    "check:site": "node scripts/recette.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

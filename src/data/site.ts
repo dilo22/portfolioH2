@@ -6,16 +6,18 @@ import { todo, type Txt } from "./types";
  */
 export const site = {
   name: "H²",
-  author: "HIBA Hedil",
+  author: "Hedil HIBA",
+  givenName: "Hedil",
+  familyName: "HIBA",
   url: "https://h2.dilo.homes",
   locale: "fr_FR",
   /** Le slogan : H² ≠ H + H. */
   signature: "Je ne suis pas la somme de mes expériences. Je suis le produit de leurs rencontres",
   equation: "H² ≠ H + H",
   manifeste: "Je ne suis pas une somme de compétences. Je suis leur multiplication.",
-  final: "Maintenant, vous savez ce qui me relie",
+  final: "Ce qui me relie",
   description:
-    "H² — portfolio de HIBA Hedil : licence d'informatique, L3 Information-Communication à Ingémédia (Université de Toulon). Direction de projet, développement, création graphique, scène, scoutisme et engagement associatif.",
+    "H² — portfolio de Hedil HIBA : licence d'informatique, L3 Information-Communication à Ingémédia (Université de Toulon). Direction de projet, développement, création graphique, scène, scoutisme et engagement associatif.",
   /** Passez à false avant la mise en ligne pour masquer toutes les notes « À compléter ». */
   showDrafts: false,
 };

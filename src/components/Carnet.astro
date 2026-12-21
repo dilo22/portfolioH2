@@ -1,0 +1,69 @@
+---
+import type { PageCarnet } from "../data/origines";
+interface Props { pages: PageCarnet[] }
+const { pages } = Astro.props;
+---
+<div class="carnet">
+  {pages.map((page, i) => (
+    <section class="feuillet">
+      <span class="onglet mono" aria-hidden="true">0{i + 1}</span>
+      <h3 class="display">{page.titre}</h3>
+      {page.rubriques.map(({ titre, taches }) => (
+        <>
+          <h4 class="mono">{titre}</h4>
+          <ul>
+            {taches.map((tache) => (
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M3 4 19 3 19 20 3 21Z" />
+                  <path d="M5 11 10 16 Q15 7 23 1" stroke="var(--vermillon)" stroke-width="2.1" />
+                </svg>
+                {tache}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <div class="note">
+        {i === 1 && (
+          <svg aria-hidden="true" viewBox="0 0 108 88" fill="var(--ivoire)" stroke="currentColor" stroke-linejoin="round">
+            <g transform="rotate(-12 48 44)"><path d="M15 10h52v65H15Z" /><path d="M22 18h25M22 25h34m-34 7h34m-34 7h34m-34 7h34m-34 7h34" /></g>
+            <g transform="rotate(7 63 42)">
+              <path d="M37 9H77L89 21V79H37Z M77 9V21H89" />
+              <path d="M44 21h23m-23 8h37m-37 7h37m-37 7h37m-37 7h37m-37 7h27M72 30v28" />
+              <path d="M60 69q13-12 8-2t5 0l8-5m-23 10 24-4M46 15V8q0-7 6-5t2 16q-4 5-4-1V8" fill="none" stroke="var(--vermillon)" stroke-width="1.5" />
+            </g>
+          </svg>
+        )}
+        <p>{page.note}</p>
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  .carnet {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 3rem auto 0; max-width: 72rem; border: 1px solid var(--encre);
+    background: var(--ivoire); box-shadow: 0 4px var(--papier), 0 5px var(--graphite), 0 9px var(--encre);
+  }
+  .feuillet {
+    position: relative; padding: clamp(1.25rem, 3.5vw, 3rem);
+    background: repeating-linear-gradient(transparent 0 calc(1.7rem - 1px), #dedace 0 1.7rem);
+  }
+  .feuillet + .feuillet { border-left: 4px double var(--graphite); }
+  .onglet { position: absolute; top: -0.75rem; right: 2rem; background: var(--encre); color: var(--ivoire); padding: 0.3rem 0.75rem; transform: rotate(2deg); }
+  .feuillet + .feuillet .onglet { background: var(--vermillon-texte); }
+  h3 { font-size: var(--t-xl); line-height: 1.1; }
+  h4 { color: var(--accent-texte); margin: 1.4rem 0 0.45rem; }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; line-height: 1.7rem; margin-bottom: 0.5rem; }
+  li svg { margin-top: 0.1rem; }
+  .note { display: flex; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+  .note svg { width: 25%; flex-shrink: 0; }
+  .note p { transform: rotate(-3deg); font: italic 420 var(--t-l)/1.2 var(--f-display); color: var(--accent-texte); margin: 0 0 0 auto; }
+  @media (max-width: 830px) {
+    .carnet { grid-template-columns: 1fr; }
+    .feuillet { padding-block: 2rem 2.5rem; }
+    .feuillet + .feuillet { border-left: 0; border-top: 4px double var(--graphite); }
+  }
+</style>

@@ -316,7 +316,7 @@ export const onPersonasComplementaires = [
 export const onEquipe = {
   publierNoms: true,
   membres: [
-    { nom: "Hedil Hiba", role: "Direction de projet", moi: true },
+    { nom: "Hedil HIBA", role: "Direction de projet", moi: true },
     { nom: "Elen Poudoulec", role: "Communication" },
     { nom: "Charlène Liebisch Blumert", role: "Rédaction" },
     { nom: "Henrique Cintra", role: "Graphisme" },

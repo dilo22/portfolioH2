@@ -1,8 +1,8 @@
-# H² — HIBA Hedil
+# H² — Hedil HIBA
 
 > **H² ≠ H + H** — Je ne suis pas la somme de mes expériences. *Je suis le produit de leurs rencontres.*
 
-Portfolio expérientiel de HIBA Hedil : L3 Information-Communication (Ingémédia, Université de Toulon), après une licence d'informatique ; candidat au master CIMPN.
+Portfolio expérientiel de Hedil HIBA : L3 Information-Communication (Ingémédia, Université de Toulon), après une licence d'informatique ; candidat au master CIMPN.
 Projet indépendant de dilo.homes, qui n'est ni modifié ni remplacé. Déploiement visé : `h2.dilo.homes` (**rien n'est publié**).
 
 ## Branches
@@ -50,11 +50,19 @@ npm run build
 npm run preview
 ```
 
-Audit d'accessibilité axe-core (preview lancé sur le port 4321, Playwright installé) :
+### Recette locale
+
+Après `npm run build`, garder `npm run preview` ouvert. Dans un second terminal, exécuter les contrôles avec Playwright et ses navigateurs installés. Si Playwright est installé hors du projet, la variable `PLAYWRIGHT_PATH` peut pointer vers le dossier du module `playwright`.
 
 ```bash
+npm run check:site
+npm run check:site -- http://localhost:4321 webkit
 npm run check:a11y
 ```
+
+`check:site` parcourt les pages de `dist/`, contrôle les liens locaux, les ancres, les redirections et les débordements horizontaux, puis teste plusieurs interactions. `check:a11y` exécute axe-core sous Chromium. Les deux commandes acceptent l’adresse du serveur de prévisualisation en premier argument après `--`.
+
+### Ressources graphiques
 
 Régénérer le sprite et le favicon depuis la géométrie du logo :
 
@@ -82,4 +90,4 @@ Aucune publication, aucune modification DNS. Le jour venu, sur Vercel ou Netlify
 
 ---
 
-Identité, design et développement : HIBA Hedil.
+Identité, design et développement : Hedil HIBA.

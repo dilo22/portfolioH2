@@ -2,13 +2,14 @@
 // Le CV proposé sur le site est une copie : cp cv/CV-HIBA-Hedil-master-CIMPN.pdf public/cv/CV-Hedil-HIBA.pdf
 // Usage : NODE_PATH=$(npm root -g) PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/cv-master.mjs
 // Identité : charte H² — logo noir, Cormorant Garamond (titres) + Inter (texte), rouge réservé aux repères.
-// Contenu : CV existant (public/cv/CV-Hedil-HIBA.pdf) + informations fournies par HIBA Hedil. Rien d'inventé.
+// Contenu : CV existant (public/cv/CV-Hedil-HIBA.pdf) + informations fournies par Hedil HIBA. Rien d'inventé.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const src = readFileSync(root + "src/lib/logo.ts", "utf8");
 const get = (n) => src.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
 const font = (p) => "data:font/woff2;base64," + readFileSync(root + "node_modules/" + p).toString("base64");
@@ -18,7 +19,7 @@ const entree = (titre, lieu, date, lignes = []) => `
   <div class="e"><p class="e-t"><b>${titre}</b>${lieu ? ` <span class="lieu">· ${lieu}</span>` : ""}<span class="date">${date}</span></p>
   ${lignes.map((l) => `<p class="e-l">${l}</p>`).join("")}</div>`;
 
-const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>CV — HIBA Hedil — Master CIMPN</title><style>
+const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>CV — Hedil HIBA — Master CIMPN</title><style>
 @font-face{font-family:"Cormorant";font-weight:500;src:url(${font("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2")})}
 @font-face{font-family:"Cormorant";font-weight:600;src:url(${font("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2")})}
 @font-face{font-family:"Cormorant";font-weight:500;font-style:italic;src:url(${font("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2")})}
@@ -61,7 +62,7 @@ footer{display:flex;justify-content:space-between;align-items:end;border-top:.5p
 <header>
   ${logo}
   <div>
-    <p class="nom">HIBA HEDIL</p>
+    <p class="nom">Hedil HIBA</p>
     <p class="sous">Portfolio · Projets numériques et communication</p>
     <p class="cible">Candidature au master CIMPN — Ingémédia, Université de Toulon</p>
   </div>
@@ -114,7 +115,7 @@ ${entree("Baccalauréat, section informatique", "", "2020")}
 
 <aside>
 <section class="bloc"><h2><i>04</i> Engagements</h2>
-<p><b>Guide scout</b> · Scouts Tunisiens<br><span class="k">2008 – 2020</span>Membre, puis guide en 2017. Encadrement de jeunes, organisation de camps ; trésorier d'un campement : budget, achats, bilan des dépenses.</p>
+<p><b>Guide scout</b> · Scouts Tunisiens<br><span class="k">2008 – 2020</span>Membre, puis guide en 2017. Encadrement, programmes, inscriptions, assurances et bilans. Trésorier d’un camp (budget, achats, factures).</p>
 <p><b>Solidarité étudiante</b><br><span class="k">Depuis 2023</span>Responsable des groupes de distribution de repas de La Garde et de Toulon.</p>
 <p><b>Théâtre et art oratoire</b><br>À l'aise sur scène comme à l'oral : jouer, dire un texte, porter une parole devant un public.</p>
 </section>

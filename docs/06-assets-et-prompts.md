@@ -3,17 +3,21 @@
 ## Dessins fournis
 
 - **Logo H²** (nouvelle liaison) : `src/assets/logo/h2-source.webp`, vectorisé par `scripts/vectorize-logo.py` → `src/lib/logo.ts`.
-- **Salut scout** : `src/assets/logo/salut-source.png`, dessin fourni par HIBA Hedil, vectorisé (potrace) → `src/lib/monde/salut.ts`. **À préciser** : auteur du dessin et droits de diffusion ; signification du geste à valider par le mouvement.
+- **Salut scout** : `src/assets/logo/salut-source.png`, dessin fourni par Hedil HIBA, vectorisé (potrace) → `src/lib/monde/salut.ts`. **À préciser** : auteur du dessin et droits de diffusion ; signification du geste à valider par le mouvement.
 
 ## Photographies du Drive (dossier fourni, 30 fichiers)
 
 Toutes ont été regardées une à une. Règle appliquée : **rien de publié qui montre un tiers identifiable**, a fortiori un enfant ou une personne en situation de handicap, sans autorisation écrite. Les métadonnées EXIF (dont GPS) ont été retirées des copies.
 
-> Confirmé par HIBA Hedil (20 décembre 2026) : la personne seule sur les photos retenues, c'est lui.
+> Confirmé par Hedil HIBA (20 décembre 2026) : la personne seule sur les photos retenues, c'est lui.
+
+### Tirage ajouté en local
+
+`scout-rassemblement.jpg` (Drive 1f4eqhzY, 720 × 720) est le JPEG original, sans recadrage ni flou. Les visages sont identifiables. Vérifier les accords de diffusion avant publication.
 
 ### Publiées (19) — `src/assets/origines/`
 
-Traitement « isolement » (script `isole.py`, décembre 2026) : en dehors d'un masque adouci autour de HIBA Hedil, flou gaussien fort (rayon ≥ 1,6 % de la largeur), virage vers le papier et trame d'encre légère. Aucun visage de tiers ne reste lisible. Les photos ont été recadrées au plus près quand un tiers restait au bord du masque.
+Traitement « isolement » (script `isole.py`, décembre 2026) : en dehors d'un masque adouci autour de Hedil HIBA, flou gaussien fort (rayon ≥ 1,6 % de la largeur), virage vers le papier et trame d'encre légère. Aucun visage de tiers ne reste lisible. Les photos ont été recadrées au plus près quand un tiers restait au bord du masque.
 
 | Fichier | Source Drive (début d'ID) | Traitement | Fiche |
 |---|---|---|---|
@@ -37,7 +41,7 @@ Traitement « isolement » (script `isole.py`, décembre 2026) : en dehors d'un 
 | decor-theatre.jpg | 11LkHecd | — | Microphone |
 | formation-photoshop-2020.jpg | 1do9cbIa | recadrée sur l'écran : participants retirés | Ordinateur |
 
-Retirées en décembre 2026, à la demande de HIBA Hedil : `colis-local-scout.jpg`, `plateaux-repas.jpg` (photos de repas), `costume-escalier.jpg` (cigarette), `scene-maison-jeunes.jpg`.
+Retirées en décembre 2026, à la demande de Hedil HIBA : `colis-local-scout.jpg`, `plateaux-repas.jpg` (photos de repas), `costume-escalier.jpg` (cigarette), `scene-maison-jeunes.jpg`.
 
 ### Non publiées
 

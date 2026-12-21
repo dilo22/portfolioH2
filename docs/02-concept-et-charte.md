@@ -51,4 +51,4 @@ Ne jamais redessiner les profils, ne jamais remplir la coupe, ne jamais déplace
 
 ## Mise à jour — décembre 2026 : la charte du logo
 
-La charte « H² — Charte graphique » (16 pages, HIBA Hedil) fait foi pour le logo : **noir et blanc, sans exception** ; le rouge n'y sert qu'à annoter. Le site s'y conforme : le logo (en-tête, favicon, image de partage, révélation finale de l'accueil) est désormais monochrome, et le vermillon ne sert plus qu'à montrer (annotations, repères). La charte est présentée en entier sur `/laboratoire/charte/`. Cormorant Garamond et Inter n'y sont chargées que pour les spécimens et la signature.
+La charte « H² — Charte graphique » (16 pages, Hedil HIBA) fait foi pour le logo : **noir et blanc, sans exception** ; le rouge n'y sert qu'à annoter. Le site s'y conforme : le logo (en-tête, favicon, image de partage, révélation finale de l'accueil) est désormais monochrome, et le vermillon ne sert plus qu'à montrer (annotations, repères). La charte est présentée en entier sur `/laboratoire/charte/`. Cormorant Garamond et Inter n'y sont chargées que pour les spécimens et la signature.

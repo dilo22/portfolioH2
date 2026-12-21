@@ -8,11 +8,11 @@ const natures: Record<Nature, { label: string; aide: string }> = {
   personnel: { label: "Phrase personnelle", aide: "mon interprétation, signée comme telle" },
 };
 ---
-<Base title="Ce que vous n'avez peut-être pas remarqué — H²" description="Les références cachées dans le portfolio H² de HIBA Hedil : Dijkstra, Euler, Shannon, Hall, Jakobson, Goffman, Mauss… Chaque note dit si elle est une citation, une reformulation, un fait ou une phrase personnelle.">
+<Base title="Ce que vous n'avez peut-être pas remarqué — H²" description="Les références cachées dans le portfolio H² de Hedil HIBA : Dijkstra, Euler, Shannon, Hall, Jakobson, Goffman, Mauss… Chaque note dit si elle est une citation, une reformulation, un fait ou une phrase personnelle.">
   <header class="cadre tete">
     <p class="mono accent">Notes de marge</p>
     <h1 class="display">Ce que vous n'avez peut-être pas remarqué</h1>
-    <p class="chapeau">Les petits chiffres en exposant, sur tout le site, renvoient ici. Chaque référence dit ce qu'elle est : une citation exacte, une idée reformulée, un fait vérifiable ou une phrase de moi. Aucune citation n'est inventée ; une traduction usuelle est signalée comme telle.</p>
+    <p class="chapeau">Les chiffres en marge du récit renvoient à mes lectures, à quelques traditions et aux histoires derrière mes dessins.</p>
     <dl class="natures">
       {Object.entries(natures).map(([k, v]) => <div><dt><span class="nature" data-n={k}>{v.label}</span></dt><dd>{v.aide}</dd></div>)}
     </dl>
@@ -29,7 +29,7 @@ const natures: Record<Nature, { label: string; aide: string }> = {
           <dl class="meta">
             <div><dt class="mono">Où</dt><dd>{r.ou}</dd></div>
             <div><dt class="mono">Pourquoi</dt><dd>{r.pourquoi}</dd></div>
-            <div><dt class="mono">Source</dt><dd>{r.source}</dd></div>
+            <div><dt class="mono">Source</dt><dd>{r.url ? <a href={r.url}>{r.source} ↗</a> : r.source}</dd></div>
           </dl>
         </div>
       </li>

@@ -1,11 +1,12 @@
 // Génère public/og.png (1200×630), public/apple-touch-icon.png, public/icon-512.png et public/favicon.ico.
 // Usage : node scripts/og-image.mjs (nécessite Playwright + Chromium)
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_PATH ?? "playwright")); }
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const src = readFileSync(root + "src/lib/logo.ts", "utf8");
 const get = (n) => src.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
 const [vb, liaison, hiba, hedil] = ["LOGO_VIEWBOX", "liaison", "hibaStem", "hedilStem"].map(get);
@@ -23,7 +24,7 @@ body{margin:0;width:1200px;height:630px;background:#F1EFE6;color:#171717;display
 h1{font-weight:400;font-size:86px;line-height:.95;margin:0 0 28px;letter-spacing:-.02em}h1 span{color:#D93824}
 p{font-size:30px;margin:0;line-height:1.2}.eq{font-size:52px;margin-bottom:14px}.eq sup{font-size:.55em}
 .b{position:absolute;left:0;right:0;bottom:0;height:14px;background:#171717}
-</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — portfolio</div><h1>HIBA Hedil</h1><p class="eq">H<sup>2</sup> <span style="color:#C1301D">≠</span> H + H</p><p>Je ne suis pas la somme de mes expériences</p><p><i style="color:#C1301D">Je suis le produit de leurs rencontres</i></p></div><div class="b"></div></body></html>`;
+</style></head><body><div class="l">${logo()}</div><div class="t"><div class="k">H² — portfolio</div><h1>Hedil HIBA</h1><p class="eq">H<sup>2</sup> <span style="color:#C1301D">≠</span> H + H</p><p>Je ne suis pas la somme de mes expériences</p><p><i style="color:#C1301D">Je suis le produit de leurs rencontres</i></p></div><div class="b"></div></body></html>`;
 const icon = (s) => `<html><body style="margin:0;width:${s}px;height:${s}px;background:#F1EFE6;display:grid;place-items:center"><div style="width:${s * 0.72}px">${logo()}</div></body></html>`;
 const b = await chromium.launch();
 const shot = async (html, w, h, out) => {

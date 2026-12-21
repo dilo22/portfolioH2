@@ -1,0 +1,36 @@
+<svg viewBox="0 0 310 160" role="img" aria-label="Une bulle de conversation pèse peu face aux livres et aux notes réunis pour vérifier une affirmation." fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Fléau, pivot et socle -->
+  <path d="M140 143 Q153 136 153 38 L158 38 Q160 135 172 143 M120 150 Q140 135 190 150 Z" />
+  <path d="M110 154h92m-85 3h54M156 28V12m-5 5 5-9 5 9" stroke-width=".8" />
+  <path d="M57 18 257 48 256 53 56 23Z" fill="var(--encre)" />
+  <circle cx="156" cy="35" r="6" fill="var(--encre)" />
+  <circle cx="156" cy="35" r="2" class="rouge" />
+  {[[56, 20], [256, 50]].map(([x, y]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r="3" fill="var(--encre)" />
+      <path d="M0 3 -44 75 M0 3 44 75 M-48 75H48 Q0 104 -48 75Z" />
+      <path d="M-32 81 Q0 91 32 81 M-10 91h20" stroke-width=".8" />
+    </g>
+  ))}
+  <g transform="rotate(-6 55 74)">
+    <path d="M43 83 Q24 77 32 64 Q39 54 62 57 Q86 58 82 73 Q78 84 54 84 L42 91Z" fill="var(--encre)" />
+    <text x="56" y="75" text-anchor="middle" fill="currentColor" stroke="none">C’est sûr !</text>
+  </g>
+  <!-- Livres, feuillets annotés et marque-page -->
+  <g fill="var(--encre)">
+    <path d="M287 124H225Q215 117 225 111H287L284 118Z M283 111H228V100H283Q290 105 283 111Z" />
+    <path d="M284 115H229m54 5h-48m-4-16h48m-46 3h34" stroke-width=".7" />
+    <g transform="rotate(8 255 96)">
+      <path d="M235 99V69H276V99Z M241 97V59H270L279 68V97Z M270 59V69H279" />
+      <path d="M246 68h16m-16 7h27m-26 5h26m-26 5h16m-16 6h24" stroke-width=".8" />
+      <path class="rouge" d="M245 78h17m6 7 3 2 6-7" />
+    </g>
+    <path class="rouge" d="M262 112v17l5-4 4 4v-17Z" fill="var(--vermillon-clair)" />
+  </g>
+  <path class="rouge" d="M293 61l7-6m-5 12 10-1m-15-10 3-10" />
+</svg>
+<style>
+  svg { width: min(100%, 19rem); margin: 0.6rem auto 1.5rem; }
+  text { font: italic 11px var(--f-display); }
+  .rouge { stroke: var(--vermillon-clair); }
+</style>

@@ -8,7 +8,7 @@ Accueil : un seul monde continu, parcouru par une caméra le long d'un **sentier
 | 1 | **Faire des liens** (scoutisme) | tout à gauche | Une tente ; un nœud plat sur son hauban ; le feu, la boussole, deux silhouettes ; un poteau gravé du salut (dessin fourni). La nuit tombe | Matelotage ; signification du salut **en attente de validation par le mouvement** |
 | 2 | **De l'autre côté de la table** (organisations) | au pied du fût gauche | Une table, deux mains, des colis | Mauss : donner, recevoir, rendre |
 | 3 | **Le premier métier** (animation) | sur la scène, entre les fûts | Un chapiteau rayé, des ballons, un nez rouge sur une malle | Appréciation BAFA citée telle quelle |
-| 4 | **À voix haute** (poésie) | même plateau | Un micro, un pupitre, un livre, une rosette | Premier prix (détails à compléter) |
+| 4 | **À voix haute** (poésie) | même plateau | Un micro, un pupitre, un livre, une rosette | Premier prix d'un concours d'écriture poétique en milieu scolaire |
 | 5 | **De l'autre côté du décor** (théâtre) | toute la scène | Les plans deviennent des châssis ; côté cour, une chaise dans la poursuite ; une échelle monte au pont | Goffman ; cour et jardin ; le mot « corde » n'apparaît jamais |
 | 6 | **Le plus court chemin** (informatique) | sur le pont | Sous le tablier, un diagramme en arcs : onze projets reliés par leurs vrais points communs ; Dijkstra en direct | Euler (Königsberg) ; Shannon et sa grandeur H |
 | 7 | **Entre les lignes** (communication) | en haut du pont | Les deux profils du logo ; la tête du fût droit, détachée par la liaison, glisse selon la distance choisie ; la voix devient une onde | Les quatre distances de Hall ; Jakobson ; Palo Alto ; le projet ON cité comme simple exemple |

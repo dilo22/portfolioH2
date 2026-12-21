@@ -76,7 +76,7 @@
 .lf-liaison { fill: #000; }
 .lf-fond { fill: #171717; opacity: 0.12; }
 .plan[data-plan="0"], .plan[data-plan="1"], .plan[data-plan="3"], .plan[data-plan="4"] { opacity: calc(1 - var(--rev, 0)); }
-.plan[data-plan="2"] { opacity: calc(1 - var(--rev, 0) * 0.92); }
+.plan[data-plan="2"] { opacity: calc(1 - var(--rev, 0)); }
 .profond .plan[data-plan="4"] { opacity: var(--lod-loin, 1); }
 
 /* le théâtre : les plans deviennent des châssis suspendus */

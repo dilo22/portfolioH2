@@ -13,6 +13,8 @@ import type { Cle, Cam } from "../lib/monde/poi";
 type Pt = [number, number];
 type Donnees = {
   cameras: Record<string, Cle[]>; graphe: Graphe; source: string; labels: Record<string, string>;
+  halte: { table: number; chapiteau: number; micro: number; scene: number };
+  logo: { x: number; y: number; w: number; h: number };
   sentier: Pt[]; feu: Pt; bouches: { a: Pt; b: Pt }; pente: number;
 };
 
@@ -26,6 +28,12 @@ if (racine && donneesEl) {
   const trace = racine.querySelector<SVGRectElement>("[data-trace]");
   const sentierEl = racine.querySelector<SVGPathElement>("[data-sentier]");
   const marcheur = racine.querySelector<SVGGElement>("[data-marcheur]");
+  const foulard = marcheur?.querySelector<SVGGElement>("[data-foulard]");
+  const nez = marcheur?.querySelector<SVGGElement>("[data-nez]");
+  const fedora = marcheur?.querySelector<SVGGElement>("[data-fedora]");
+  const recit = document.querySelector<HTMLElement>(".recit")!;
+  const entete = document.querySelector<HTMLElement>(".site-header")!;
+  const fin = recit.querySelector<HTMLElement>(".fin")!;
   const html = document.documentElement;
   const reduit = () => html.dataset.mouvement === "reduit" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -76,16 +84,46 @@ if (racine && donneesEl) {
   // Téléphone, tablette en portrait : le monde devient un bandeau au-dessus du texte.
   const bandeau = matchMedia("(max-width: 760px), (orientation: portrait) and (max-width: 1100px)");
   const boite = () => ({ w: racine!.clientWidth || innerWidth, h: racine!.clientHeight || innerHeight });
+  let origineLecture = 0;
+  let finParcours = 0;
+  let hauteurLogo = 1;
+  const logoFinal = racine.querySelector<SVGSVGElement>(".logo-final")!;
   function mesurer() {
+    const barre = entete.offsetHeight;
+    recit.parentElement!.style.setProperty("--barre", barre + "px");
     const { w, h } = boite();
-    portrait = bandeau.matches || w / h < 0.85;
-    // en bandeau, le texte arrive par le bas : la caméra part un peu plus tôt pour l'attendre
-    const avance = bandeau.matches ? innerHeight * 0.62 : 0;
+    portrait = bandeau.matches;
+    const haut = barre + (portrait ? racine!.offsetHeight : 0);
+    origineLecture = recit.getBoundingClientRect().top + scrollY - haut;
+    finParcours = origineLecture + recit.offsetHeight - (portrait ? 0 : h);
+    // Le logo tient dans la colonne libre, sous la barre et au-dessus du sommaire.
+    const gauche = portrait ? 0 : fin.getBoundingClientRect().right;
+    const reserve = portrait ? 0 : 48;
+    const logo = D.logo;
+    hauteurLogo = Math.max(1, h - reserve);
+    logoFinal.style.transformOrigin = `${(w + gauche) / 2}px ${hauteurLogo}px`;
+    const echelle = Math.min((w - gauche) * .86 / logo.w, hauteurLogo * .88 / logo.h);
+    const finale: Cam = {
+      c: [logo.x + logo.w / 2 - gauche / (2 * echelle), logo.y + logo.h / 2 + reserve / (2 * echelle)],
+      w: w / echelle,
+    };
     ancres = [];
     for (const s of sections) {
-      const cles = D.cameras[s.dataset.chapitre!] || [];
-      const top = s.getBoundingClientRect().top + scrollY;
-      for (const k of cles) ancres.push({ ...k, y: Math.max(0, top + k.at * s.offsetHeight - (top > 0 ? avance : 0)) });
+      const id = s.dataset.chapitre!;
+      const cles = D.cameras[id] || [];
+      let debut = s.getBoundingClientRect().top + scrollY - haut;
+      let longueur = s.offsetHeight;
+      if (id === "revelation") {
+        // Toutes les clés doivent se jouer avant que le pied libère la scène sticky.
+        const disponible = longueur - (portrait ? innerHeight - haut : h);
+        const avance = Math.max(0, disponible) * .45;
+        debut -= avance;
+        longueur = Math.max(1, disponible + avance);
+      }
+      for (const k of cles) {
+        const cadre = id === "revelation" ? { d: finale, m: finale } : {};
+        ancres.push({ ...k, ...cadre, y: Math.max(0, debut + k.at * longueur) });
+      }
     }
     ancres.sort((a, b) => a.y - b.y);
     for (let i = 0; i < ancres.length - 1; i++) {
@@ -95,6 +133,30 @@ if (racine && donneesEl) {
   const lisse = (t: number) => t * t * (3 - 2 * t);
   const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const etape = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
+
+  // Le masque suit le bord inférieur du bandeau, sans amortissement de la caméra.
+  function masquer() {
+    if (portrait) recit.style.setProperty("--lisiere", Math.max(0, scrollY - origineLecture) + "px");
+    // À la sortie, le logo reste entier dans l'espace qui sépare le menu du pied.
+    const repli = clamp((scrollY - finParcours) / hauteurLogo);
+    logoFinal.style.transform = repli ? `scale(${1 - repli})` : "";
+  }
+
+  // Les seuils sont des distances sur le sentier. Aucun état de direction ni minuterie.
+  function habiller(p: number) {
+    const { table, chapiteau, micro, scene } = D.halte;
+    const arrivee = (de: number, a: number, fraction: number) => lisse(etape(p, a - (a - de) * fraction, a));
+    const clown = arrivee(table, chapiteau, .12);
+    const poete = arrivee(chapiteau, micro, .36);
+    const chapeau = poete * (1 - lisse(etape(p, micro, micro + .45 * (scene - micro))));
+    const rouge = clown * (1 - poete);
+    foulard?.setAttribute("opacity", String(1 - clown));
+    nez?.setAttribute("opacity", String(rouge));
+    fedora?.setAttribute("opacity", String(chapeau));
+    const rebond = reduit() ? 1 : 1 + .17 * Math.sin(Math.PI * rouge);
+    nez?.setAttribute("transform", `translate(.78 -6.45) scale(${rebond})`);
+    fedora?.setAttribute("transform", `translate(.3 ${-6.77 - (1 - chapeau) * .64}) rotate(${7 + (1 - chapeau) * 12})`);
+  }
 
   type Etat = { c: Pt; w: number; foyer: Pt } & Record<Var, number>;
   // Mise au point (développement seulement) : ?cam=x,y,w&nuit=0.8… fige la caméra pour inspecter une vignette.
@@ -152,6 +214,7 @@ if (racine && donneesEl) {
     if (trace) trace.setAttribute("width", String(760 * etape(e.rev, 0.3, 0.95)));
     if (Math.abs(e.p - dernierP) > 1e-5 || cle !== dernierCle) {
       dernierP = e.p; dernierCle = cle;
+      habiller(e.p);
       const { d, pt } = parcours(e.p);
       sentierEl?.setAttribute("d", d);
       // le marcheur garde l'échelle des personnages de près (7 unités), et grandit un peu de loin pour rester visible
@@ -183,18 +246,25 @@ if (racine && donneesEl) {
   }
   const planifier = () => { if (!anim) anim = requestAnimationFrame(boucle); };
 
-  mesurer(); E = cible(); if (E) afficher(E);
-  addEventListener("scroll", planifier, { passive: true });
-  addEventListener("resize", () => { mesurer(); dernier = ""; E = cible(); planifier(); });
+  mesurer(); masquer(); E = cible(); if (E) afficher(E);
+  addEventListener("scroll", () => { masquer(); planifier(); }, { passive: true });
+  addEventListener("resize", () => { mesurer(); masquer(); dernier = ""; E = cible(); planifier(); });
   addEventListener("load", () => { mesurer(); planifier(); });
   addEventListener("h2:mouvement", planifier);
-  new ResizeObserver(() => { mesurer(); dernier = ""; planifier(); }).observe(document.body);
+  const taille = new ResizeObserver(() => { mesurer(); masquer(); dernier = ""; planifier(); });
+  taille.observe(entete);
+  taille.observe(recit);
+  taille.observe(racine);
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", planifier);
   document.addEventListener("visibilitychange", () => racine.classList.toggle("pause", document.hidden));
 
   // chapitre courant (sommaire)
   const sommaire = () => {
     const courant = sections.findLast((s) => s.getBoundingClientRect().top < innerHeight * 0.5);
-    document.querySelectorAll<HTMLAnchorElement>("[data-sommaire] a").forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${courant?.id}`));
+    document.querySelectorAll<HTMLAnchorElement>("[data-sommaire] a").forEach((a) => {
+      if (a.hash === `#${courant?.id}`) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   };
   addEventListener("scroll", sommaire, { passive: true }); sommaire();
 
@@ -243,7 +313,8 @@ if (racine && donneesEl) {
   const voix = racine.querySelector<SVGPathElement>("[data-voix]");
   const cote = racine.querySelector<SVGPathElement>("[data-cote]");
   const coteTxt = racine.querySelector<SVGTextElement>("[data-cote-texte]");
-  const zones = [...document.querySelectorAll<HTMLElement>("[data-zone]")];
+  const zones = [...document.querySelectorAll<HTMLElement>(".zones [data-zone]")];
+  const metres = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
   const libelle = document.querySelector<HTMLElement>("[data-distance-sortie]");
   // La tête glisse jusqu'à sa nouvelle place (amortie), la voix et la cote la suivent.
   let dxVu = 0, dxCible = 0, animDx = 0;
@@ -278,7 +349,7 @@ if (racine && donneesEl) {
     zones.forEach((el) => (el.hidden = el.dataset.zone !== zone));
     racine!.dataset.zone = zone;
     document.querySelector("[data-hall]")?.setAttribute("data-zone", zone);
-    const txt = `${cm < 100 ? cm + " cm" : (cm / 100).toFixed(1).replace(".", ",") + " m"} — distance ${zone}`;
+    const txt = `${cm < 100 ? cm + " cm" : metres.format(cm / 100) + " m"} — distance ${zone}`;
     if (libelle) libelle.textContent = txt;
     curseur.setAttribute("aria-valuetext", txt);
     if (coteTxt) coteTxt.textContent = `distance ${zone}`;
@@ -308,5 +379,5 @@ if (racine && donneesEl) {
     }));
   }
   onglets("[data-objet-btn]", "objet", racine, "eclaire");
-  onglets("[data-geste]", "geste", racine.querySelector("[data-mains]"));
+  onglets("button[data-geste]", "geste", racine.querySelector("[data-mains]"));
 }

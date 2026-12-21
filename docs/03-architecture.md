@@ -5,7 +5,7 @@
 ```
 /                          Le monde de H² — paysage, 7 étapes chronologiques + révélation finale
 /origines/                 H⁰ Cabinet de curiosités : 6 objets, 6 fiches d'inventaire, photos réelles
-/qui-suis-je/              H¹ Portrait multiple, l'échelle 2000 → 2026 (de bas en haut), méthode, chantiers en bref
+/qui-suis-je/              H¹ Portrait multiple, l'échelle 2000 → 2026 (de haut en bas), méthode, chantiers en cours
 /laboratoire/              H² Atlas des 15 programmes + bloc « Sites en ligne » (les 3 sites ON)
 /laboratoire/[slug]/       Carnet d'ingénieur (15 pages) ; démo Lambert sur le raytracing
 /laboratoire/on/projet-on/ Dossier du projet ON (plus mis en avant)

@@ -4,7 +4,7 @@ import T from "../components/T.astro";
 import Exp from "../components/Exp.astro";
 import Slogan from "../components/Slogan.astro";
 import { site, contact, liens } from "../data/site";
-import { echelle, forces, chantiers } from "../data/profil";
+import { evenements, forces, chantiers } from "../data/profil";
 import { sites } from "../data/sites";
 import { devProjets } from "../data/dev";
 const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation|plus-court-chemin/.test(x.slug));
@@ -27,13 +27,13 @@ const experiences = [
   ["2026", "MiaouMarket, boutique Shopify : lancée en novembre, arrêtée faute de moyens"],
 ];
 ---
-<Base title="L'essentiel en 60 secondes" description="HIBA Hedil en une page : profil, formation, expériences, compétences, réalisations et contact.">
+<Base title="L'essentiel en 60 secondes" description="Hedil HIBA en une page : profil, formation, expériences, compétences, réalisations et contact.">
   <div class="cadre ess">
     <header class="ess-tete">
       <div>
         <p class="mono accent">L'essentiel · 60 secondes · imprimable</p>
         <h1 class="display ess-nom">{site.author}</h1>
-        <p class="ess-pitch">Informaticien de formation, communicant par vocation, animateur depuis toujours. En L3 Information-Communication à Ingémédia, Toulon.</p>
+        <p class="ess-pitch">Après ma licence d'informatique, j'ai rejoint la L3 Information-Communication à Ingémédia, à Toulon. Je candidate au master CIMPN.</p>
         <p class="ess-actions" data-no-print>
           <a class="bouton plein" href={`mailto:${contact.email}`}>{contact.email}</a>
           {contact.cv ? <a class="bouton" href={contact.cv} download>CV (PDF)</a> : <T v={contact.cvTodo} />}
@@ -61,8 +61,8 @@ const experiences = [
       <section class="bloc" aria-labelledby="e3">
         <h2 id="e3" class="mono">Engagement</h2>
         <dl class="lignes">
-          <div><dt class="mono">2008 →</dt><dd>Scoutisme : membre, puis guide en 2017. Campements, budget, encadrement.</dd></div>
-          <div><dt class="mono">2018</dt><dd>21 mars : meilleure poésie de ma ville, compétition scolaire</dd></div>
+          <div><dt class="mono">2008 →</dt><dd>Scoutisme : membre, puis guide en 2017. Organisation des camps, suivi des dossiers et trésorerie.</dd></div>
+          <div><dt class="mono">2018</dt><dd>21 mars · 1er prix de poésie en milieu scolaire</dd></div>
           <div><dt class="mono">Scène</dt><dd>Pièces avec la maison de jeunesse ; monologue au club de théâtre de la fac, 8 octobre 2026</dd></div>
         </dl>
       </section>
@@ -96,7 +96,7 @@ const experiences = [
 
     <section class="bloc ess-echelle" aria-labelledby="e7">
       <h2 id="e7" class="mono">En une ligne</h2>
-      <ol class="mini-frise">{echelle.map((b) => <li><span class="mono">{b.annee}</span> {b.titre}</li>)}</ol>
+      <ol class="mini-frise">{evenements.map((b) => <li><span class="mono">{b.annee}</span> {b.titre}</li>)}</ol>
     </section>
 
     <nav class="bloc ess-plus" aria-label="Pour aller plus loin">
@@ -115,6 +115,7 @@ const experiences = [
   .ess-nom { font-size: var(--t-xxl); margin: 0.75rem 0 1rem; }
   .ess-pitch { font-size: var(--t-l); line-height: 1.35; max-width: 46ch; }
   .ess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.5rem; }
+  :global(html:not(.js)) .ess-actions button { display: none; }
   .ess-tete :global(.ess-slogan) { font-size: var(--t-l); border-left: 3px solid var(--encre); padding-left: 1.25rem; }
   .reperes { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--encre); }
   .reperes li { display: grid; gap: 0.3rem; padding: 1.25rem 1rem 1.25rem 0; border-right: 1px solid var(--filet); }

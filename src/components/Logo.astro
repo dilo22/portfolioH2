@@ -7,7 +7,7 @@
  */
 import { LOGO_VIEWBOX, liaison, hibaStem, hedilStem } from "../lib/logo";
 interface Props { titre?: string; class?: string; decoratif?: boolean }
-const { titre = "H², logo de HIBA Hedil", class: cls, decoratif = false } = Astro.props;
+const { titre = "H², logo de Hedil HIBA", class: cls, decoratif = false } = Astro.props;
 ---
 <svg class:list={["logo", cls]} viewBox={LOGO_VIEWBOX} role={decoratif ? undefined : "img"} aria-hidden={decoratif ? "true" : undefined} aria-label={decoratif ? undefined : titre} focusable="false">
   <path class="l-hiba" d={hibaStem} />

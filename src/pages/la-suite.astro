@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Draft from "../components/Draft.astro";
 import T from "../components/T.astro";
-import { contact, liens } from "../data/site";
+import { contact, liens, site } from "../data/site";
 import { LOGO_BOX, hibaStem, hedilTete, hedilPied, liaison } from "../lib/logo";
 /** Fond étoilé : positions fixes (aucun hasard au rendu). */
 let graine = 7;
@@ -13,7 +13,7 @@ const astres = [
   { x: 300, y: 70, r: 3, label: "Piloter", href: "#h-1", aria: "Étoile : piloter des projets numériques" },
   { x: 390, y: 160, r: 3, label: "Innover là où le numérique exclut", href: "#h-2", aria: "Étoile : innover là où le numérique exclut", ax: 0, ay: -14, anchor: "middle" },
   { x: 270, y: 230, r: 3, label: "Relier les métiers", href: "#h-3", aria: "Étoile : relier les métiers", ax: -12, anchor: "end" },
-  { x: 520, y: 250, r: 3.5, label: "Peut-être le vôtre", href: "#contact", aria: "Étoile inconnue : peut-être votre projet — aller au contact", inconnu: true, ax: 0, ay: 28, anchor: "middle" },
+  { x: 520, y: 250, r: 3.5, label: "Peut-être le vôtre", href: "#contact", aria: "Peut-être le vôtre — me contacter pour votre projet", inconnu: true, ax: 0, ay: 28, anchor: "middle" },
 ];
 const constellation = "M180 120L300 70L390 160L270 230L180 120";
 const infos: Record<string, string> = {
@@ -37,18 +37,18 @@ const grille = [120, 200, 280, 360].map((r) => `M${320 - r} 420A${r} ${r} 0 0 1 
 const echelle = 0.1;
 const silX = 470, silY = 388 - LOGO_BOX.h * echelle;
 const horizons = [
-  { t: "Piloter des projets numériques", d: "Coordonner une équipe, un budget, des partenaires et un calendrier pour qu'une idée tienne dans le réel." },
+  { t: "Piloter des projets numériques", d: "Coordonner une équipe, un budget, des partenaires et un calendrier du début à la fin du projet." },
   { t: "Innover là où le numérique exclut", d: "Concevoir des dispositifs qui rendent le numérique accessible : médiation, inclusion, culture, services publics." },
   { t: "Relier les métiers", d: "Faire dialoguer développeurs, designers, communicants et publics : parler les deux langues, informatique et communication." },
 ];
 ---
-<Base title="H∞ — La suite" description="Ambitions, master CIMPN, collaborations possibles, CV et contact de HIBA Hedil.">
+<Base title="H∞ — La suite" description="Ambitions, master CIMPN, collaborations possibles, CV et contact de Hedil HIBA.">
   <section class="observatoire inverse" aria-labelledby="t-obs">
     <div class="cadre obs-g">
       <div class="obs-texte">
         <p class="mono accent-clair">H<sup>∞</sup> — L'observatoire</p>
         <h1 id="t-obs" class="display obs-titre">La puissance qui reste <em>à écrire</em></h1>
-        <p>La nuit tombée sur le paysage de l'accueil, on lève les yeux. Chaque étoile est une ambition ; l'une d'elles n'a pas encore de nom.</p>
+        <p>Je candidate au master CIMPN à Ingémédia, à Toulon.</p>
       </div>
       <svg class="ciel" viewBox="0 0 640 420" role="group" aria-label="Carte du ciel : quatre ambitions et une étoile inconnue">
         <g class="fond" aria-hidden="true">
@@ -77,7 +77,7 @@ const horizons = [
           </a>
         ))}
       </svg>
-      <p class="obs-info" data-info-sortie aria-live="polite">Promenez la souris dans le ciel : la lunette la suit, et s'arrête sur les étoiles. Au clavier, parcourez-les avec Tab.</p>
+      <p class="obs-info" data-info-sortie aria-live="polite">Choisissez une étoile au toucher, à la souris ou avec la touche Tab.</p>
       <p class="obs-note mono">Coordonnées de la planche dessinée, pas du ciel réel.</p>
     </div>
   </section>
@@ -87,8 +87,7 @@ const horizons = [
       <div class="h-intro">
         <h2 id="horizons-titre" class="display">Prochaine étape : le master CIMPN</h2>
         <p>
-          Communication, Innovation et Management des projets numériques, à Ingémédia. C'est le prolongement logique d'un parcours qui relie déjà
-          le code, la communication et l'encadrement de groupes : apprendre à piloter des projets plus grands, avec plus de monde, et plus de rigueur.
+          Communication, Innovation et Management des projets numériques. Je sais ce que demande l'organisation d'un camp scout ou le développement d'une application. Ce que je veux apprendre maintenant, c'est à coordonner les personnes qui conçoivent, développent et font connaître un service numérique.
         </p>
         <Draft valider>Texte d'ambition proposé : à personnaliser (secteurs, structures, métiers visés)</Draft>
       </div>
@@ -115,7 +114,7 @@ const horizons = [
           {contact.showPhone && <div><dt class="mono texte-2">Téléphone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></dd></div>}
           <div><dt class="mono texte-2">Ville</dt><dd>{contact.ville}</dd></div>
           <div><dt class="mono texte-2">CV</dt><dd>{contact.cv ? <a href={contact.cv} download>Télécharger le CV (PDF)</a> : <T v={contact.cvTodo} />}</dd></div>
-          <div><dt class="mono texte-2">Réseaux</dt><dd><ul class="c-reseaux">{liens.map((l) => <li>{l.href ? <a href={l.href} rel="me noopener">{l.label}</a> : <span>{l.label} <T v={{ todo: l.todo ?? "à renseigner" }} /></span>}</li>)}</ul></dd></div>
+          <div><dt class="mono texte-2">Réseaux</dt><dd><ul class="c-reseaux">{liens.filter((l) => l.href || site.showDrafts).map((l) => <li>{l.href ? <a href={l.href} rel="me noopener">{l.label}</a> : <span>{l.label} <T v={{ todo: l.todo ?? "à renseigner" }} /></span>}</li>)}</ul></dd></div>
         </dl>
       </div>
 
@@ -197,6 +196,7 @@ const horizons = [
 </script>
 
 <style>
+  :global(html:not(.js)) [data-copier] { display: none; }
   .observatoire { background: #171717; color: #F1EFE6; padding-block: clamp(2.5rem, 6vw, 5rem); border-bottom: 1px solid #3A3833; }
   .obs-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gouttiere); align-items: center; }
   .accent-clair { color: #E8452F; }

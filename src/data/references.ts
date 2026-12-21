@@ -17,6 +17,7 @@ export type Reference = {
   nature: Nature;
   explication: string;
   source: string;
+  url?: string;
   ou: string; // où la référence apparaît sur le site
   pourquoi: string; // pourquoi elle est là
 };
@@ -24,13 +25,13 @@ export type Reference = {
 const refs: Omit<Reference, "n">[] = [
   {
     id: "h2",
-    auteur: "HIBA Hedil",
+    auteur: "Hedil HIBA",
     concept: "H², deux H et deux profils",
     nature: "personnel",
-    explication: "Le monogramme superpose les deux H de mon prénom et de mon nom. Chaque fût porte un profil ; les deux visages se regardent. Un seul trait part du pied gauche, traverse la lettre et devient l'exposant.",
+    explication: "Hedil est mon prénom, HIBA mon nom de famille. Le H est leur initiale commune. Entre les deux profils du logo apparaît un vase.",
     source: "Logo H², conception personnelle.",
     ou: "Partout : les falaises de l'accueil sont les fûts du logo, le pont est sa liaison.",
-    pourquoi: "Tout le site est construit sur la géométrie réelle du logo : les coordonnées affichées dans les marges de l'accueil sont celles du fichier vectoriel.",
+    pourquoi: "J’ai tracé le sentier de l’accueil sur les courbes de mon monogramme.",
   },
   {
     id: "dijkstra",
@@ -201,6 +202,17 @@ const refs: Omit<Reference, "n">[] = [
     source: "American Psychiatric Association, DSM-5, 2013 (« hoarding disorder »).",
     ou: "H⁰ Les origines, en ouverture de la réserve. Et un costume de mascotte, plus bas.",
     pourquoi: "Six objets, impossibles à séparer. À chacun de chercher le mot juste.",
+  },
+  {
+    id: "brandolini",
+    auteur: "Alberto Brandolini",
+    concept: "La loi de Brandolini ou principe d’asymétrie des idioties",
+    nature: "reformulation",
+    explication: "Réfuter une affirmation infondée demande généralement bien plus d’énergie que de la produire. Ce principe empirique décrit un écart d’effort, sans lui attribuer de valeur scientifique mesurée.",
+    source: "Alberto Brandolini (@ziobrando), Twitter, 11 janvier 2013",
+    url: "https://x.com/ziobrando/status/289635060758507521",
+    ou: "H¹, Chantiers en cours, « Choisir mes combats ».",
+    pourquoi: "Quand je me lance dans une vérification, j’essaie de garder en tête ce que ma réponse apportera à la discussion.",
   },
 ];
 

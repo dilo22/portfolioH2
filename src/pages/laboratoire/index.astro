@@ -14,7 +14,7 @@ const isoles = atlas.sommets.filter((s) => !atlas.aretes.some((e) => e.a === s.i
 const forme = { Technique: "rond", Web: "carre", "Cybersécurité": "losange" } as const;
 const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id: s.id, label: s.label })) };
 ---
-<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de HIBA Hedil : quinze projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
+<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : quinze projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
   <PageHead k="2" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
     <p>Quinze programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
   </PageHead>
@@ -49,7 +49,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
             const p = positions.get(s.id)!, d = parSlug.get(s.id)!;
             const f = forme[d.category];
             return (
-              <a href={`/laboratoire/${s.id}/`} class="sommet" data-id={s.id} data-cat={d.category} data-texte={`${d.title} ${d.tech.join(" ")} ${d.tags.join(" ")}`.toLowerCase()} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+              <a href={`/laboratoire/${s.id}/`} class="sommet" data-id={s.id} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
                 {f === "rond" && <circle r="7" />}
                 {f === "carre" && <rect x="-6.5" y="-6.5" width="13" height="13" />}
                 {f === "losange" && <path d="M0 -9L9 0L0 9L-9 0Z" />}
@@ -110,7 +110,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
     {devCategories.map((c) => {
       const liste = devProjets.filter((p) => p.category === c.cat);
       return liste.length > 0 && (
-        <section class="cat cadre" aria-labelledby={`cat-${c.cat}`}>
+        <section class="cat cadre" data-categorie aria-labelledby={`cat-${c.cat}`}>
           <div class="cat-tete">
             <h3 id={`cat-${c.cat}`} class="display">{c.titre} <span class="mono">{liste.length}</span></h3>
             <p class="texte-2">{c.intro}</p>
@@ -154,17 +154,27 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
     const q = recherche.value.trim().toLowerCase();
     const cats = new Set(filtres.filter((f) => f.checked).map((f) => f.value));
     const visibles = new Set<string>();
-    document.querySelectorAll<HTMLElement>(".sommet, .carte:not(.carte-site)").forEach((el) => {
+    document.querySelectorAll<HTMLElement>(".carte[data-id]").forEach((el) => {
       const ok = cats.has(el.dataset.cat!) && (!q || el.dataset.texte!.includes(q));
       if (ok) visibles.add(el.dataset.id!);
+      el.hidden = !ok;
+    });
+    document.querySelectorAll<HTMLElement>("[data-categorie]").forEach((section) => {
+      const n = section.querySelectorAll(".carte:not([hidden])").length;
+      section.hidden = !n;
+      section.querySelector(".cat-tete .mono")!.textContent = String(n);
+    });
+    document.querySelectorAll<SVGAElement>(".sommet").forEach((el) => {
+      const ok = visibles.has(el.dataset.id!);
       el.classList.toggle("eteint", !ok);
-      if (el.classList.contains("carte")) el.hidden = !ok;
+      el.tabIndex = ok ? 0 : -1;
     });
     document.querySelectorAll<SVGLineElement>(".aretes path").forEach((l) => l.classList.toggle("eteint", !(visibles.has(l.dataset.a!) && visibles.has(l.dataset.b!))));
     compte.textContent = `${visibles.size} projet${visibles.size > 1 ? "s" : ""} affiché${visibles.size > 1 ? "s" : ""}`;
   };
   recherche.addEventListener("input", filtrer);
   filtres.forEach((f) => f.addEventListener("change", filtrer));
+  window.addEventListener("pageshow", filtrer);
 
   // Plus court chemin
   const form = document.querySelector<HTMLFormElement>("[data-chemin]")!;
@@ -228,6 +238,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   }
   @keyframes tracer { from { stroke-dashoffset: var(--de, 1); } to { stroke-dashoffset: 0; } }
   .eteint { opacity: 0.12; }
+  .sommet.eteint { pointer-events: none; }
   .sommet { cursor: pointer; text-decoration: none; }
   .sommet circle, .sommet rect, .sommet path { fill: #F1EFE6; stroke: #171717; stroke-width: 1.5; }
   .sommet text { font: 13px var(--f-display); fill: #171717; paint-order: stroke; stroke: #E7E3D6; stroke-width: 4px; stroke-linejoin: round; }
@@ -238,6 +249,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   .legende-carte { margin: 0.5rem 0 0; font-size: 0.6875rem; text-transform: none; color: var(--texte-2); }
 
   .chemin { border-top: 3px solid var(--encre); padding-top: 1rem; }
+  :global(html:not(.js)) .chemin > p, :global(html:not(.js)) .selecteurs, :global(html:not(.js)) .sortie { display: none; }
   .chemin h2 { font-size: var(--t-l); margin-bottom: 0.5rem; }
   .chemin > p { font-size: var(--t-s); }
   .selecteurs { display: grid; gap: 0.75rem; margin: 1rem 0; }
@@ -255,7 +267,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   .cat-tete h3 .mono { color: var(--accent-texte); vertical-align: 0.6em; }
   .cat-tete p { margin: 0; max-width: 46ch; }
   .cartes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 3rem var(--gouttiere); }
-  .carte { display: flex; flex-direction: column; }
+  .carte:not([hidden]) { display: flex; flex-direction: column; }
   .carte-img { display: block; border: 1px solid var(--filet); overflow: hidden; }
   .carte-cat { margin-top: 1rem; color: var(--accent-texte); }
   .carte-titre { font-size: var(--t-l); line-height: 1.15; margin: 0.35rem 0 0.6rem; }

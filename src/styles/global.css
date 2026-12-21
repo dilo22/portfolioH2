@@ -213,17 +213,18 @@ abbr[title] { text-decoration: none; }
 }
 
 /* Réglage manuel « réduire les animations » (en-tête), en plus de la préférence système */
-html[data-mouvement="reduit"] *, html[data-mouvement="reduit"] *::before, html[data-mouvement="reduit"] *::after {
+html[data-mouvement="reduit"], html[data-mouvement="reduit"] *, html[data-mouvement="reduit"] *::before, html[data-mouvement="reduit"] *::after {
   animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
 }
 
 /* Notes de marge (références cachées) */
 .ref { font-family: var(--f-mono); font-size: 0.62em; line-height: 0; margin-left: 0.1em; }
-.ref a { text-decoration: none; color: var(--accent-texte); padding: 0 0.1em; position: relative; }
+:is(p, figcaption):has(> .ref) { position: relative; }
+.ref a { text-decoration: none; color: var(--accent-texte); padding: 0 0.1em; }
 .ref a:hover, .ref a:focus-visible { background: var(--vermillon); color: var(--ivoire); }
 .ref a::after {
-  content: attr(data-note); position: absolute; left: 50%; bottom: 1.6em; transform: translateX(-50%);
-  width: max-content; max-width: 16rem; padding: 0.4rem 0.6rem; background: var(--encre); color: var(--ivoire);
+  content: attr(data-note); position: absolute; inset-inline: 0; margin-inline: auto; transform: translateY(calc(-100% - 0.6em));
+  width: max-content; max-width: min(16rem, 100%); padding: 0.4rem 0.6rem; background: var(--encre); color: var(--ivoire);
   font-size: 0.75rem; line-height: 1.35; text-transform: none; letter-spacing: 0; white-space: normal;
   opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 5;
 }

@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import Carnet from "../components/Carnet.astro";
+import { isTodo } from "../data/types";
 import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import Media from "../components/Media.astro";
@@ -25,18 +27,16 @@ const rubriques = [
   ["actions", "Actions réalisées"],
 ] as const;
 ---
-<Base title="H⁰ — Les origines" description="Scoutisme, animation, théâtre, poésie, gestion, engagement solidaire, premières créations graphiques : six objets, six expériences qui ont construit les compétences de HIBA Hedil.">
+<Base title="H⁰ — Les origines" description="Scoutisme, animation, théâtre, poésie, gestion, engagement solidaire, premières créations graphiques : six objets, six expériences qui ont construit les compétences de Hedil HIBA.">
   <PageHead k="0" label="Les origines" titre="Six objets<br /><em>qui parlent</em>">
-    <p>Un foulard. Un nez rouge. Un micro. Un carnet. Un carton. Un ordinateur.</p>
-    <p class="ph-chute">Impossible de les séparer.<Ref id="ecureuil" /></p>
+    <p>J’ai un petit côté écureuil.<Ref id="ecureuil" /> Le costume est un peu plus bas.</p>
   </PageHead>
 
   <!-- La réserve : vue d'ensemble -->
   <section class="reserve" aria-labelledby="reserve-titre">
     <div class="cadre">
       <div class="reserve-tete">
-        <h2 id="reserve-titre" class="mono">La réserve — 6 pièces</h2>
-        <p class="mono texte-2">Rien n'a été jeté</p>
+        <h2 id="reserve-titre" class="mono">La réserve</h2>
       </div>
       <ul class="vitrine">
         {objets.map((o) => (
@@ -86,28 +86,38 @@ const rubriques = [
               </figcaption>
             </figure>
           )}
+          {"carnet" in o ? (
+            <p class="role-camp">Comme guide, je préparais les activités et je suivais les dossiers du groupe. Pour l’un des camps, j’ai aussi été trésorier.</p>
+          ) : (
+          <>
           <ul class="comp" aria-label="Compétences">{o.competences.map((c) => <li>{c}</li>)}</ul>
-          <p class="influence"><span class="mono">Ce que cela a changé</span>{typeof o.influence === "string" ? o.influence : <T v={o.influence} />}</p>
+          {o.influence && <p class="influence"><T v={o.influence} /></p>}
           <details class="detail">
             <summary class="mono">Ouvrir la fiche complète</summary>
             <dl class="inventaire">
-              {rubriques.map(([key, label], n) => (
+              {rubriques.filter(([key]) => {
+                const contenu = o[key];
+                return site.showDrafts || (Array.isArray(contenu) ? contenu.some((v) => !isTodo(v)) : !isTodo(contenu));
+              }).map(([key, label], n) => (
                 <div class:list={["rub", `rub-${key}`]}>
                   <dt><span class="mono rub-n">{String(n + 1).padStart(2, "0")}</span> <span class="mono">{label}</span></dt>
                   <dd>
                     {Array.isArray(o[key]) ? (
-                      <ul class="puces">{(o[key] as any[]).map((x) => <li><T v={x} /></li>)}</ul>
+                      <ul class="puces">{o[key].filter((x) => site.showDrafts || !isTodo(x)).map((x) => <li><T v={x} /></li>)}</ul>
                     ) : (
-                      <p><T v={o[key] as any} /></p>
+                      <p><T v={o[key]} /></p>
                     )}
                   </dd>
                 </div>
               ))}
             </dl>
           </details>
+          </>
+          )}
         </div>
       </div>
       <div class="cadre">
+        {"carnet" in o && <Carnet pages={o.carnet} />}
         {o.medias.some((m) => m.src || site.showDrafts) && <div class="planche" role="list" aria-label={`Photographies : ${o.objet}`}>
           {o.medias.filter((m) => m.src || site.showDrafts).map((m, n) => {
             const r0 = ratio(m.src);
@@ -156,7 +166,7 @@ const rubriques = [
   .fiche-titre { font-size: var(--t-xxl); margin-bottom: 1.5rem; }
   .fiche-accroche { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; max-width: 40ch; }
   .fiche-citation { margin: 2rem 0; padding: 0; font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; color: var(--accent-texte); }
-  .ph-chute { color: var(--texte); font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; margin-top: 0.75rem; }
+  .role-camp { max-width: 48ch; }
   .tampon {
     display: inline-grid; gap: 0.2rem; margin: 0.5rem 0 2rem; padding: 0.7rem 1rem 0.8rem;
     border: 2px solid var(--vermillon-texte); color: var(--vermillon-texte); transform: rotate(-2.5deg);
@@ -176,7 +186,8 @@ const rubriques = [
   .comp li { font-family: var(--f-display); font-size: var(--t-l); line-height: 1.2; }
   .comp li + li::before { content: "×"; font-family: var(--f-texte); font-weight: 400; color: var(--vermillon-texte); margin: 0 0.5rem; }
   .influence { display: grid; gap: 0.5rem; background: var(--encre); color: var(--ivoire); padding: 1.25rem 1.4rem; font-family: var(--f-display); font-size: var(--t-l); line-height: 1.3; margin: 0 0 1.25rem; }
-  .influence .mono { color: var(--vermillon-clair); }
+  #carnet .fiche-g { align-items: center; }
+  #carnet .fiche-glyph { width: min(100%, 10rem); }
   .detail summary { cursor: pointer; padding: 0.75rem 0; border-bottom: 1px solid var(--encre); list-style: none; display: flex; justify-content: space-between; }
   .detail summary::-webkit-details-marker { display: none; }
   .detail summary::after { content: "+"; font-size: 1.1rem; line-height: 1; }

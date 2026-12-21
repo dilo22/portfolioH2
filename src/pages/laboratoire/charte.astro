@@ -1,6 +1,6 @@
 ---
 /**
- * H² — La charte du logo, d'après « H² — Charte graphique » (document de HIBA Hedil).
+ * H² — La charte du logo, d'après « H² — Charte graphique » (document de Hedil HIBA).
  * Le rouge n'y sert qu'à annoter : il ne fait pas partie de l'identité.
  */
 import "@fontsource/cormorant-garamond/500.css";
@@ -13,13 +13,13 @@ import { LOGO_VIEWBOX, hibaStem, hedilTete, hedilPied, hedilStem, liaison, axeTr
 
 /** Les sept signes. `clip` : zones du dessin qui portent le signe ; `pt` : pastille de lecture. */
 const signes = [
-  { n: 1, id: "h", nom: "Le H", role: "La structure", texte: "Deux jambages, deux personnes, deux prénoms : Hiba et Hedil. Un H classique, à fort contraste, parfaitement symétrique.", mesures: [["Épaisseur du jambage", "e (unité de référence)"], ["Hauteur du H", "7,5 e"], ["Symétrie", "axe vertical central, miroir exact"]], pt: [396, 800] },
+  { n: 1, id: "h", nom: "Le H", role: "La structure", texte: "Le H de mon prénom, Hedil, est aussi celui de mon nom de famille, HIBA. Ses deux jambages ont la même épaisseur.", mesures: [["Épaisseur du jambage", "e (unité de référence)"], ["Hauteur du H", "7,5 e"], ["Symétrie", "axe vertical central, miroir exact"]], pt: [396, 800] },
   { n: 2, id: "empattements", nom: "Les empattements", role: "L'ancrage", texte: "Ils posent la lettre au sol et la coiffent. En haut, à l'intérieur, ils se prolongent pour dessiner le crâne des visages.", mesures: [["Forme", "courbe concave, pointe effilée"], ["Largeur totale", "≈ 2,6 e par jambage"], ["Règle", "identiques en haut et en bas"]], pt: [300, 944] },
   { n: 3, id: "visages", nom: "Les visages", role: "La rencontre", texte: "Deux profils identiques, creusés dans le bord intérieur des jambages. Ils se font face, à la même hauteur, d'égal à égal.", mesures: [["Hauteur", "≈ 3,7 e"], ["Symétrie", "miroir exact, jamais rompu"], ["Lisibilité", "à partir de 30 mm / 120 px"]], pt: [472, 470] },
-  { n: 4, id: "vase", nom: "Le vase", role: "Ce qui naît de l'échange", texte: "L'espace blanc entre les deux visages. On voit deux visages ou un vase : le vase n'est pas dessiné, il est fait de vide. C'est ce que les deux visages créent ensemble.", mesures: [["Nature", "contre-forme (espace vide)"], ["Largeur", "≈ 3,5 e entre les jambages"], ["Règle", "toujours de la couleur du fond"]], pt: [568, 450] },
+  { n: 4, id: "vase", nom: "Le vase", role: "Ce qui naît de l'échange", texte: "Si vous regardez l’espace entre les profils, vous y verrez le vase.", mesures: [["Nature", "contre-forme (espace vide)"], ["Largeur", "≈ 3,5 e entre les jambages"], ["Règle", "toujours de la couleur du fond"]], pt: [568, 450] },
   { n: 5, id: "fil", nom: "Le fil", role: "Le lien", texte: "Il remplace la barre horizontale du H. Né du jambage gauche, il monte, passe devant le jambage droit et devient le 2. Un parcours, une progression.", mesures: [["Épaisseur", "fine, ≈ 0,2 e"], ["Départ", "bord intérieur du jambage gauche"], ["Arrivée", "se fond dans le 2"]], pt: [560, 646] },
   { n: 6, id: "coupure", nom: "La coupure", role: "La profondeur", texte: "Un trait blanc très fin sépare le fil du jambage droit. Le fil passe devant : premier plan, arrière-plan.", mesures: [["Largeur", "≈ 0,08 e, constante"], ["Position", "sous le fil, dans le jambage droit"], ["Règle", "jamais comblée, jamais élargie"]], pt: [742, 600] },
-  { n: 7, id: "deux", nom: "Le 2", role: "L'exposant", texte: "H × H, Hiba et Hedil, au carré. Le 2 transforme la lettre en formule : la puissance, multiplier plutôt qu'additionner.", mesures: [["Hauteur", "≈ 0,45 × hauteur du H"], ["Position", "en exposant, au-dessus du jambage droit"], ["Règle", "jamais détaché, jamais déplacé"]], pt: [1000, 300] },
+  { n: 7, id: "deux", nom: "Le 2", role: "L'exposant", texte: "L’exposant prolonge le fil qui traverse le H. C’est le dernier virage du sentier de l’accueil.", mesures: [["Hauteur", "≈ 0,45 × hauteur du H"], ["Position", "en exposant, au-dessus du jambage droit"], ["Règle", "jamais détaché, jamais déplacé"]], pt: [1000, 300] },
 ];
 // Le bord inférieur du fil, là où il passe devant le jambage droit : c'est la coupure.
 const coupure = "M" + axeTraverse.filter(([x]) => x > 698 && x < 782).map(([x, y, w]) => `${x} ${(y + w / 2 + 1).toFixed(1)}`).join("L");
@@ -39,8 +39,8 @@ const interdits = [
 ---
 <Base title="H² — Le laboratoire : la charte du logo" description="La charte graphique du logo H² : sept signes, une seule unité de mesure, noir et blanc sans exception, deux familles de caractères, déclinaisons et usages interdits.">
   <PageHead k="2" label="La charte du logo" titre="Sept signes,<br /><em>une seule forme</em>">
-    <p>Deux prénoms qui commencent par la même lettre. H pour Hiba, H pour Hedil.</p>
-    <p class="ch-formule"><span>H × H</span> = H²<Ref id="h2" /></p>
+    <p>Un prénom, un nom, une même initiale.<br />H pour Hedil. H pour HIBA.<br />Il ne restait plus qu'à les mettre au carré.<Ref id="h2" /></p>
+    <p class="ch-formule"><span>H × H</span> = H²</p>
   </PageHead>
   <LaboNav />
 
@@ -76,26 +76,43 @@ const interdits = [
       </div>
       <div class="anat-texte">
         <h2 id="t-anat" class="display anat-t">Anatomie</h2>
-        <p class="texte-2">Chaque signe a un rôle. Aucun ne peut être modifié séparément.</p>
         <div class="anat-choix" role="group" aria-label="Lire un signe">
           <button type="button" aria-pressed="true" data-choix="tout">Les sept</button>
           {signes.map((s) => <button type="button" aria-pressed="false" data-choix={s.id}><span class="mono">{s.n}</span> {s.nom}</button>)}
         </div>
         <div class="anat-fiches" aria-live="polite">
           <div class="anat-fiche" data-fiche="tout">
-            <p class="display anat-nom">Un seul trait, une seule lecture</p>
-            <p>Le H classique, puis deux visages qui se font face, puis le vase entre eux, puis le fil qui traverse la lettre pour devenir l'exposant. Le logo se lit plusieurs fois, et chaque regard ajoute une couche.</p>
+            <p>Choisissez un numéro pour voir le détail du dessin.</p>
           </div>
           {signes.map((s) => (
             <div class="anat-fiche" data-fiche={s.id} hidden>
               <p class="mono anat-n">Signe {s.n} — {s.role}</p>
               <p class="display anat-nom">{s.nom}</p>
               <p>{s.texte}</p>
+              {s.id === "vase" && <a class="lien-fleche" href="#synergie">Pourquoi un vase ?</a>}
               <dl class="anat-m">{s.mesures.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             </div>
           ))}
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="synergie" class="cadre bloc synergie" aria-labelledby="t-synergie">
+    <div class="rencontre">
+      <svg viewBox="353 373 430 245" role="img" aria-label="Les contours de deux profils face à face font apparaître un vase au centre">
+        <path d={hibaStem} />
+        <path d={hedilTete} />
+      </svg>
+      <p class="display equation" aria-label="Image de la synergie, un plus un égale trois">1 + 1 = <em>3</em></p>
+    </div>
+    <div>
+      <h2 class="display" id="t-synergie">Le vase</h2>
+      <p>En communication, j’ai découvert une drôle d’équation. C’est une image pour parler de <em>synergie</em>. Quand deux choses se rencontrent, il peut en naître une troisième.</p>
+      <p>J’ai longtemps rangé mes expériences dans des cases. Le scoutisme d’un côté, le théâtre de l’autre. Et puis il y avait l’informatique, la poésie, la communication…</p>
+      <p>Quand je présente un projet, je retrouve le théâtre dans ma façon de prendre la parole, le scoutisme dans l’organisation du travail et l’informatique dans ma manière de résoudre les problèmes.</p>
+      <p>Dans mon logo, je n’ai tracé que les deux profils. Le vase est apparu entre eux. Voilà ce que j’entends par « au carré ».</p>
+      <p class="display devise">Je ne suis pas la somme de mes expériences<br /><em>Je suis le produit de leurs rencontres</em></p>
     </div>
   </section>
 
@@ -163,9 +180,9 @@ const interdits = [
       <div class="specimen cormorant"><p class="mono">Titres — Cormorant Garamond</p><p class="aa" aria-hidden="true">Aa</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="texte-2 petit specimen-n">Serif à fort contraste, de la même famille d'esprit que le H. Pour les titres, le nom et les citations.</p></div>
       <div class="specimen inter"><p class="mono">Texte — Inter</p><p class="aa" aria-hidden="true">Aa</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="texte-2 petit specimen-n">Linéale sobre et très lisible. Pour le texte courant, les légendes et l'interface du portfolio.</p></div>
     </div>
-    <div class="signature" aria-label="Signature : le logo, HIBA HEDIL, portfolio">
+    <div class="signature" aria-label="Signature : le logo, Hedil HIBA, portfolio">
       <svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg>
-      <p><span class="sig-nom">HIBA HEDIL</span><span class="sig-sous">Portfolio</span></p>
+      <p><span class="sig-nom">Hedil HIBA</span><span class="sig-sous">Portfolio</span></p>
     </div>
   </section>
 
@@ -177,7 +194,7 @@ const interdits = [
         <li class={c}><svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg><span class="mono">{t}</span></li>
       ))}
       {[["noir-ivoire large", "Signature horizontale"], ["blanc-noir large", "Signature inversée"]].map(([c, t]) => (
-        <li class={c}><span class="decl-sig"><svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg><span><span class="sig-nom">HIBA HEDIL</span><span class="sig-sous">Portfolio</span></span></span><span class="mono">{t}</span></li>
+        <li class={c}><span class="decl-sig"><svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg><span><span class="sig-nom">Hedil HIBA</span><span class="sig-sous">Portfolio</span></span></span><span class="mono">{t}</span></li>
       ))}
     </ul>
   </section>
@@ -204,7 +221,7 @@ const interdits = [
   </section>
 
   <section class="cadre bloc source">
-    <p class="texte-2">Source : « H² — Charte graphique », document de 16 pages conçu par HIBA Hedil. Les cotes sont celles de la charte ; le dessin affiché ici est le fichier vectoriel du site.</p>
+    <p class="texte-2">Source : « H² — Charte graphique », document de 16 pages conçu par Hedil HIBA. Les cotes sont celles de la charte ; le dessin affiché ici est le fichier vectoriel du site.</p>
     <p><a class="lien-fleche" href="/laboratoire/graphisme/">Les autres créations graphiques</a></p>
   </section>
 </Base>
@@ -230,6 +247,25 @@ const interdits = [
 <style>
   .ch-formule { font-family: var(--f-display); font-size: var(--t-xl); color: var(--texte); margin-top: 0.75rem; }
   .ch-formule span { color: var(--texte-2); }
+
+  .synergie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .rencontre { text-align: center; }
+  .rencontre svg { width: min(100%, 24rem); margin-inline: auto; overflow: hidden; }
+  .synergie h2, .equation { font-size: var(--t-xxl); margin-bottom: 1.25rem; }
+  .equation { margin: 1.5rem 0 0; white-space: nowrap; }
+  .synergie em { color: var(--accent-texte); }
+  .devise { font-size: var(--t-l); line-height: 1.2; margin: 1.4rem 0 0; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(html:not([data-mouvement="reduit"])) .rencontre {
+        animation: rencontre linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 75%;
+      }
+    }
+  }
+  @keyframes rencontre { from { opacity: 0.3; transform: translateY(0.65rem); } }
+  @media (max-width: 900px) { .synergie { grid-template-columns: minmax(0, 1fr); } .rencontre svg { max-width: 16rem; } }
 
   .anatomie { background: #F4F1EA; border-bottom: 1px solid var(--encre); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .anat-g { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -260,6 +296,8 @@ const interdits = [
   .anat-choix button[aria-pressed="true"] { background: var(--encre); color: var(--ivoire); }
   .anat-choix button[aria-pressed="true"] .mono { color: var(--vermillon-clair); }
   .anat-fiche { border-top: 1px solid var(--encre); padding-top: 1.25rem; }
+  :global(html:not(.js)) .anat-choix, :global(html:not(.js)) [data-fiche="tout"] { display: none; }
+  :global(html:not(.js)) .anat-fiche[hidden] { display: block; margin-top: 2rem; }
   .anat-n { color: var(--accent-texte); }
   .anat-nom { font-size: var(--t-xl); margin: 0.3rem 0 0.8rem; }
   .anat-m, .table-c { margin: 1.25rem 0 0; }
@@ -296,7 +334,7 @@ const interdits = [
   .annot .mono { color: var(--accent-texte); margin-right: 0.5rem; }
 
   .typo-g { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gouttiere); }
-  .specimen { border-top: 1px solid var(--encre); padding-top: 1rem; }
+  .specimen { border-top: 1px solid var(--encre); padding-top: 1rem; overflow-wrap: anywhere; }
   .specimen .aa { font-size: clamp(4rem, 9vw, 7rem); line-height: 1; margin: 0.5rem 0; }
   .cormorant > p:not(.mono):not(.specimen-n) { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
   .inter > p:not(.mono):not(.specimen-n) { font-family: "Inter Variable", Arial, sans-serif; }

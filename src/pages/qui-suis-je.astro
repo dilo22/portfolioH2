@@ -4,12 +4,13 @@ import PageHead from "../components/PageHead.astro";
 import PortraitMultiple from "../components/PortraitMultiple.astro";
 import T from "../components/T.astro";
 import Draft from "../components/Draft.astro";
-import Media from "../components/Media.astro";
-import { echelle, traits, methode, innovation, forces, chantiers, objectifChantier } from "../data/profil";
+import Ref from "../components/Ref.astro";
+import Balance from "../components/Balance.astro";
+import { ref } from "../data/references";
+import { echelle, traits, methode, innovation, forces, chantiers } from "../data/profil";
 ---
-<Base title="H¹ — Qui suis-je ?" description="Personnalité, parcours, valeurs, manière de penser et axes de progression de HIBA Hedil, étudiant en Information-Communication à Ingémédia.">
+<Base title="H¹ — Qui suis-je ?" description="Personnalité, parcours, valeurs, manière de penser et axes de progression de Hedil HIBA, étudiant en Information-Communication à Ingémédia.">
   <PageHead k="1" label="Qui suis-je ?" titre="Exigeant, drôle,<br /><em>en chantier</em>">
-    <p>Une présentation qui n'est pas une biographie : ce que je suis, comment je pense, et ce que je n'ai pas encore réglé.</p>
   </PageHead>
 
   <!-- Ouverture -->
@@ -17,7 +18,7 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
     <div class="cadre grille">
       <div class="ouv-citation">
         <p class="display">Sept rôles, <em>un seul profil</em></p>
-        <p class="ouv-sous">Scout, animateur, comédien, bénévole, informaticien, communicant, chef de projet : ils se superposent dans la même silhouette, celle du logo. Choisissez-en un pour le faire ressortir.</p>
+        <p class="ouv-sous">Choisissez un rôle pour le faire ressortir.</p>
       </div>
       <div class="ouv-portrait">
         <PortraitMultiple />
@@ -30,20 +31,24 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
     <div class="cadre echelle-g">
       <div class="echelle-tete">
         <h2 id="echelle-titre" class="display">L'échelle</h2>
-        <p>Un barreau par année. On la lit comme on la monte : de bas en haut.</p>
-        <p class="mono echelle-sens" aria-hidden="true">↑ On monte</p>
+        <p class="mono echelle-sens">2000 ↓ 2026</p>
       </div>
-      <ol class="echelle" aria-label="Parcours, de 2000 à aujourd'hui">
-        {echelle.map((b) => (
-          <li class:list={["barreau", { cle: b.cle, futur: b.futur }]}>
-            <p class="b-annee display">{b.annee}</p>
-            <div class="b-corps">
-              <p class="b-titre display">{b.titre}</p>
-              {b.lignes.map((l) => <p class="b-ligne"><T v={l} /></p>)}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div>
+        <ol class="echelle" aria-label="Parcours de 2000 à 2026">
+          {echelle.map(({ annee, evenement }) => (
+            <li class:list={["barreau", { cle: evenement?.cle, graduation: !evenement }]}>
+              <time class="b-annee display" datetime={annee}>{annee}</time>
+              {evenement && (
+                <div class="b-corps">
+                  <h3 class="b-titre display">{evenement.titre}</h3>
+                  {evenement.lignes.map((l) => <p class="b-ligne"><T v={l} /></p>)}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+        <a class="lien-fleche candidature" href="/la-suite/#horizons-titre">Ma candidature au master CIMPN</a>
+      </div>
     </div>
   </section>
 
@@ -53,11 +58,11 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
       <h2 id="traits-titre" class="display traits-titre">Ce qu'on remarque<br /><em>en premier</em></h2>
       <div class="traits-liste">
         {traits.map((t, i) => (
-          <article class="trait-item" data-reveal>
+          <article class:list={["trait-item", { humour: t.note }]} data-reveal>
             <p class="mono texte-2">0{i + 1}</p>
             <h3 class="display">{t.titre}</h3>
             <p>{t.texte}</p>
-            {t.preuve && <p class="trait-preuve">{t.preuve}</p>}
+            {t.note && <p class="annotation">{t.note}</p>}
           </article>
         ))}
       </div>
@@ -91,8 +96,8 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
       <div class="vision-col">
         <h2 class="mono">Le collectif</h2>
         <p>
-          Mes rôles de guide scout et de responsable de groupes étudiants m'amènent à organiser l'action collective.
-          J'aime me sentir utile et contribuer concrètement à ce que l'on construit ensemble — dans une association, au travail ou dans un projet universitaire.
+          Quand j’organise un camp, je dois savoir qui vient, ce qu’on va faire et ce qu’il faut emporter.
+          C’est aussi ce que j’aime dans un projet d’équipe, savoir qui fait quoi et comment je peux aider.
         </p>
         <h2 class="mono forces-t">Mes forces</h2>
         <ul class="forces">{forces.map((f) => <li>{f}</li>)}</ul>
@@ -100,19 +105,40 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
     </div>
   </section>
 
-  <!-- Chantiers : en bref -->
-  <section id="chantiers" class="chantiers section-s" aria-labelledby="chantiers-titre">
-    <div class="cadre">
-      <div class="chantier-bandeau" aria-hidden="true"><span>Chantier en cours</span><span>Chantier en cours</span><span>Chantier en cours</span><span>Chantier en cours</span></div>
-      <div class="grille chantiers-g">
-        <h2 id="chantiers-titre" class="display chantiers-t">Ce que je travaille</h2>
-        <ol class="chantiers-liste">
-          {chantiers.map((c, i) => (
-            <li><span class="mono">{String(i + 1).padStart(2, "0")}</span> <span class="display">{c.titre}</span><span class="ch-court">{c.court}</span></li>
-          ))}
-        </ol>
-        <p class="chantiers-objectif display">{objectifChantier}</p>
-      </div>
+  <section id="chantiers" class="chantiers inverse section-s" aria-labelledby="chantiers-titre">
+    <div class="cadre grille chantiers-g">
+      <h2 id="chantiers-titre" class="display chantiers-t">Chantiers<br /><em>en cours</em></h2>
+      <ol class="chantiers-liste">
+        {chantiers.map((c, i) => (
+          <li id={c.reference ? "choisir-mes-combats" : undefined}>
+            <details open={!!c.reference}>
+              <summary>
+                <span class="mono ch-num">{String(i + 1).padStart(2, "0")}</span>
+                <span class="display">{c.titre}</span>
+                <span class="ch-court">{c.court}</span>
+              </summary>
+              <div class="ch-texte">
+                <h3 class="mono">Mon constat</h3>
+                <p>{c.constat}</p>
+                {c.reference && (
+                  <>
+                    <p>{c.decouverte}<Ref id={c.reference} />. {c.recul}</p>
+                    <figure class="principe">
+                      <Balance />
+                      <figcaption>{ref(c.reference).explication}</figcaption>
+                    </figure>
+                  </>
+                )}
+                <h3 class="mono">Ce que j'essaie de changer</h3>
+                <p>{c.methode}</p>
+                {c.questions && <ul class="questions">{c.questions.map((q) => <li>{q}</li>)}</ul>}
+                {c.bilan && <p>{c.bilan}</p>}
+                {c.note && <p class="annotation">{c.note} <span>— Hedil</span></p>}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </Base>
@@ -123,6 +149,7 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
   .ouv-citation .display { font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); line-height: 1.1; margin-bottom: 1rem; }
   .ouv-citation em { color: var(--accent-texte); }
   .ouv-sous { color: var(--texte-2); max-width: 40ch; }
+  :global(html:not(.js)) .ouv-sous { display: none; }
   .ouv-portrait { grid-column: 8 / span 5; }
 
   .echelle-s { padding-block: clamp(3rem, 7vw, 6rem); }
@@ -131,30 +158,38 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
   .echelle-tete h2 { font-size: var(--t-xxl); margin-bottom: 1rem; }
   .echelle-tete p { color: var(--texte-2); max-width: 30ch; }
   .echelle-sens { color: var(--vermillon-clair) !important; margin-top: 1.5rem; }
-  /* Deux montants, des barreaux : la liste est dans l'ordre chronologique, affichée de bas en haut. */
-  .echelle { list-style: none; margin: 0; padding: 0 0 0 0; display: flex; flex-direction: column-reverse; position: relative; }
+  .echelle { list-style: none; position: relative; }
   .echelle::before, .echelle::after { content: ""; position: absolute; top: -2rem; bottom: -1rem; width: 6px; background: var(--ivoire); }
   .echelle::before { left: 5.5rem; } .echelle::after { left: 10.5rem; }
   .barreau { display: grid; grid-template-columns: 5rem 1fr; gap: 0 6.5rem; padding: 1.4rem 0; position: relative; }
   .barreau::before { content: ""; position: absolute; left: 5.5rem; width: 5.4rem; top: 2.1rem; height: 6px; background: var(--ivoire); }
-  .b-annee { font-size: var(--t-l); text-align: right; padding-top: 0.6rem; color: var(--vermillon-clair); }
+  .b-annee { font-size: var(--t-l); text-align: right; padding-top: 0.15rem; color: var(--vermillon-clair); }
   .b-corps { padding-top: 0.35rem; }
   .b-titre { font-size: var(--t-xl); line-height: 1.05; margin-bottom: 0.4rem; }
   .b-ligne { margin: 0 0 0.3rem; color: #CFCBC0; max-width: 52ch; }
   .barreau.cle .b-titre { font-style: italic; }
   .barreau.cle::before { background: var(--vermillon); }
-  .barreau.futur::before { background: transparent; border-top: 2px dashed var(--ivoire); height: 0; }
-  .barreau.futur .b-annee { color: var(--ivoire); }
+  .barreau.graduation { padding: 0.32rem 0; align-items: center; }
+  .barreau.graduation::before { top: 50%; height: 1px; opacity: 0.55; }
+  .graduation .b-annee { font: 400 var(--t-xs)/1.4 var(--f-mono); color: var(--texte-2); padding: 0; }
+  .candidature { margin-top: 3rem; color: var(--vermillon-clair); }
 
   .traits-titre { grid-column: 1 / span 4; font-size: var(--t-xl); align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
   .traits-liste { grid-column: 6 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem var(--gouttiere); }
   .trait-item h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; font-style: italic; }
-  .trait-preuve { font-family: var(--f-mono); font-size: var(--t-s); color: var(--accent-texte); border-left: 2px solid var(--vermillon); padding-left: 0.75rem; }
+  .humour { grid-column: 1 / -1; max-width: 62ch; }
+  .annotation {
+    font: italic 420 var(--t-l)/1.25 var(--f-display); color: var(--accent-texte);
+    width: fit-content; margin: 1rem 0 0.75rem auto; transform: rotate(-2deg);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  }
+  .annotation span { white-space: nowrap; font-size: 0.75em; }
 
   .methode { border-block: 1px solid var(--encre); background: var(--papier); }
   .verbes { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); margin-top: 2rem; }
   .verbes li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 1rem; }
   .verbe { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem); line-height: 1; }
+  .verbe { overflow-wrap: anywhere; }
   .verbe-op { color: var(--vermillon-texte); font-size: 2rem; font-weight: 400; }
   .verbe-texte { grid-column: 1 / -1; font-size: var(--t-s); color: var(--texte-2); max-width: 30ch; }
   .verbes li:last-child .verbe { font-style: italic; color: var(--accent-texte); }
@@ -168,21 +203,27 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
   .forces { list-style: none; border-top: 1px solid var(--filet); }
   .forces li { padding: 0.6rem 0; border-bottom: 1px solid var(--filet); }
 
-  .chantiers { background: var(--encre); color: var(--ivoire); --texte-2: #a8a398; --filet: #3a3936; --accent-texte: var(--vermillon-clair); overflow: hidden; }
-  .chantier-bandeau {
-    display: flex; gap: 2rem; white-space: nowrap; margin: -1rem calc(-1 * var(--marge)) 3rem; padding: 0.6rem 0;
-    background: repeating-linear-gradient(-45deg, var(--vermillon) 0 14px, var(--encre) 14px 28px);
-    font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em;
-  }
-  .chantier-bandeau span { background: var(--encre); padding: 0.2rem 0.6rem; }
+  .chantiers { border-top: 0.7rem solid transparent; border-image: repeating-linear-gradient(-45deg, var(--vermillon) 0 14px, var(--encre) 14px 28px) 12; }
   .chantiers-g { row-gap: 2rem; align-items: start; }
-  .chantiers-t { grid-column: 1 / span 4; font-size: var(--t-xxl); }
-  .chantiers-liste { grid-column: 6 / span 7; list-style: none; display: grid; gap: 1.25rem; padding: 0; margin: 0; }
-  .chantiers-liste li { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.5rem; border-top: 1px solid var(--filet); padding-top: 1rem; }
-  .chantiers-liste .mono { color: var(--vermillon-clair); padding-top: 0.5rem; }
-  .chantiers-liste .display { font-size: var(--t-l); }
-  .ch-court { grid-column: 2; color: var(--texte-2); }
-  .chantiers-objectif { grid-column: 1 / -1; font-size: var(--t-xl); font-style: italic; text-align: center; padding-top: 2rem; border-top: 1px solid var(--filet); color: var(--vermillon-clair); }
+  .chantiers-t { grid-column: 1 / span 5; font-size: var(--t-xxl); position: sticky; top: calc(var(--header-h) + 2rem); }
+  .chantiers-liste { grid-column: 6 / span 7; list-style: none; }
+  .chantiers-liste summary {
+    cursor: pointer; display: grid; grid-template-columns: 2rem 1fr 1.25rem;
+    column-gap: 0.5rem; border-top: 1px solid var(--filet); padding: 1.2rem 0;
+  }
+  .chantiers-liste summary::-webkit-details-marker { display: none; }
+  .chantiers-liste summary::after { content: "+"; color: var(--accent-texte); grid-area: 1 / 3; }
+  .chantiers-liste details[open] summary::after { content: "−"; }
+  .chantiers-liste .mono { color: var(--accent-texte); }
+  .chantiers-liste .display { font-size: var(--t-l); line-height: 1.15; }
+  .ch-court { grid-column: 2; color: var(--texte-2); margin-top: 0.35rem; }
+  .ch-texte { padding: 0 0 1.5rem 2.5rem; }
+  .ch-texte h3 { margin: 0.75rem 0; }
+  .principe { margin-block: 1.5rem; padding-block: 1.25rem; border-block: 1px solid var(--filet); }
+  .principe figcaption { color: #cfcbc0; font-size: var(--t-s); }
+  .questions { margin: 0 0 1.25rem 1.25rem; }
+  .questions li::marker { color: var(--vermillon-clair); }
+  @media (max-width: 560px) { .ch-texte { padding-left: 0; } }
 
   @media (max-width: 900px) {
     .ouv-citation, .traits-titre, .traits-liste, .vision-col:first-child, .vision-col:last-child, .chantiers-t, .chantiers-liste { grid-column: 1 / -1; }
@@ -193,8 +234,8 @@ import { echelle, traits, methode, innovation, forces, chantiers, objectifChanti
     .barreau::before { left: 3.6rem; width: 3.1rem; }
     .b-annee { font-size: var(--t-m, 1rem); }
     .ouv-portrait { grid-column: 1 / -1; }
-    .traits-titre { position: static; }
+    .traits-titre, .chantiers-t { position: static; }
     .verbes { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
   }
-  @media (max-width: 560px) { .traits-liste { grid-template-columns: 1fr; } .verbes { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .traits-liste { grid-template-columns: 1fr; gap: 1.5rem; } .verbes { grid-template-columns: 1fr; } }
 </style>

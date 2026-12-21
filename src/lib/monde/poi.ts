@@ -61,8 +61,8 @@ const lisser = (pts: Pt[], n = 2): Pt[] => {
 };
 const sol: Pt[] = [
   ST.depart, [44, SOL + 0.6], [64, SOL + 0.8], ST.tente, [90, SOL + 0.6], ST.feu, [118, SOL + 0.6], ST.salut, [180, SOL + 1],
-  [206, SOL + 0.5], ST.table, [270, SOL + 3], [330, SOL + 5], [400, SOL + 5], [470, SOL + 4], [492, SOL + 0.4],
-  [500, PLATEAU], ST.chapiteau, [551.5, PLATEAU], ST.micro, [595, PLATEAU], ST.chaise, ST.echelle,
+  [206, SOL + 0.5], [212, SOL], ST.table, [270, SOL + 3], [330, SOL + 5], [400, SOL + 5], [470, SOL + 4], [492, SOL + 0.4],
+  [500, PLATEAU], [515.6, PLATEAU], ST.chapiteau, [551.5, PLATEAU], [561.8, PLATEAU], ST.micro, [595, PLATEAU], ST.chaise, ST.echelle,
 ];
 const pont: Pt[] = axeTraverse
   .filter(([x]) => x > ST.echelle[0] + 2)
@@ -109,18 +109,22 @@ function cadre(x: number, y: number, w: number, cote: "g" | "d" = "g", wm = w * 
   return { d: { c: [x + dx, y], w }, m: { c: [x, y], w: wm, h: hm } };
 }
 
-const vue = { d: { c: [540, 612] as [number, number], w: 1560 }, m: { c: [600, 620] as [number, number], w: 820, h: 780 } };
-const fin = { d: { c: [470, 590] as [number, number], w: 1500 }, m: { c: [658, 600] as [number, number], w: 860, h: 780 } };
+const vue = { d: { c: [540, 612] as [number, number], w: 1560 }, m: { c: [642, 620] as [number, number], w: 880, h: 800 } };
+// La caméra finale est ajustée au dessin et à la place disponible au redimensionnement.
+const fin = { d: { c: [658, 600] as Pt, w: 1500 }, m: { c: [658, 600] as Pt, w: 864, h: 800 } };
 
 const foyerFeu: Pt = [ST.feu[0], SOL - 3];
 const camp = cadre(84, 931, 124, "g", 74), campNuit = cadre(92, 932, 104, "g", 62), porte = cadre(129, 933, 46, "g", 34);
-const table = cadre(227, 933, 56, "g", 38);
-const chapiteau = cadre(530, 932, 62, "g", 46), micro = cadre(567, 933, 38, "g", 27);
+const table = cadre(225, 933, 64, "g", 42, 33);
+const chapiteau = cadre(526, 931, 74, "g", 50, 32);
+const micro = cadre(567, 933, 44, "g", 28, 23);
+chapiteau.d.h = 32;
+micro.d.h = 23;
 const scene = cadre(568, 866, 440, "d", 300, 190), echelle = cadre(612, 800, 300, "d", 220, 260);
 const pontV = cadre(572, 706, 440, "g", 270, 230), visages = cadre(590, 530, 480, "g", 330, 280);
 const servante: Pt = [588.5, PLATEAU - 5];
 // Le voyageur s'arrête juste avant chaque étape, pour ne jamais cacher ce qu'il regarde.
-const halte = { camp: avance([44, SOL]), feu: avance([90, SOL]), table: avance([206, SOL]), chapiteau: avance([500, PLATEAU]), micro: avance([551.5, PLATEAU]), scene: avance([595, PLATEAU]) };
+export const halte = { camp: avance([44, SOL]), feu: avance([90, SOL]), table: avance([212, SOL]), chapiteau: avance([515.6, PLATEAU]), micro: avance([561.8, PLATEAU]), scene: avance([595, PLATEAU]) };
 
 export const cameras: Record<string, Cle[]> = {
   paysage: [
@@ -162,10 +166,10 @@ export const cameras: Record<string, Cle[]> = {
     { at: 0.65, ...visages, p: pSur(760), com: 1 },
   ],
   revelation: [
-    { at: 0, d: { c: [600, 600], w: 1100 }, m: { c: [640, 620], w: 700, h: 720 }, p: pSur(840), rev: 0 },
-    { at: 0.32, ...fin, p: 1, rev: 0.75, ann: 1 },
+    { at: 0, ...fin, p: pSur(840), rev: 0 },
+    { at: 0.3, ...fin, p: 1, rev: 1, ann: 1 },
     { at: 0.55, ...fin, p: 1, rev: 1, ann: 1 },
-    { at: 0.85, ...fin, p: 1, rev: 1, ann: 0 },
+    { at: 0.88, ...fin, p: 1, rev: 1, ann: 0 },
     { at: 1, ...fin, p: 1, rev: 1, ann: 0 },
   ],
 };

@@ -10,7 +10,7 @@ const items = (pieces: (string | { src: string; titre: string })[], alt: string)
   pieces.map((x, i) => (typeof x === "string" ? { src: x, alt: `${alt} ${String(i + 1).padStart(2, "0")}` } : { src: x.src, alt: `${alt} — ${x.titre}`, titre: x.titre }));
 const cols = { carre: 4, portrait: 4, paysage: 3 } as const;
 ---
-<Base title="H² — Le laboratoire : création graphique" description="Logos, affiches, cartes de visite et carnet de voyage illustré, conçus par HIBA Hedil.">
+<Base title="H² — Le laboratoire : création graphique" description="Logos, affiches, cartes de visite et carnet de voyage illustré, conçus par Hedil HIBA.">
   <PageHead k="2" label="La chambre noire" titre="Ce que je<br /><em>dessine</em>" inverse>
     <p>Logos, affiches, cartes de visite et un carnet de voyage. Les tirages se révèlent quand ils arrivent sous vos yeux ; cliquez sur une pièce pour l'agrandir.</p>
   </PageHead>
@@ -73,6 +73,10 @@ const cols = { carre: 4, portrait: 4, paysage: 3 } as const;
   .chambre-t { font-size: var(--t-xxl); line-height: 1.02; }
   .chambre-in :global(.chambre-logo) { width: 100%; height: auto; --c-logo: #fff; }
   .chambre-in:hover .chambre-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  @media (max-width: 600px) {
+    .chambre-in { grid-template-columns: 1fr; }
+    .chambre-in :global(.chambre-logo) { width: 7rem; }
+  }
   :global(.revelateur .gs img) { filter: invert(1) sepia(0.6) saturate(0.4) brightness(0.55) contrast(0.7); transition: filter 2.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   :global(.revelateur .gs .revele img) { filter: none; }
   .ancres { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-block: 1.5rem; }

@@ -4,7 +4,7 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 ## Prioritaire
 
-- [ ] **CV en PDF** → `public/cv/`, puis `contact.cv` dans `site.ts`
+- [x] **CV en PDF** dans `public/cv/`, relié à `contact.cv` et vérifié au téléchargement
 - [ ] **URL LinkedIn**
 - [x] Confirmer que la personne sur les 12 premières photos publiées est bien moi
 - [ ] **Confirmer que c'est bien moi** sur `scout-foulard-trio.jpg` (personne du milieu) et `scout-chant-plage.jpg`
@@ -20,7 +20,7 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 - [ ] Scoutisme : une situation difficile précise vécue comme guide
 - [ ] Animation : un exemple concret de public ou de situation difficile
-- [x] Poésie : 21 mars 2018, meilleure poésie de ma ville, compétition scolaire
+- [x] Poésie : 21 mars 2018, premier prix d'un concours d'écriture poétique en milieu scolaire
 - [ ] Poésie : la photo au trophée (bibliothèque régionale de Bizerte) est-elle celle du 21 mars 2018 ?
 - [ ] Théâtre : texte du monologue ou captation (avec sous-titres) ; comment je prépare un rôle
 - [ ] Trésorerie : année du campement ; contrainte budgétaire (si publiable)
@@ -36,4 +36,5 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 ## Autorisations
 
+- [ ] Vérifier les accords de diffusion de la photo de groupe `scout-rassemblement.jpg` avant mise en ligne. La photo figure dans le build local.
 - [ ] Autorisations écrites pour toute photo montrant des tiers (voir `06-assets-et-prompts.md`)

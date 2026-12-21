@@ -3,11 +3,12 @@ import Base from "../layouts/Base.astro";
 import Monde from "../components/monde/Monde.astro";
 import Ref from "../components/Ref.astro";
 import Slogan from "../components/Slogan.astro";
-import { site } from "../data/site";
+import { site, puissances } from "../data/site";
 import { chapitres } from "../data/chapitres";
 import { devProjets } from "../data/dev";
 import { construireGraphe, dijkstra } from "../lib/graphe";
-import { cameras, sentier, ST, pontY } from "../lib/monde/poi";
+import { cameras, halte, sentier, ST, pontY } from "../lib/monde/poi";
+import { LOGO_BOX } from "../lib/logo";
 import { SALUT_VIEWBOX } from "../lib/monde/salut";
 
 /* Le graphe sous le pont : onze projets réels, reliés par leurs vrais points communs. */
@@ -37,12 +38,12 @@ const cibleDefaut = "airfind-gestion-des-objets-trouves";
 const cheminDefaut = dijkstra(graphe, source, cibleDefaut);
 const arrondi = (pts: [number, number][]) => pts.map(([x, y]) => [+x.toFixed(2), +y.toFixed(2)]);
 const donnees = {
-  cameras, graphe, source, labels,
+  cameras, halte, graphe, source, labels, logo: LOGO_BOX,
   sentier: arrondi(sentier), feu: ST.feu, bouches: ST.bouche,
   pente: +((pontY(760) - pontY(700)) / 60).toFixed(4),
 };
 ---
-<Base classe="accueil" description="H² — HIBA Hedil. Un sentier à suivre, dans l'ordre : scoutisme, engagement associatif, animation, poésie, théâtre, informatique, communication. H² ≠ H + H : je ne suis pas la somme de mes expériences, je suis le produit de leurs rencontres.">
+<Base classe="accueil" description={site.description}>
   <Monde graphe={graphe} labels={labels} source={source} chemin={cheminDefaut?.ordre ?? []} />
   <script type="application/json" id="donnees-monde" set:html={JSON.stringify(donnees)} />
 
@@ -56,14 +57,12 @@ const donnees = {
       <div class="porte">
         <div class="ouverture">
           <p class="mono kicker">H² — portfolio</p>
-          <h1 id="t-paysage" class="display nom">HIBA Hedil</h1>
+          <h1 id="t-paysage" class="display nom">{site.author}</h1>
           <Slogan class="devise" />
-          <p class="chapo">Tout mon parcours tient dans ce paysage. Un sentier relie les étapes, dans l'ordre où je les ai vécues. Suivez-le.</p>
           <div class="acces">
             <a class="bouton plein" href="#scoutisme">Suivre le sentier</a>
             <a class="bouton" href="/essentiel/">L'essentiel en 60 s</a>
           </div>
-          <p class="indice mono">Départ — tout à gauche, une tente au bord de la forêt</p>
         </div>
       </div>
     </section>
@@ -74,24 +73,22 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">2008 · Scoutisme</p>
           <h2 id="t-1" class="display">Faire des liens</h2>
-          <p class="fort">Entré enfant. Guide en 2017.</p>
-          <p>Le sentier commence par un nœud plat : deux brins égaux, qui ne tiennent que si chacun passe au bon endroit.<Ref id="noeud-plat" /></p>
+          <p class="fort">Neuf ans après mon entrée chez les scouts, je suis devenu guide en 2017.</p>
           <div class="objets" role="group" aria-label="Éclairer un objet du camp">
             <button type="button" data-objet-btn data-objet="feu" aria-pressed="true">Le feu</button>
             <button type="button" data-objet-btn data-objet="boussole" aria-pressed="false">La boussole</button>
             <button type="button" data-objet-btn data-objet="carnet-camp" aria-pressed="false">La tente</button>
             <button type="button" data-objet-btn data-objet="noeud" aria-pressed="false">Le nœud</button>
           </div>
-          <p data-objet-panneau="feu">Encadrer un groupe.</p>
-          <p data-objet-panneau="boussole" hidden>Savoir où l'on va.</p>
-          <p data-objet-panneau="carnet-camp" hidden>Monter un camp. Tenir ses comptes.</p>
-          <p data-objet-panneau="noeud" hidden>Coordonner, avec peu de moyens.</p>
+          <p data-objet-panneau="feu">Comme guide, j’encadrais les jeunes pendant les activités.</p>
+          <p data-objet-panneau="boussole" hidden>Avant le départ, je vérifiais les autorisations et les assurances.</p>
+          <p data-objet-panneau="carnet-camp" hidden>Pour un camp, j’ai aussi tenu la trésorerie.</p>
+          <p data-objet-panneau="noeud" hidden>Deux brins de même diamètre, un nœud plat.<Ref id="noeud-plat" /></p>
           <figure class="salut-fig">
             <svg viewBox={SALUT_VIEWBOX} role="img" aria-label="Dessin d'une main faisant le salut scout"><use href="#salut-main" /></svg>
-            <figcaption>Trois doigts levés, trois devoirs. Le reste du geste a aussi un sens.<Ref id="salut" /></figcaption>
+            <figcaption>Trois doigts levés pour mes devoirs envers Dieu, moi-même et les autres.<Ref id="salut" /></figcaption>
           </figure>
           <a class="lien-fleche" href="/origines/#foulard">La fiche du foulard</a>
-          <p class="indice mono">Suite — au matin, une table</p>
         </article>
       </div>
     </section>
@@ -102,17 +99,16 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">Engagement associatif</p>
           <h2 id="t-2" class="display">De l'autre côté de la table</h2>
-          <p class="fort">Venu pour recevoir. Resté pour coordonner.<Ref id="mauss" /></p>
+          <p class="fort">J’ai connu la distribution de repas des deux côtés de la table.<Ref id="mauss" /></p>
           <div class="objets" role="group" aria-label="Les trois temps du don">
             <button type="button" data-geste="donner" aria-pressed="false">Donner</button>
             <button type="button" data-geste="recevoir" aria-pressed="true">Recevoir</button>
             <button type="button" data-geste="rendre" aria-pressed="false">Rendre</button>
           </div>
-          <p data-geste-panneau="recevoir">D'abord bénéficiaire d'une distribution de repas.</p>
-          <p data-geste-panneau="donner" hidden>Depuis 2023, coordinateur des groupes étudiants de La Garde et de Toulon.</p>
+          <p data-geste-panneau="recevoir">Au début, je venais chercher un repas.</p>
+          <p data-geste-panneau="donner" hidden>Depuis 2023, je suis coordinateur des groupes étudiants de La Garde et de Toulon.</p>
           <p data-geste-panneau="rendre" hidden>Une règle gardée : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».</p>
           <a class="lien-fleche" href="/origines/#carton">La fiche du carton</a>
-          <p class="indice mono">Suite — un chapiteau</p>
         </article>
       </div>
     </section>
@@ -123,11 +119,10 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">2018 · Animation</p>
           <h2 id="t-3" class="display">Le premier métier</h2>
-          <p class="fort">18 ans. Un nez rouge. Mes propres contrats.</p>
-          <p>Jardins d'enfants, anniversaires à domicile, un espace familial. Puis le BAFA, en 2022.</p>
+          <p class="fort">À 18 ans, je signais mes premiers contrats d’animateur.</p>
+          <p>J’animais des anniversaires à domicile et je travaillais dans des jardins d’enfants et à l’espace familial ZIZOU. En 2022, j’ai suivi la formation générale du BAFA.</p>
           <p class="citation-src">« À l'aise face à un groupe. » <span>— organisme de formation BAFA</span></p>
           <a class="lien-fleche" href="/origines/#nez-rouge">La fiche du nez rouge</a>
-          <p class="indice mono">Suite — un micro</p>
         </article>
       </div>
     </section>
@@ -138,10 +133,9 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">2018 · Poésie</p>
           <h2 id="t-4" class="display">À voix haute</h2>
-          <p class="tampon-mini"><span class="mono">21 mars 2018</span> Meilleure poésie de ma ville, compétition scolaire</p>
-          <p>Sur le pupitre : un livre ouvert, une rosette.</p>
+          <p class="tampon-mini"><span class="mono">21 mars 2018</span> Premier prix d'un concours d'écriture poétique en milieu scolaire</p>
+          <p>Au lycée, j’ai rejoint un club de littérature un peu par hasard. J’écrivais et je disais mes textes en public.</p>
           <a class="lien-fleche" href="/origines/#microphone">La fiche du microphone</a>
-          <p class="indice mono">Suite — le même plateau, lumières éteintes</p>
         </article>
       </div>
     </section>
@@ -152,12 +146,11 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">Théâtre</p>
           <h2 id="t-5" class="display">De l'autre côté du décor</h2>
-          <p class="didascalie">Les plans du paysage se décrochent : ils étaient suspendus.<Ref id="cour-jardin" /></p>
+          <p class="didascalie">De la maison de jeunesse au club de la fac, côté cour ou côté jardin.<Ref id="cour-jardin" /></p>
           <button class="bouton" type="button" data-coulisses aria-pressed="false"><span data-libelle>Passer en coulisses</span></button>
           <div data-face="scene"><p class="citation">« Le théâtre n'est pas ma passion. C'est mon oxygène. »</p></div>
           <div data-face="coulisses" hidden><p class="citation">« Le trac ? Mon meilleur ami ! »<Ref id="goffman" /></p></div>
-          <p class="marge">Une échelle monte jusqu'au pont. Le mot que tout le monde attend ici ne se prononce pas<Ref id="corde" />.</p>
-          <p class="indice mono">Suite — montez</p>
+          <p class="marge">Sur un plateau, même pour l’échelle, je dis « guinde »<Ref id="corde" />.</p>
         </article>
       </div>
     </section>
@@ -168,8 +161,8 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">2020 → 2026 · Informatique</p>
           <h2 id="t-6" class="display">Le plus court chemin</h2>
-          <p class="fort">Six ans de licence. Les plus durs. Pas lâché.</p>
-          <p>Sous le pont pendent onze de mes programmes, reliés par leurs technologies communes.<Ref id="dijkstra" /></p>
+          <p class="fort">Ma licence d’informatique m’a pris six ans. Je l’ai obtenue en 2026.</p>
+          <p>Quelles technologies mes projets ont-ils en commun ? Choisissez une destination pour calculer le chemin.<Ref id="dijkstra" /></p>
           <fieldset class="destinations">
             <legend>Depuis <em>Plus court chemin</em>, aller vers</legend>
             {choix.slice(1).map(([id, label]) => (
@@ -181,7 +174,6 @@ const donnees = {
           </p>
           <p class="marge">Tout a commencé par un problème de ponts<Ref id="euler" />. Et l'information se mesure en H<Ref id="shannon" />.</p>
           <a class="lien-fleche" href="/laboratoire/">Le laboratoire</a>
-          <p class="indice mono">Suite — deux visages se font face</p>
         </article>
       </div>
     </section>
@@ -192,7 +184,7 @@ const donnees = {
         <article class="panneau">
           <p class="mono planche">2026 · Information-communication</p>
           <h2 id="t-7" class="display">Entre les lignes</h2>
-          <p>L3 à Ingémédia, Université de Toulon. Éloignez les deux visages.<Ref id="hall" /></p>
+          <p>En L3 à Ingémédia, à Toulon, j’ai découvert la proxémie. À quelle distance commence une conversation en public ?<Ref id="hall" /></p>
           <label class="curseur">
             <span class="mono">Distance entre les deux personnes</span>
             <input type="range" min="15" max="600" step="5" value="80" data-distance />
@@ -209,7 +201,6 @@ const donnees = {
             <div data-zone="publique" hidden><p>La scène. On ne peut pas ne pas communiquer.<Ref id="palo-alto" /></p></div>
           </div>
           <p class="marge">Le corps parle avant la voix<Ref id="birdwhistell" />.</p>
-          <p class="indice mono">Suite — reculez</p>
         </article>
       </div>
     </section>
@@ -219,16 +210,8 @@ const donnees = {
       <div class="porte">
         <div class="fin">
           <h2 id="t-fin" class="display">{site.final}</h2>
-          <p>Les falaises étaient les jambages du H. Le pont, son fil. Le sentier finissait dans le 2.<Ref id="h2" /></p>
-          <p class="fin-defi">Ce logo cache sept signes. Combien en avez-vous vu ?</p>
-          <ul class="fin-liens">
-            <li><a class="bouton plein" href="/laboratoire/charte/">Les sept signes</a></li>
-            <li><a class="bouton" href="/qui-suis-je/">Le parcours</a></li>
-            <li><a class="bouton" href="/origines/">Les objets</a></li>
-            <li><a class="bouton" href="/la-suite/#contact">Me contacter</a></li>
-          </ul>
-          <a class="lien-fleche" href="/references/">Ce que vous n'avez peut-être pas remarqué</a>
-          <a class="lien-fleche retour" href="#scoutisme">Reprendre le sentier depuis le camp</a>
+          <a class="bouton plein continuer" href={puissances[0].href}>Continuer vers H⁰ <span aria-hidden="true">↗</span></a>
+          <a class="lien-fleche" href="/laboratoire/charte/">Les sept signes du logo</a>
         </div>
       </div>
     </section>
@@ -241,20 +224,22 @@ const donnees = {
 
 <style>
   :global(body.accueil) { background: #E7E3D6; }
-  :global(body.accueil main) { position: relative; }
-  :global(body.accueil .monde) { margin-bottom: -100svh; }
+  /* Les deux couches partagent la hauteur du récit. Le décor s'arrête avant le pied. */
+  :global(body.accueil main) { display: grid; grid-template-columns: minmax(0, 1fr); --barre: var(--header-h); }
+  :global(body.accueil .monde), .recit, .sommaire { grid-area: 1 / 1; }
+  :global(body.accueil .monde) { align-self: start; top: var(--barre); height: calc(100svh - var(--barre)); }
   .recit { position: relative; z-index: 2; }
   /* Longueurs de défilement : juste ce qu'il faut pour que chaque mouvement de caméra se lise */
   .chap { min-height: 190svh; position: relative; }
-  .chap-ouverture { min-height: 130svh; }
-  .chap-court { min-height: 150svh; }
+  .chap-ouverture { min-height: 115svh; }
+  .chap-court { min-height: 135svh; }
   .chap-theatre { min-height: 260svh; }
   .chap-nuit { min-height: 220svh; }
   #communication { min-height: 180svh; }
-  .chap-fin { min-height: 200svh; }
+  .chap-fin { min-height: 180svh; }
   /* la porte est absolue : sa hauteur en % se rapporte à la vraie hauteur du chapitre */
   .porte { position: absolute; top: 0; left: 0; right: 0; height: 84%; box-sizing: border-box; }
-  .chap-ouverture .porte { height: 70%; padding-top: calc(var(--header-h) + 4svh); }
+  .chap-ouverture .porte { position: relative; height: auto; min-height: 80.5svh; padding-block: 4svh 1rem; }
 
   /* Ouverture : le texte se pose dans la zone de calme du ciel */
   .ouverture {
@@ -268,15 +253,12 @@ const donnees = {
   .ouverture :global(.devise) { font-size: var(--t-l); line-height: 1.2; margin-bottom: 1.25rem; }
   .fort { font-family: var(--f-display); font-size: var(--t-l) !important; line-height: 1.2; }
   .tampon-mini { display: inline-grid; gap: 0.15rem; border: 2px solid var(--vermillon-texte); color: var(--vermillon-texte); padding: 0.55rem 0.8rem; transform: rotate(-2deg); font-family: var(--f-display); font-size: var(--t-m, 1.05rem) !important; line-height: 1.2; }
-  .fin-defi { font-family: var(--f-display); font-style: italic; font-size: var(--t-l); }
-  .chapo { color: var(--texte-2); max-width: 46ch; }
-  .acces { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1.25rem; }
-  .indice { color: var(--texte-2); margin: 1.25rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--filet); text-transform: none; letter-spacing: 0; }
+  .acces { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.4rem 0 0; }
 
   /* Panneaux : comme des cartels de planche, posés à côté du sujet */
   .panneau {
     position: sticky; top: calc(var(--header-h) + 1.5rem);
-    width: min(29rem, 92vw); margin-left: var(--marge); padding: 1.5rem 1.6rem 1.25rem;
+    width: min(29rem, 40vw); margin-left: var(--marge); padding: 1.5rem 1.6rem 1.25rem;
     background: #F1EFE6; border: 1px solid #171717; box-shadow: 6px 6px 0 rgba(23, 23, 23, 0.08);
     max-height: calc(100svh - var(--header-h) - 3rem); overflow: auto;
   }
@@ -329,15 +311,24 @@ const donnees = {
   .legende-qui { color: var(--texte-2); text-transform: none; letter-spacing: 0; }
   .lien-fleche { margin-top: 0.75rem; font-size: var(--t-s); }
 
-  .chap-fin .porte { height: 100%; }
-  .fin { position: sticky; top: calc(var(--header-h) + 18svh); width: min(25rem, 36vw); margin-left: var(--marge); padding: 1.4rem 1.5rem; background: #F1EFE6; border-left: 2px solid var(--vermillon); }
-  .fin h2 { font-size: var(--t-xl); margin-bottom: 0.8rem; }
-  .fin p { max-width: 44ch; margin: 0 0 1.25rem; }
-  .fin-liens { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; padding: 0; }
-  .fin .bouton:not(.plein) { background: #F1EFE6; }
+  .chap-fin .porte { height: 100%; padding-bottom: 8svh; }
+  .fin {
+    position: sticky; top: max(calc(var(--barre) + 1rem), 36svh);
+    width: min(25rem, 36vw); margin-left: var(--marge); padding: 1.5rem;
+    background: var(--ivoire); border-left: 2px solid var(--vermillon);
+    display: grid; justify-items: start; gap: 1rem;
+  }
+  .fin h2 { font-size: var(--t-xl); }
+  .fin .lien-fleche { margin-top: 0; }
+  .continuer { text-transform: none; letter-spacing: 0; }
+  .continuer span { transition: transform 0.3s var(--ease); }
+  .continuer:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
 
   /* Sommaire : choisir directement un chapitre */
-  .sommaire { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; }
+  @media (min-width: 761px) and (orientation: landscape) {
+    :global(html:has(body.accueil)) { scroll-padding-bottom: 3.5rem; }
+  }
+  .sommaire { position: sticky; top: calc(100svh - 3rem); align-self: start; justify-self: end; margin: 0 1rem 1rem 0; z-index: 40; }
   .sommaire ol { list-style: none; display: flex; gap: 0.25rem; margin: 0; padding: 0; }
   .sommaire li { position: relative; }
   .sommaire a { display: grid; place-items: center; text-decoration: none; min-width: 32px; min-height: 32px; font-family: var(--f-mono); font-size: var(--t-xs); }
@@ -346,7 +337,7 @@ const donnees = {
   .sommaire a:hover .s-t, .sommaire a:focus-visible .s-t { opacity: 1; transform: none; }
   .sommaire a[aria-current] .s-n { background: #D93824; border-color: #D93824; color: #171717; }
 
-  .retour { display: block; }
+  .chap { scroll-margin-top: 0; }
 
   /* Écrans bas (portables 1366 × 768, paysage) : des panneaux plus compacts, sans défilement interne */
   @media (max-height: 820px) and (min-width: 761px) {
@@ -354,7 +345,6 @@ const donnees = {
     .panneau h2 { font-size: var(--t-l); margin-bottom: 0.6rem; }
     .panneau p { line-height: 1.45; margin-bottom: 0.6rem; }
     .fort { font-size: var(--t-m, 1.1rem) !important; }
-    .indice { margin-top: 0.75rem; padding-top: 0.5rem; }
     .destinations { margin: 0.6rem 0 0.5rem; gap: 0.3rem 0.35rem; }
     .sortie { min-height: 3.6rem; padding: 0.45rem 0.6rem; }
     .salut-fig { margin-top: 0.6rem; padding-top: 0.5rem; }
@@ -362,25 +352,43 @@ const donnees = {
   @media (max-height: 500px) and (orientation: landscape) {
     .panneau, .ouverture { width: min(24rem, 46vw); }
     .ouverture { padding: 1rem 1.1rem; top: calc(var(--header-h) + 0.5rem); }
-    .chap-ouverture .porte { padding-top: calc(var(--header-h) + 0.5rem); }
-    .nom { font-size: 2.2rem; }
+    .chap-ouverture .porte { padding-block: 0.5rem 3rem; }
+    .nom { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .ouverture :global(.devise) { font-size: var(--t-m); margin-bottom: 0.75rem; }
+    .acces { gap: 0.5rem; margin-top: 0; }
+    .acces .bouton { font-size: var(--t-xs); padding-inline: 0.5rem; }
+    .chap-theatre .panneau { max-height: calc(100svh - var(--header-h) - 4rem); }
   }
 
   /* Téléphones et tablettes en portrait : le monde devient un bandeau fixe en haut,
      le texte défile dessous. Aucun panneau ne recouvre plus ce qu'il décrit. */
   @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
-    :global(body.accueil .monde) { top: var(--header-h); height: min(50svh, 100vw); margin-bottom: 0; z-index: 3; border-bottom: 1px solid #171717; }
+    :global(body.accueil main) { --hauteur-scene: min(46svh, 100vw); --fondu: clamp(2rem, 6svh, 4rem); }
+    :global(body.accueil .monde) { height: var(--hauteur-scene); z-index: 3; border-bottom: 1px solid var(--encre); }
+    .recit {
+      grid-area: 2 / 1;
+      --masque: linear-gradient(transparent var(--lisiere, -10rem), #000 calc(var(--lisiere, -10rem) + var(--fondu)));
+      -webkit-mask-image: var(--masque);
+      mask-image: var(--masque);
+    }
+    .chap { scroll-margin-top: calc(var(--hauteur-scene) - 1rem); }
+    .recit :global(:is(a, button, input)) { scroll-margin-top: calc(var(--hauteur-scene) + var(--fondu)); }
     .sommaire { display: none; }
-    .chap, .chap-court, .chap-nuit, .chap-theatre, #communication, .chap-fin { min-height: 0; padding-bottom: 42svh; }
-    .chap-nuit, .chap-theatre { padding-bottom: 70svh; }
-    .chap-ouverture { min-height: 0; padding-bottom: 20svh; }
-    .porte, .chap-ouverture .porte, .chap-fin .porte { position: relative; height: auto; padding: 1.25rem 0 0; display: block; }
+    .chap, .chap-court, .chap-nuit, .chap-theatre, #communication, .chap-fin { min-height: 0; padding-bottom: 26svh; }
+    .chap-nuit, .chap-theatre { padding-bottom: 48svh; }
+    .chap-ouverture { min-height: 0; padding-bottom: 13svh; }
+    .porte, .chap-ouverture .porte, .chap-fin .porte { position: relative; min-height: 0; height: auto; padding: calc(var(--fondu) + 0.75rem) 0 0; display: block; }
     .ouverture, .panneau, .chap-theatre .panneau, .fin { position: relative; top: auto; bottom: auto; margin: 0 auto; width: min(36rem, calc(100% - 1.5rem)); max-height: none; overflow: visible; }
-    .panneau { box-shadow: none; }
+    .panneau { box-shadow: none; padding: 1.25rem; }
+    .chap-fin { padding-bottom: 46svh; }
+    .ouverture { padding: 1.1rem; }
+    .nom { font-size: clamp(2.15rem, 10.5vw, 3.4rem); }
+    .acces { gap: 0.5rem; }
+    .acces .bouton { font-size: var(--t-xs); padding-inline: 0.7rem; }
     .fin { padding: 1rem 1.1rem; }
     .fin h2 { font-size: var(--t-l); }
   }
   /* Sans JavaScript : le paysage reste fixe, tous les textes restent lisibles */
   :global(html:not(.js)) .zones [hidden], :global(html:not(.js)) [data-face][hidden], :global(html:not(.js)) [data-objet-panneau][hidden], :global(html:not(.js)) [data-geste-panneau][hidden] { display: block; }
-  :global(html:not(.js)) .destinations, :global(html:not(.js)) .curseur, :global(html:not(.js)) .objets, :global(html:not(.js)) [data-coulisses] { display: none; }
+  :global(html:not(.js)) .destinations, :global(html:not(.js)) .curseur, :global(html:not(.js)) .hall, :global(html:not(.js)) .objets, :global(html:not(.js)) [data-coulisses] { display: none; }
 </style>

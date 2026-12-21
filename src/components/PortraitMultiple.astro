@@ -28,7 +28,7 @@ const calques = [
     <p class="mono">Portrait multiple — 7 calques</p>
     <ul class="calques">
       {calques.map((c) => (
-        <li><button type="button" data-c={c.id} aria-pressed="false"><span class="nom">{c.nom}</span><span class="fait">{c.fait}</span></button></li>
+        <li><button type="button" data-c={c.id} aria-pressed="false" disabled><span class="nom">{c.nom}</span><span class="fait">{c.fait}</span></button></li>
       ))}
     </ul>
     <p class="note mono">Le profil est celui du logo, pas un visage dessiné. {site.showDrafts && <span class="draft">Portrait photographique à fournir, si vous le souhaitez</span>}</p>
@@ -43,7 +43,10 @@ const calques = [
       fig.querySelectorAll<SVGElement>(".feuille").forEach((f) => f.classList.toggle("devant", f.dataset.c === id));
       fig.classList.toggle("un-calque", !!id);
     };
-    boutons.forEach((b) => b.addEventListener("click", () => choisir(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.c!)));
+    boutons.forEach((b) => {
+      b.disabled = false;
+      b.addEventListener("click", () => choisir(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.c!));
+    });
   }
 </script>
 
@@ -59,7 +62,8 @@ const calques = [
   figcaption > .mono:first-child { color: var(--accent-texte); margin-bottom: 0.75rem; }
   .calques { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--encre); }
   .calques button { display: grid; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--filet); padding: 0.5rem 0; cursor: pointer; color: var(--texte); min-height: 44px; }
-  .calques button:hover .nom, .calques button[aria-pressed="true"] .nom { color: var(--accent-texte); }
+  .calques button:disabled { cursor: auto; opacity: 1; }
+  .calques button:enabled:hover .nom, .calques button[aria-pressed="true"] .nom { color: var(--accent-texte); }
   .nom { font-family: var(--f-display); font-size: var(--t-m); }
   .fait { font-size: var(--t-xs); color: var(--texte-2); }
   .note { margin-top: 0.75rem; font-size: 0.6875rem; text-transform: none; color: var(--texte-2); }

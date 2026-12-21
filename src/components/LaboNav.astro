@@ -27,4 +27,11 @@ const onglets = [
   .labo-nav a .display { font-size: var(--t-l); }
   .labo-nav a:hover { color: var(--texte); }
   .labo-nav a[aria-current="page"] { color: var(--texte); border-bottom-color: var(--vermillon); }
+  :global(html:has(.labo-nav)) { scroll-padding-top: calc(var(--header-h) + 5rem); }
+  @media (max-width: 600px) {
+    .labo-nav-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .labo-nav a { white-space: normal; align-items: center; justify-content: center; text-align: center; text-wrap: balance; padding-block: 0.65rem; }
+    .labo-nav a .display { font-size: clamp(0.9rem, 4vw, 1.1rem); line-height: 1.15; }
+    .labo-nav a .mono { display: none; }
+  }
 </style>

@@ -5,7 +5,8 @@ Source unique : `src/data/references.ts`, rendue sur `/references/`. Chaque réf
 
 | id | Auteur | Concept | Nature | Où |
 |---|---|---|---|---|
-| h2 | HIBA Hedil | H², deux H et deux profils | personnel | partout |
+| brandolini | Alberto Brandolini | [Principe d’asymétrie des idioties](https://x.com/ziobrando/status/289635060758507521), 11 janvier 2013 | reformulation | H¹, Choisir mes combats |
+| h2 | Hedil HIBA | H², deux H et deux profils | personnel | partout |
 | dijkstra | E. W. Dijkstra | plus court chemin | fait | accueil 1, laboratoire |
 | euler | L. Euler | ponts de Königsberg, V − E + F = 2 | fait | accueil 0 et 1 |
 | shannon | C. E. Shannon | entropie H | fait | accueil 1 |
@@ -22,8 +23,8 @@ Source unique : `src/data/references.ts`, rendue sur `/references/`. Chaque réf
 | lambert | J. H. Lambert | loi du cosinus | fait | démo raytracing |
 | van-wijk | van Wijk & Nuij | zoom optimal | fait | caméra de l'accueil |
 | gantt | H. L. Gantt | diagramme de Gantt | fait | accueil 6 |
-| salut | scoutisme | salut scout | personnel | accueil 1, origines (foulard) — significations fournies par HIBA Hedil |
+| salut | scoutisme | salut scout | personnel | accueil 1, origines (foulard) — significations fournies par Hedil HIBA |
 | ecureuil | expression populaire | syndrome de l'écureuil (syllogomanie, DSM-5) | fait | origines, ouverture ; et une mascotte écureuil |
 
-Règle : **aucune citation inventée**. Une seule citation au sens strict (Palo Alto, traduction usuelle signalée). Les phrases de HIBA Hedil viennent de ses propres documents (mini-portfolio de compétences L3).
+Règle : **aucune citation inventée**. Une seule citation au sens strict (Palo Alto, traduction usuelle signalée). Les phrases de Hedil HIBA viennent de ses propres documents (mini-portfolio de compétences L3).
 L'appréciation de l'organisme BAFA citée dans Origines est recopiée de la capture fournie dans le Drive.

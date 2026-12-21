@@ -20,6 +20,7 @@ export type MediaSlot = {
   src?: string;
   alt: string;
   legende?: string;
+  qualite?: number;
   /** à fournir : description de la photo attendue */
   attendu?: string;
   /** personnes identifiables : autorisation obtenue ? */
