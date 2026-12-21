@@ -1,5 +1,5 @@
 /**
- * H³ — Création graphique. Chemins relatifs à src/assets/.
+ * H² (laboratoire) — Création graphique. Chemins relatifs à src/assets/.
  * Pour nommer une pièce, remplacez la chaîne par { src, titre }.
  */
 export type Piece = string | { src: string; titre: string };

@@ -6,10 +6,13 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 - [ ] **CV en PDF** → `public/cv/`, puis `contact.cv` dans `site.ts`
 - [ ] **URL LinkedIn**
-- [x] Confirmer que la personne sur les 12 photos publiées est bien moi
+- [x] Confirmer que la personne sur les 12 premières photos publiées est bien moi
+- [ ] **Confirmer que c'est bien moi** sur `scout-foulard-trio.jpg` (personne du milieu) et `scout-chant-plage.jpg`
+- [ ] « En 2022, j'ai la première session » : j'ai compris la formation générale du BAFA ; corriger si c'était autre chose
 - [ ] Contexte de chaque photo (lieu, date) — notes « À compléter » sous chaque photo
 - [ ] **Portrait photographique** (Qui suis-je) — ou décider de garder le portrait multiple seul
-- [ ] **Salut scout tunisien** : le dessin fourni est affiché sur le poteau du camp ; préciser l'auteur du dessin et ses droits, et faire valider valeurs, devise et signification par le mouvement
+- [x] Significations du salut scout (fournies en décembre 2026)
+- [ ] Salut scout : préciser l'auteur du dessin et ses droits
 - [ ] **Projet ON** : ma part personnelle dans chaque décision (coordination, planning, arbitrages, relation commanditaire), difficultés humaines, ce que j'en retire
 - [ ] **Les trois sites** (La Balise, Site Projet ON, ON gère) : mon rôle exact et les technologies utilisées
 
@@ -17,7 +20,8 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 - [ ] Scoutisme : une situation difficile précise vécue comme guide
 - [ ] Animation : un exemple concret de public ou de situation difficile
-- [ ] Poésie : nom de l'événement, année et intitulé exact du premier prix
+- [x] Poésie : 21 mars 2018, meilleure poésie de ma ville, compétition scolaire
+- [ ] Poésie : la photo au trophée (bibliothèque régionale de Bizerte) est-elle celle du 21 mars 2018 ?
 - [ ] Théâtre : texte du monologue ou captation (avec sous-titres) ; comment je prépare un rôle
 - [ ] Trésorerie : année du campement ; contrainte budgétaire (si publiable)
 - [ ] Distribution de repas : période, missions précises, difficulté rencontrée, actions menées

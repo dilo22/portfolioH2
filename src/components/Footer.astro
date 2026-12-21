@@ -1,12 +1,13 @@
 ---
 import { site, contact, liens, puissances } from "../data/site";
 import Exp from "./Exp.astro";
+import Slogan from "./Slogan.astro";
 const annee = new Date().getFullYear();
 ---
 <footer class="site-footer inverse">
   <div class="cadre grille pied">
     <div class="pied-sig">
-      <p class="display pied-titre">Pour me connaître, il faut y regarder de plus <em>près</em></p>
+      <Slogan class="pied-titre" />
       <a class="lien-fleche" href={`mailto:${contact.email}`}>{contact.email}</a>
     </div>
     <nav class="pied-nav" aria-label="Plan du site">
@@ -35,7 +36,7 @@ const annee = new Date().getFullYear();
   .site-footer { padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
   .pied { row-gap: 3rem; }
   .pied-sig { grid-column: 1 / span 6; }
-  .pied-titre { font-size: var(--t-xl); margin-bottom: 1.5rem; }
+  .pied-sig :global(.pied-titre) { font-size: var(--t-xl); margin-bottom: 1.75rem; }
   .pied-titre .h-v { color: var(--vermillon); }
   .pied-nav { grid-column: 8 / span 3; }
   .pied-liens { grid-column: 11 / span 2; }

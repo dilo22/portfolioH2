@@ -5,15 +5,14 @@
 ```
 /                          Le monde de H² — paysage, 7 étapes chronologiques + révélation finale
 /origines/                 H⁰ Cabinet de curiosités : 6 objets, 6 fiches d'inventaire, photos réelles
-/qui-suis-je/              H¹ Portrait multiple (7 silhouettes superposées), parcours, méthode
-/projets/                  H² Table de conception (+ mode index, #index)
-/projets/projet-on/        Étude de cas ON, bascule Scène / Coulisses / Tout
-/projets/la-balise/        Fiche site
-/projets/site-projet-on/   Fiche site
-/projets/on-gere/          Fiche site
-/laboratoire/              H³ Atlas des 15 projets (carte / liste / recherche / filtres / plus court chemin)
+/qui-suis-je/              H¹ Portrait multiple, l'échelle 2000 → 2026 (de bas en haut), méthode, chantiers en bref
+/laboratoire/              H² Atlas des 15 programmes + bloc « Sites en ligne » (les 3 sites ON)
 /laboratoire/[slug]/       Carnet d'ingénieur (15 pages) ; démo Lambert sur le raytracing
-/laboratoire/graphisme/    Chambre noire (révélateur) + étude du logo
+/laboratoire/on/projet-on/ Dossier du projet ON (plus mis en avant)
+/laboratoire/on/la-balise/, site-projet-on/, on-gere/   Fiches des sites
+/laboratoire/graphisme/    Chambre noire (révélateur) + renvoi vers la charte
+/laboratoire/charte/       La charte du logo : 7 signes interactifs, construction, couleurs, typo, déclinaisons, interdits
+/projets/…                 Redirections (astro.config.mjs) vers le laboratoire
 /la-suite/                 H∞ Observatoire, master CIMPN, contact (mailto, aucune donnée stockée)
 /essentiel/                Une page, imprimable
 /references/               « Ce que vous n'avez peut-être pas remarqué »

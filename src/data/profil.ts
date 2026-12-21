@@ -2,12 +2,30 @@ import { todo, type Txt } from "./types";
 
 /** H¹ — Qui suis-je ? Sources : mini-portfolio de compétences (2026). */
 
-export const parcours: { quand: Txt; quoi: string; ou?: Txt; note?: string }[] = [
-  { quand: "Enfance", quoi: "Scoutisme", note: "Jusqu'au rôle de guide." },
-  { quand: "18 ans", quoi: "Premier métier : animateur", note: "L'animation devient une compétence professionnelle." },
-  { quand: todo("Années"), quoi: "Licence en informatique", ou: todo("Établissement"), note: "Algorithmique, Pascal, Python, C, C++, web, bases de données, théorie des graphes, infographie, notions de cybersécurité." },
-  { quand: "2026", quoi: "L3 Information-Communication", ou: "Ingémédia, Université de Toulon" },
-  { quand: "Prochaine étape", quoi: "Master CIMPN", ou: "Ingémédia — Communication, Innovation et Management des projets numériques", note: "Candidature en cours." },
+/** L'échelle : un barreau par année, du bas (2000) vers le haut. Informations fournies par HIBA Hedil. */
+export type Barreau = { annee: string; titre: string; lignes: Txt[]; cle?: boolean; futur?: boolean };
+export const echelle: Barreau[] = [
+  { annee: "2000", titre: "Naissance", lignes: [] },
+  { annee: "2008", titre: "J'entre chez les scouts", lignes: ["Le foulard, pour la première fois."] },
+  { annee: "2017", titre: "Je deviens guide", lignes: ["Encadrer à mon tour."] },
+  { annee: "2018", titre: "Animateur, à mon compte", cle: true, lignes: [
+    "Des contrats avec des jardins d'enfants, des animations à domicile.",
+    "Clown et animateur à l'espace familial ZIZOU.",
+    "21 mars 2018 : meilleure poésie de ma ville, lors d'une compétition scolaire.",
+  ] },
+  { annee: "2019", titre: "Le micro, la caméra", lignes: [
+    "Animateur radio régional chez Rimel TV : micro-trottoir, je tends le micro aux passants.",
+    "Lenz Prod : retouche photo et montage vidéo.",
+  ] },
+  { annee: "2020", titre: "Bac informatique", lignes: ["Je commence la licence d'informatique."] },
+  { annee: "2022", titre: "Aéroport de Nice", lignes: ["Je commence à y travailler.", "Première session du BAFA : la formation générale, du 24 octobre au 4 novembre."] },
+  { annee: "2023", titre: "Coordinateur", lignes: ["Distribution de repas : je coordonne les groupes étudiants de La Garde et de Toulon."] },
+  { annee: "2026", titre: "Licence d'informatique, obtenue", cle: true, lignes: [
+    "Six ans. Les plus durs de ma vie. Je n'ai pas baissé les bras.",
+    "L3 Information-Communication à Ingémédia, Université de Toulon.",
+    "Novembre : je monte MiaouMarket, une boutique Shopify. Elle ne marche pas, faute de moyens pour la publicité.",
+  ] },
+  { annee: "Ensuite", titre: "Master CIMPN", futur: true, lignes: ["Communication, Innovation et Management des projets numériques, à Ingémédia. Candidature en cours."] },
 ];
 
 export const traits = [
@@ -39,17 +57,20 @@ export const forces = [
 export const chantiers = [
   {
     titre: "La patience dans le travail en équipe",
+    court: "Écouter avant de réagir.",
     constat: "J'aime m'investir et produire un travail de qualité, mais mon exigence peut me rendre impatient lorsque le groupe n'avance pas comme je l'espérais.",
     methode: "Écouter les propositions de chacun avant de réagir ; quand je sens l'impatience monter, prendre du recul avant de répondre.",
   },
   {
     titre: "Déléguer",
+    court: "Répartir, puis faire confiance.",
     constat: "En direction de projet, vouloir garantir soi-même chaque résultat devient une limite : cela retire de la place aux autres.",
     aValider: true,
     methode: "Définir avec l'équipe une répartition claire des tâches et des échéances communes, puis faire confiance au cadre fixé ensemble.",
   },
   {
     titre: "Accueillir d'autres façons de travailler",
+    court: "Demander des retours, souvent.",
     constat: "Je souhaite apprendre à mieux accueillir les méthodes différentes de la mienne et à exprimer mes désaccords sans créer de tensions.",
     methode: "Demander des retours sur ma manière de collaborer, régulièrement, et pas seulement en fin de projet.",
   },

@@ -1,0 +1,19 @@
+---
+/** Le slogan de H² : une inégalité, puis deux phrases. */
+interface Props { class?: string; tag?: "p" | "div" }
+const { class: cls } = Astro.props;
+---
+<div class:list={["slogan", cls]}>
+  <p class="sl-eq"><span aria-hidden="true">H<sup>2</sup> <span class="sl-ne">≠</span> H + H</span><span class="sr-only">H au carré n'est pas égal à H plus H</span></p>
+  <p class="sl-l1">Je ne suis pas la somme de mes expériences</p>
+  <p class="sl-l2">Je suis le produit de leurs rencontres</p>
+</div>
+<style>
+  .slogan { font-family: var(--f-display); line-height: 1.1; }
+  .slogan p { margin: 0; }
+  .sl-eq { font-size: 1.6em; letter-spacing: -0.01em; margin-bottom: 0.35em !important; }
+  .sl-eq sup { font-size: 0.55em; vertical-align: 0.75em; line-height: 0; }
+  .sl-ne { color: var(--vermillon-texte); }
+  :global(.inverse) .sl-ne, :global(.inverse) .sl-l2 { color: var(--vermillon-clair); }
+  .sl-l2 { font-style: italic; color: var(--vermillon-texte); }
+</style>

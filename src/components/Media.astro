@@ -21,7 +21,7 @@ const img = loader ? (await loader()).default : null;
         <Image src={img} alt={m.alt} widths={[480, 800, 1200].filter((w) => w <= img.width)} sizes={sizes} format="webp" quality={80} loading={eager ? "eager" : "lazy"} decoding="async" />
       </a>
     ) : (
-      <Image src={img} alt={m.alt} widths={[480, 800, 1200, 1600].filter((w) => w <= img.width)} sizes={sizes} format="webp" quality={80} loading={eager ? "eager" : "lazy"} decoding="async" style={ratio ? `aspect-ratio:${ratio};object-fit:cover` : undefined} />
+      <Image src={img} alt={m.alt} widths={[480, 800, 1200, 1600].filter((w) => w <= img.width)} sizes={sizes} format="webp" quality={80} loading={eager ? "eager" : "lazy"} decoding="async" style={ratio ? `aspect-ratio:${ratio};object-fit:cover;object-position:50% 12%` : undefined} />
     )}
     {(m.legende || (m.attendu && site.showDrafts)) && (
       <figcaption>{m.legende}{m.attendu && site.showDrafts && <> <span class="draft">{m.attendu}</span></>}</figcaption>

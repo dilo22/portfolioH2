@@ -2,109 +2,149 @@
 import Base from "../layouts/Base.astro";
 import T from "../components/T.astro";
 import Exp from "../components/Exp.astro";
+import Slogan from "../components/Slogan.astro";
 import { site, contact, liens } from "../data/site";
-import { parcours, forces, chantiers } from "../data/profil";
+import { echelle, forces, chantiers } from "../data/profil";
 import { sites } from "../data/sites";
-import { projets } from "../data/projets";
-const on = projets[0];
 import { devProjets } from "../data/dev";
-const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation/.test(x.slug));
+const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation|plus-court-chemin/.test(x.slug));
+const reperes = [
+  ["2008", "scout"], ["2017", "guide"], ["18 ans", "premier métier"], ["6 ans", "de licence d'informatique"], [String(devProjets.length), "programmes publiés"], [String(sites.length), "sites en ligne"],
+];
+const formation = [
+  ["2020", "Bac informatique"],
+  ["2020 → 2026", "Licence d'informatique, obtenue"],
+  ["2022", "BAFA, formation générale"],
+  ["2026", "L3 Information-Communication, Ingémédia, Université de Toulon"],
+  ["Ensuite", "Master CIMPN, candidature en cours"],
+];
+const experiences = [
+  ["2018 →", "Animateur à mon compte : jardins d'enfants, animations à domicile ; clown et animateur à l'espace familial ZIZOU"],
+  ["2019", "Animateur radio régional, Rimel TV : micro-trottoir"],
+  ["2019", "Lenz Prod : retouche photo, montage vidéo"],
+  ["2022 →", "Aéroport de Nice"],
+  ["2023 →", "Coordinateur des groupes étudiants, distribution de repas, La Garde et Toulon"],
+  ["2026", "MiaouMarket, boutique Shopify : lancée en novembre, arrêtée faute de moyens"],
+];
 ---
-<Base title="L'essentiel en 60 secondes" description="HIBA Hedil en une page : profil, projet phare, compétences, parcours et contact.">
+<Base title="L'essentiel en 60 secondes" description="HIBA Hedil en une page : profil, formation, expériences, compétences, réalisations et contact.">
   <div class="cadre ess">
     <header class="ess-tete">
-      <p class="mono accent">L'essentiel · lecture 60 s · imprimable</p>
-      <h1 class="display ess-nom">{site.author}</h1>
-      <p class="ess-pitch">
-        Étudiant en L3 Information-Communication à Ingémédia (Université de Toulon), après une licence d'informatique.
-        Développement web, conception de projets numériques, création graphique, animation de groupes, prise de parole. Candidat au master CIMPN.
-      </p>
-      <p class="ess-actions" data-no-print>
-        <a class="bouton plein" href={`mailto:${contact.email}`}>{contact.email}</a>
-        {contact.cv ? <a class="bouton" href={contact.cv} download>CV (PDF)</a> : <T v={contact.cvTodo} />}
-        <button class="bouton" type="button" onclick="window.print()">Imprimer</button>
-      </p>
+      <div>
+        <p class="mono accent">L'essentiel · 60 secondes · imprimable</p>
+        <h1 class="display ess-nom">{site.author}</h1>
+        <p class="ess-pitch">Informaticien de formation, communicant par vocation, animateur depuis toujours. En L3 Information-Communication à Ingémédia, Toulon.</p>
+        <p class="ess-actions" data-no-print>
+          <a class="bouton plein" href={`mailto:${contact.email}`}>{contact.email}</a>
+          {contact.cv ? <a class="bouton" href={contact.cv} download>CV (PDF)</a> : <T v={contact.cvTodo} />}
+          <button class="bouton" type="button" onclick="window.print()">Imprimer</button>
+        </p>
+      </div>
+      <Slogan class="ess-slogan" />
     </header>
 
+    <ul class="reperes" aria-label="Repères">
+      {reperes.map(([n, t]) => <li><span class="display">{n}</span><span class="mono">{t}</span></li>)}
+    </ul>
+
     <div class="ess-g">
-      <section class="bloc bloc-large" aria-labelledby="e1">
-        <h2 id="e1" class="mono">Projet phare</h2>
-        <p class="display ess-projet"><a href="/projets/projet-on/">Projet ON</a> <span class="mono texte-2">direction de projet</span></p>
-        <p>{on.resume}</p>
-        <p class="texte-2">{on.cadre}. Six étudiants de l'agence Com'Osé ; première soutenance le 11 décembre 2026, l'idée est validée.</p>
-        <h2 class="mono ess-sous">Trois sites issus du projet</h2>
-        <ul class="ess-sites">
-          {sites.map((x) => (
-            <li>
-              <p class="display ess-projet"><a href={x.url}>{x.nom}</a> <span class="mono texte-2">{x.urlAffichee}</span></p>
-              <p>{x.accroche}</p>
-            </li>
-          ))}
-        </ul>
-        <a class="lien-fleche" href="/projets/projet-on/">L'étude de cas complète</a>
+      <section class="bloc" aria-labelledby="e1">
+        <h2 id="e1" class="mono">Formation</h2>
+        <dl class="lignes">{formation.map(([q, t]) => <div><dt class="mono">{q}</dt><dd>{t}</dd></div>)}</dl>
       </section>
 
       <section class="bloc" aria-labelledby="e2">
-        <h2 id="e2" class="mono">Ce que je sais faire</h2>
-        <dl class="savoir">
-          <div><dt>Organiser</dt><dd>Encadrement de groupes, organisation de campements, gestion d'un budget, coordination de bénévoles.</dd></div>
-          <div><dt>Concevoir</dt><dd>Sites web, parcours utilisateurs, identités visuelles, affiches.</dd></div>
-          <div><dt>Développer</dt><dd>Web, Python, C/C++, bases de données ; voir <a href="/laboratoire/">H³</a>.</dd></div>
-          <div><dt>Transmettre</dt><dd>Animation de groupes, formation Photoshop, théâtre, poésie.</dd></div>
-        </dl>
+        <h2 id="e2" class="mono">Expériences</h2>
+        <dl class="lignes">{experiences.map(([q, t]) => <div><dt class="mono">{q}</dt><dd>{t}</dd></div>)}</dl>
       </section>
 
       <section class="bloc" aria-labelledby="e3">
-        <h2 id="e3" class="mono">Parcours</h2>
-        <ol class="mini-frise">{parcours.map((p) => <li><span class="mono"><T v={p.quand} /></span> {p.quoi}{p.ou && typeof p.ou === "string" && <span class="texte-2"> — {p.ou}</span>}</li>)}</ol>
+        <h2 id="e3" class="mono">Engagement</h2>
+        <dl class="lignes">
+          <div><dt class="mono">2008 →</dt><dd>Scoutisme : membre, puis guide en 2017. Campements, budget, encadrement.</dd></div>
+          <div><dt class="mono">2018</dt><dd>21 mars : meilleure poésie de ma ville, compétition scolaire</dd></div>
+          <div><dt class="mono">Scène</dt><dd>Pièces avec la maison de jeunesse ; monologue au club de théâtre de la fac, 8 octobre 2026</dd></div>
+        </dl>
       </section>
 
       <section class="bloc" aria-labelledby="e4">
-        <h2 id="e4" class="mono">Forces</h2>
+        <h2 id="e4" class="mono">Ce que je sais faire</h2>
+        <dl class="savoir">
+          <div><dt>Organiser</dt><dd>Encadrer un groupe, monter un camp, tenir un budget, coordonner des bénévoles.</dd></div>
+          <div><dt>Concevoir</dt><dd>Sites web, parcours utilisateurs, identités visuelles, affiches.</dd></div>
+          <div><dt>Développer</dt><dd>Web, Python, C/C++, bases de données, algorithmique des graphes.</dd></div>
+          <div><dt>Transmettre</dt><dd>Animation, formation Photoshop, théâtre, poésie, radio.</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloc" aria-labelledby="e5">
+        <h2 id="e5" class="mono">Réalisations</h2>
+        <ul class="tirets">
+          {sites.map((x) => <li><a href={x.url}>{x.nom}</a> <span class="texte-2">— {x.urlAffichee}</span></li>)}
+          {code.map((x) => <li><a href={`/laboratoire/${x.slug}/`}>{x.title.split(" – ")[0]}</a></li>)}
+          <li><a href="/laboratoire/charte/">La charte du logo H²</a> <span class="texte-2">— identité, conçue et dessinée par moi</span></li>
+        </ul>
+      </section>
+
+      <section class="bloc" aria-labelledby="e6">
+        <h2 id="e6" class="mono">Forces</h2>
         <ul class="tirets">{forces.map((f) => <li>{f}</li>)}</ul>
         <h2 class="mono ess-sous">Je travaille</h2>
         <ul class="tirets">{chantiers.map((c) => <li>{c.titre}</li>)}</ul>
       </section>
-
-      <section class="bloc" aria-labelledby="e5">
-        <h2 id="e5" class="mono">Code (sélection)</h2>
-        <ul class="tirets">{code.map((x) => <li><a href={`/laboratoire/${x.slug}/`}>{x.title}</a> — {x.shortDescription}</li>)}</ul>
-      </section>
-
-      <section class="bloc" aria-labelledby="e6">
-        <h2 id="e6" class="mono">Pour aller plus loin</h2>
-        <ul class="tirets">
-          <li><a href="/origines/"><Exp k="0" /> Les origines</a> — scoutisme, animation, scène, engagement</li>
-          <li><a href="/qui-suis-je/"><Exp k="1" /> Qui suis-je ?</a></li>
-          {liens.filter((l) => l.href).map((l) => <li><a href={l.href!}>{l.label}</a></li>)}
-        </ul>
-      </section>
     </div>
+
+    <section class="bloc ess-echelle" aria-labelledby="e7">
+      <h2 id="e7" class="mono">En une ligne</h2>
+      <ol class="mini-frise">{echelle.map((b) => <li><span class="mono">{b.annee}</span> {b.titre}</li>)}</ol>
+    </section>
+
+    <nav class="bloc ess-plus" aria-label="Pour aller plus loin">
+      <a href="/origines/"><Exp k="0" /> Les origines</a>
+      <a href="/qui-suis-je/"><Exp k="1" /> Qui suis-je ?</a>
+      <a href="/laboratoire/"><Exp k="2" /> Le laboratoire</a>
+      <a href="/la-suite/"><Exp k="inf" /> La suite</a>
+      {liens.filter((l) => l.href).map((l) => <a href={l.href!}>{l.label}</a>)}
+    </nav>
   </div>
 </Base>
 
 <style>
   .ess { padding-block: clamp(2rem, 5vw, 4rem); }
-  .ess-tete { border-bottom: 1px solid var(--encre); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .ess-tete { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem var(--gouttiere); align-items: end; border-bottom: 1px solid var(--encre); padding-bottom: 2rem; }
   .ess-nom { font-size: var(--t-xxl); margin: 0.75rem 0 1rem; }
-  .ess-pitch { font-size: var(--t-l); line-height: 1.35; max-width: 52ch; }
+  .ess-pitch { font-size: var(--t-l); line-height: 1.35; max-width: 46ch; }
   .ess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.5rem; }
+  .ess-tete :global(.ess-slogan) { font-size: var(--t-l); border-left: 3px solid var(--encre); padding-left: 1.25rem; }
+  .reperes { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--encre); }
+  .reperes li { display: grid; gap: 0.3rem; padding: 1.25rem 1rem 1.25rem 0; border-right: 1px solid var(--filet); }
+  .reperes li + li { padding-left: 1rem; }
+  .reperes li:last-child { border-right: 0; }
+  .reperes .display { font-size: var(--t-xl); line-height: 1; }
+  .reperes .mono { color: var(--texte-2); text-transform: none; }
   .ess-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gouttiere); }
   .bloc { border-top: 1px solid var(--encre); padding-top: 1rem; font-size: var(--t-s); }
-  .bloc .mono { margin-bottom: 1rem; color: var(--accent-texte); }
-  .bloc-large { grid-column: span 2; grid-row: span 2; font-size: var(--t-m); }
-  .ess-projet { font-size: var(--t-l); line-height: 1.1; margin-bottom: 0.3rem; }
-  .ess-sites { list-style: none; display: grid; gap: 1rem; margin-bottom: 1.25rem; }
-  .tirets { list-style: none; display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+  .bloc > .mono, .bloc h2.mono { margin-bottom: 1rem; color: var(--accent-texte); }
+  .lignes > div { display: grid; grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--filet); }
+  .lignes dt { color: var(--texte-2); text-transform: none; }
+  .lignes dd { margin: 0; }
+  .tirets { list-style: none; display: grid; gap: 0.45rem; margin-bottom: 1rem; padding: 0; }
   .tirets li { padding-left: 1rem; position: relative; }
   .tirets li::before { content: "—"; position: absolute; left: 0; color: var(--texte-2); }
   .savoir > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--filet); }
   .savoir dt { font-family: var(--f-display); font-size: var(--t-m); font-style: italic; }
   .savoir dd { margin: 0; }
-  .mini-frise { list-style: none; display: grid; gap: 0.5rem; }
-  .mini-frise .mono { display: block; color: var(--texte-2); }
+  .ess-echelle { margin-top: 2.5rem; }
+  .mini-frise { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0; }
+  .mini-frise .mono { color: var(--vermillon-texte); margin-right: 0.3rem; }
   .ess-sous { margin-top: 1.5rem; }
+  .ess-plus { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2.5rem; }
   :global(.hx) { font-family: var(--f-display); }
-  @media (max-width: 900px) { .ess-g { grid-template-columns: 1fr; } .bloc-large { grid-column: auto; grid-row: auto; } }
-  @media print { .ess-g { grid-template-columns: 1fr 1fr; } .bloc-large { grid-column: span 2; } }
+  @media (max-width: 900px) {
+    .ess-tete, .ess-g { grid-template-columns: 1fr; }
+    .reperes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .reperes li:nth-child(3) { border-right: 0; }
+    .reperes li:nth-child(4) { padding-left: 0; }
+  }
+  @media print { .ess-g { grid-template-columns: 1fr 1fr 1fr; } .reperes { grid-template-columns: repeat(6, 1fr); } }
 </style>

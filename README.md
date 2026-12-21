@@ -1,6 +1,6 @@
 # H² — HIBA Hedil
 
-> **Pour me connaître, il faut y regarder de plus près**
+> **H² ≠ H + H** — Je ne suis pas la somme de mes expériences. *Je suis le produit de leurs rencontres.*
 
 Portfolio expérientiel de HIBA Hedil : L3 Information-Communication (Ingémédia, Université de Toulon), après une licence d'informatique ; candidat au master CIMPN.
 Projet indépendant de dilo.homes, qui n'est ni modifié ni remplacé. Déploiement visé : `h2.dilo.homes` (**rien n'est publié**).

@@ -9,7 +9,9 @@ export const site = {
   author: "HIBA Hedil",
   url: "https://h2.dilo.homes",
   locale: "fr_FR",
-  signature: "Pour me connaître, il faut y regarder de plus près",
+  /** Le slogan : H² ≠ H + H. */
+  signature: "Je ne suis pas la somme de mes expériences. Je suis le produit de leurs rencontres",
+  equation: "H² ≠ H + H",
   manifeste: "Je ne suis pas une somme de compétences. Je suis leur multiplication.",
   final: "Maintenant, vous savez ce qui me relie",
   description:
@@ -40,8 +42,7 @@ export const liens: Lien[] = [
 export const puissances = [
   { exp: "⁰", key: "0", href: "/origines/", label: "Les origines", court: "Origines", resume: "Le cabinet de curiosités : six objets, six expériences qui m'ont construit." },
   { exp: "¹", key: "1", href: "/qui-suis-je/", label: "Qui suis-je ?", court: "Qui suis-je", resume: "Personnalité, parcours, manière de penser — et ce que je travaille encore." },
-  { exp: "²", key: "2", href: "/projets/", label: "Les projets", court: "Projets", resume: "La table de conception : le projet ON, que je dirige au sein de Com'Osé, et ses trois sites." },
-  { exp: "³", key: "3", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "L'atlas des quinze projets de développement, et la chambre noire de la création graphique." },
+  { exp: "²", key: "2", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Quinze programmes de développement, trois sites en ligne, la création graphique et la charte de H²." },
   { exp: "∞", key: "inf", href: "/la-suite/", label: "La suite", court: "La suite", resume: "L'observatoire : le master CIMPN, les ambitions, et le contact." },
 ] as const;
 

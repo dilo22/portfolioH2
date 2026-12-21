@@ -2,7 +2,7 @@
 
 ## Concept
 
-> **Pour me connaître, il faut y regarder de plus près.**
+> **H² ≠ H + H** — Je ne suis pas la somme de mes expériences. *Je suis le produit de leurs rencontres.*
 
 Le logo H² cache deux visages dans ses fûts. Le site applique la même règle : chaque élément a une lecture immédiate, et une lecture qui n'apparaît qu'en s'approchant.
 
@@ -47,3 +47,8 @@ Rien n'est réservé au niveau 3 : toute information utile est aussi accessible 
 
 Fichier source : `src/assets/logo/`. Géométrie : `src/lib/logo.ts` (viewBox `282 249 752 700`).
 Ne jamais redessiner les profils, ne jamais remplir la coupe, ne jamais déplacer l'exposant. L'étude interactive est sur `/laboratoire/graphisme/#etude-logo`.
+
+
+## Mise à jour — décembre 2026 : la charte du logo
+
+La charte « H² — Charte graphique » (16 pages, HIBA Hedil) fait foi pour le logo : **noir et blanc, sans exception** ; le rouge n'y sert qu'à annoter. Le site s'y conforme : le logo (en-tête, favicon, image de partage, révélation finale de l'accueil) est désormais monochrome, et le vermillon ne sert plus qu'à montrer (annotations, repères). La charte est présentée en entier sur `/laboratoire/charte/`. Cormorant Garamond et Inter n'y sont chargées que pour les spécimens et la signature.

@@ -23,6 +23,10 @@ export type Objet = {
   competences: string[];
   influence: Txt;
   citation?: string;
+  /** une date qui compte, affichée comme un tampon */
+  tampon?: { date: string; texte: string };
+  /** significations d'un geste (salut scout), fournies par HIBA Hedil */
+  signes?: { geste: string; sens: string[] }[];
   medias: MediaSlot[];
 };
 
@@ -32,10 +36,10 @@ export const objets: Objet[] = [
     inv: "H⁰-01",
     objet: "Le foulard scout",
     titre: "Scoutisme : de membre à guide",
-    periode: "Depuis l'enfance",
+    periode: "2008 — guide en 2017",
     matiere: "Responsabilité, encadrement, autonomie",
     glyph: "foulard",
-    accroche: "Entré enfant, devenu guide. C'est là que j'ai appris qu'un groupe ne s'organise pas tout seul.",
+    accroche: "Entré enfant. Devenu guide. Un groupe ne s'organise pas tout seul.",
     contexte:
       "Un engagement scout commencé dans l'enfance, poursuivi jusqu'à un rôle de guide avec des responsabilités dans l'organisation et le fonctionnement du groupe.",
     role: "Guide : responsable d'activités et d'une partie de l'organisation du groupe.",
@@ -56,12 +60,18 @@ export const objets: Objet[] = [
     ],
     competences: ["Encadrement", "Coordination", "Débrouillardise", "Autonomie", "Sens des responsabilités"],
     influence:
-      "Le pilotage de projet, je l'ai d'abord pratiqué sous une tente : un programme, un budget, des autorisations, un groupe à faire avancer ensemble. Chaque projet de groupe que je coordonne aujourd'hui prolonge ce rôle.",
+      "Mon premier projet, je l'ai piloté sous une tente. Un programme, un budget, un groupe. Rien n'a changé depuis, sauf la tente.",
+    signes: [
+      { geste: "Trois doigts levés", sens: ["Le devoir envers Dieu", "Le devoir envers soi-même", "Le devoir envers les autres"] },
+      { geste: "Le pouce posé sur l'auriculaire", sens: ["Le plus jeune respecte l'aîné", "L'aîné prend soin du plus jeune", "Le cercle de la fraternité"] },
+      { geste: "Le geste entier", sens: ["La bonne humeur du scout", "Le chemin du scout"] },
+    ],
     medias: [
-      { src: "origines/scout-camp-2019.jpg", alt: "En uniforme scout, béret et foulard, devant la banderole d'un campement d'été daté de 2019", legende: "Campement d'été 2019, en uniforme et foulard." },
-      { src: "origines/colis-local-scout.jpg", alt: "Denrées alimentaires réparties en colis sur des tables, dans une salle ornée d'un emblème scout", legende: "Colis alimentaires préparés dans un local scout.", attendu: "Date et contexte de l'action à préciser" },
-      { src: "origines/plateaux-repas.jpg", alt: "Longue table dressée de plateaux-repas : soupe, salade, briks, fruits", legende: "Une table de repas partagés.", attendu: "Date et contexte à préciser" },
-      { alt: "Le foulard scout, photographié comme un objet de collection", attendu: "Photo du foulard seul, sur fond neutre" },
+      { src: "origines/scout-camp-2019.jpg", alt: "En uniforme scout, béret et foulard, devant la banderole d'un campement d'été daté de 2019", legende: "Campement d'été, 2019." },
+      { src: "origines/scout-micro-veillee.jpg", alt: "En uniforme et béret, micro à la main, devant un groupe aux visages floutés", legende: "Micro en main, devant la troupe.", attendu: "Événement et date à préciser" },
+      { src: "origines/scout-foulard-trio.jpg", alt: "Portrait en polo noir, foulard scout rouge et noir noué autour du cou", legende: "Le foulard, noué.", attendu: "Date à préciser" },
+      { src: "origines/scout-chant-plage.jpg", alt: "En uniforme scout et béret, en pleine voix, au milieu d'un groupe flouté", legende: "En pleine voix, au milieu du groupe.", attendu: "Événement et date à préciser" },
+      { src: "origines/scout-colis-covid.jpg", alt: "Debout en uniforme scout complet, foulard et béret, dans une salle floutée", legende: "En uniforme complet.", attendu: "Contexte à préciser (mobilisation Covid-19 ?)" },
     ],
   },
   {
@@ -69,10 +79,10 @@ export const objets: Objet[] = [
     inv: "H⁰-02",
     objet: "Le nez rouge",
     titre: "L'animation, de passion à métier",
-    periode: "Premier métier à 18 ans",
+    periode: "Depuis 2018",
     matiere: "Compréhension des publics, créativité, présence",
     glyph: "nez",
-    accroche: "Découverte au scoutisme, l'animation est devenue mon premier métier à 18 ans.",
+    accroche: "Découverte au scoutisme. Devenue mon premier métier, à 18 ans.",
     contexte:
       "L'animation découverte au scoutisme, développée ensuite dans des contextes variés : espaces familiaux, jardins d'enfants, anniversaires, événements bénévoles.",
     role: "Animateur — bénévole puis professionnel.",
@@ -91,13 +101,17 @@ export const objets: Objet[] = [
     ],
     competences: ["Compréhension des publics", "Capacité d'adaptation", "Créativité", "Aisance devant un public", "Sens de l'humour"],
     influence:
-      "Animer, c'est lire une salle en temps réel. C'est la même compétence qui sert à construire un persona, à choisir un ton de campagne ou à sentir qu'un jury décroche.",
+      "Animer, c'est lire une salle en temps réel. Un persona, un ton de campagne, un jury qui décroche : même lecture.",
     citation: "La compétence dont je suis le plus fier : l'animation. Elle raconte mon évolution.",
     medias: [
-      { src: "origines/maquillage-clown.jpg", alt: "Gros plan d'un visage maquillé en clown, nez rouge peint et perruque verte bouclée", legende: "Maquillé pour une animation.", attendu: "Lieu et date de l'animation à préciser" },
-      { src: "origines/mascottes.jpg", alt: "Deux costumes de mascotte, un lapin rose et un écureuil, en soirée", legende: "En mascotte, pendant une animation.", attendu: "Contexte à préciser ; préciser lequel des deux costumes je porte" },
-      { src: "origines/pirate-2022.jpg", alt: "Assis sur une marche, costumé en pirate : tricorne, dreadlocks, sabre", legende: "En pirate, 3 novembre 2022.", attendu: "Contexte de la photo à préciser (pendant la formation BAFA ?)" },
-      { src: "origines/costume-escalier.jpg", alt: "Assis sur des marches, en costume rouge et maquillage blanc de clown, perruque verte", legende: "Un personnage, en costume complet.", attendu: "Contexte à préciser (animation, soirée, tournage ?)" },
+      { src: "origines/maquillage-clown.jpg", alt: "Gros plan d'un visage maquillé en clown, nez rouge peint et perruque verte bouclée", legende: "Le nez rouge, peint.", attendu: "Lieu et date à préciser" },
+      { src: "origines/animation-atelier.jpg", alt: "De dos, le bras levé, lançant un jeu devant un groupe d'enfants aux visages floutés", legende: "Lancer le jeu.", attendu: "Lieu et date à préciser" },
+      { src: "origines/clown-selfie.jpg", alt: "En clown : perruque multicolore, nez rouge, salopette rouge à bretelles vertes", legende: "Avant d'entrer en scène.", attendu: "Lieu et date à préciser" },
+      { src: "origines/joker-bafa.jpg", alt: "Costume rouge et maquillage blanc de Joker, perruque verte, assis sur un muret", legende: "Joker. Pendant la formation BAFA, 2022." },
+      { src: "origines/pirate-2022.jpg", alt: "Assis sur une marche, costumé en pirate : tricorne, dreadlocks, sabre", legende: "Pirate. Pendant la formation BAFA, 3 novembre 2022." },
+      { src: "origines/animation-costume.jpg", alt: "En grand costume de clown à franges vertes et rouges, perruque multicolore, en pleine marche", legende: "Grand costume, grand pas.", attendu: "Événement et date à préciser" },
+      { src: "origines/mascottes.jpg", alt: "Deux costumes de mascotte, un lapin rose et un écureuil, en soirée", legende: "Deux mascottes. L'une est un écureuil. Ce n'est pas un hasard.", attendu: "Préciser lequel des deux costumes je porte" },
+      { src: "origines/animation-foule.jpg", alt: "De dos, casquette rouge, face à un public en plein air aux visages floutés", legende: "Face au public.", attendu: "Événement et date à préciser" },
     ],
   },
   {
@@ -105,10 +119,10 @@ export const objets: Objet[] = [
     inv: "H⁰-03",
     objet: "Le microphone",
     titre: "Théâtre et poésie",
-    periode: "Du lycée à la fac",
+    periode: "2018 → 2026",
     matiere: "Expression orale, narration, gestion du trac",
     glyph: "micro",
-    accroche: "Le théâtre n'est pas seulement ma passion, c'est mon oxygène.",
+    accroche: "Le théâtre n'est pas ma passion. C'est mon oxygène.",
     contexte:
       "Plusieurs pièces jouées avec la maison de jeunesse de ma ville ; un club de littérature rejoint un peu par hasard au lycée ; aujourd'hui le club de théâtre de la fac.",
     role: "Comédien et déclamateur de poésie.",
@@ -121,13 +135,15 @@ export const objets: Objet[] = [
     ],
     competences: ["Expression orale", "Storytelling", "Écriture", "Gestion du stress"],
     influence:
-      "Une soutenance est une scène : un texte, un rythme, un public à convaincre. Le théâtre m'a appris à défendre une idée sans la réciter.",
+      "Une soutenance est une scène. Un texte, un rythme, un public. Défendre une idée, jamais la réciter.",
     citation: "Le trac ? Mon meilleur ami !",
+    tampon: { date: "21 mars 2018", texte: "Meilleure poésie de ma ville, lors d'une compétition scolaire" },
     medias: [
-      { src: "origines/monologue-2026.jpg", alt: "Seul sur un plateau nu devant un rideau noir, pendant un monologue", legende: "Monologue au club de théâtre de la fac, 8 octobre 2026 (image extraite de la vidéo)." },
-      { src: "origines/micro-chapeau.jpg", alt: "Chapeau blanc, micro à la main, en train de dire un texte", legende: "Dire un texte au micro.", attendu: "Événement et date à préciser (soirée de poésie ?)" },
+      { src: "origines/monologue-2026.jpg", alt: "Debout, vêtu de noir, une main ouverte, pendant un monologue dans une salle de cours", legende: "Monologue, club de théâtre de la fac, 8 octobre 2026." },
+      { src: "origines/micro-chapeau.jpg", alt: "Chapeau blanc, micro à la main, en train de dire un texte", legende: "Dire un poème, hors de la scène.", attendu: "Événement et date à préciser" },
+      { src: "origines/poesie-prix-bibliotheque.jpg", alt: "Debout, keffieh sur les épaules, un trophée transparent à la main, sous une banderole en arabe", legende: "Un trophée, à la bibliothèque régionale de Bizerte.", attendu: "Préciser : est-ce le prix du 21 mars 2018 ?" },
+      { src: "origines/poesie-certificat.jpg", alt: "En doudoune noire et bonnet, souriant, un certificat et un cadeau dans les mains", legende: "Un certificat, un cadeau.", attendu: "Concours et date à préciser" },
       { src: "origines/decor-theatre.jpg", alt: "Accroupi, seul, dans un décor de théâtre fait de draps blancs suspendus", legende: "Dans un décor de draps suspendus.", attendu: "Pièce et date à préciser" },
-      { src: "origines/scene-maison-jeunes.jpg", alt: "Debout sur une petite scène, en t-shirt, les mains ouvertes en parlant", legende: "Sur scène, en pleine réplique.", attendu: "Lieu et date à préciser (maison de jeunesse ?)" },
     ],
   },
   {
@@ -138,7 +154,7 @@ export const objets: Objet[] = [
     periode: todo("Année du campement"),
     matiere: "Budget, rigueur, rendre des comptes",
     glyph: "carnet",
-    accroche: "Un budget, des courses, des factures, un rapport final. Ma première gestion financière de projet.",
+    accroche: "Un budget. Des factures. Un rapport. Ma première gestion financière.",
     contexte: "Lors d'un campement scout, j'ai assuré le rôle de trésorier en plus de l'organisation des activités.",
     role: "Trésorier du campement.",
     responsabilites: [
@@ -150,7 +166,7 @@ export const objets: Objet[] = [
     actions: ["Réaliser un rapport final détaillant l'ensemble des dépenses."],
     competences: ["Gestion financière", "Rigueur", "Transparence", "Gestion du temps"],
     influence:
-      "Rendre des comptes, c'est rendre une confiance. Le même réflexe guide l'honnêteté budgétaire d'un projet : des hypothèses affichées comme telles, jamais des chiffres présentés comme acquis.",
+      "Rendre des comptes, c'est rendre une confiance. Une hypothèse reste une hypothèse. Jamais un chiffre déguisé.",
     medias: [{ alt: "Le carnet de comptes du campement", attendu: "Photo du carnet ou d'une page de rapport (données sensibles floutées)" }],
   },
   {
@@ -158,10 +174,10 @@ export const objets: Objet[] = [
     inv: "H⁰-05",
     objet: "Le carton de distribution",
     titre: "Distribution de repas : l'autre côté de la table",
-    periode: todo("Période (depuis quand ?)"),
+    periode: "Depuis 2023",
     matiere: "Solidarité, mobilisation, coordination",
     glyph: "carton",
-    accroche: "J'y suis d'abord venu comme bénéficiaire. J'y coordonne aujourd'hui des groupes d'étudiants.",
+    accroche: "J'y suis venu pour recevoir. J'y reste pour coordonner.",
     contexte: "Une distribution de repas à La Garde et à Toulon, à laquelle j'ai d'abord participé comme bénéficiaire.",
     role: "Responsable des groupes étudiants de La Garde et de Toulon.",
     responsabilites: [
@@ -172,7 +188,7 @@ export const objets: Objet[] = [
     actions: [todo("Actions concrètes menées comme responsable")],
     competences: ["Mobilisation collective", "Solidarité", "Coordination", "Capacité à fédérer"],
     influence:
-      "Je sais ce que coûte le fait de demander de l'aide. C'est une conviction que je garde dans chaque projet : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».",
+      "Je sais ce que coûte une demande d'aide. Dans chaque projet : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».",
     medias: [{ alt: "Préparation d'une distribution", attendu: "Photo de la préparation (cartons, équipe) — sans bénéficiaires identifiables" }],
   },
   {
@@ -183,7 +199,7 @@ export const objets: Objet[] = [
     periode: "Depuis le plus jeune âge",
     matiere: "Design, montage, transmission",
     glyph: "ordinateur",
-    accroche: "J'étais ce jeune qui se promenait toujours avec son ordinateur, prêt à créer un logo, une affiche ou un certificat.",
+    accroche: "Toujours un ordinateur sous le bras. Prêt pour un logo, une affiche, un certificat.",
     contexte:
       "Le design appris très jeune, puis développé au sein des différentes organisations rejointes : logos, affiches, certificats, montages vidéo.",
     role: "Graphiste et monteur bénévole, puis formateur débutant.",
@@ -195,7 +211,7 @@ export const objets: Objet[] = [
     ],
     competences: ["Conception numérique", "Identité visuelle", "Transmission", "Sens du détail"],
     influence:
-      "Le laboratoire (H³) en est la suite directe — et ce site aussi : une identité conçue, dessinée et développée par la même personne.",
+      "Le laboratoire (H²) en est la suite directe. Ce site aussi : une identité conçue, dessinée et codée par la même personne.",
     medias: [
       { alt: "Affiche « Photoshop online courses »", src: "labo/affiches/poster-01.jpg", legende: "Affiche de la formation Photoshop en ligne, 2020." },
       { src: "origines/formation-photoshop-2020.jpg", alt: "Écran partagé de Photoshop : une affiche en cours de montage, panneau des calques ouvert", legende: "Pendant la formation Photoshop en visioconférence, 26 décembre 2020. Capture recadrée sur l'écran partagé : les participants n'apparaissent pas." },

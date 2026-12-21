@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? "playwright");
 const base = process.argv[2] ?? "http://localhost:4321";
 const axe = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const pages = ["/", "/origines/", "/qui-suis-je/", "/projets/", "/projets/projet-on/", "/projets/la-balise/", "/projets/site-projet-on/", "/projets/on-gere/", "/laboratoire/", "/laboratoire/graphisme/", "/laboratoire/dilopass/", "/laboratoire/raytracing-moteur-de-rendu-3d-en-python/", "/la-suite/", "/essentiel/", "/references/", "/accessibilite/", "/404/"];
+const pages = ["/", "/origines/", "/qui-suis-je/", "/laboratoire/", "/laboratoire/on/projet-on/", "/laboratoire/on/la-balise/", "/laboratoire/on/site-projet-on/", "/laboratoire/on/on-gere/", "/laboratoire/graphisme/", "/laboratoire/charte/", "/laboratoire/dilopass/", "/laboratoire/raytracing-moteur-de-rendu-3d-en-python/", "/la-suite/", "/essentiel/", "/references/", "/accessibilite/", "/404/"];
 const b = await chromium.launch();
 let total = 0;
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {

@@ -5,6 +5,8 @@ import LaboNav from "../../components/LaboNav.astro";
 import Media from "../../components/Media.astro";
 import Ref from "../../components/Ref.astro";
 import { devProjets, devCategories } from "../../data/dev";
+import { sites, contexteSites } from "../../data/sites";
+const slugSite = (id: string) => (id === "projet-on" ? "site-projet-on" : id);
 import { atlas, positions, etiquette, corde, ATLAS_L, ATLAS_H } from "../../lib/atlas";
 
 const parSlug = new Map(devProjets.map((p) => [p.slug, p]));
@@ -12,11 +14,16 @@ const isoles = atlas.sommets.filter((s) => !atlas.aretes.some((e) => e.a === s.i
 const forme = { Technique: "rond", Web: "carre", "Cybersécurité": "losange" } as const;
 const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id: s.id, label: s.label })) };
 ---
-<Base title="H³ — Le laboratoire : l'atlas algorithmique" description="Les quinze projets de développement de HIBA Hedil, cartographiés comme un graphe : chaque lien est une technologie partagée. Recherche, filtres et plus court chemin (Dijkstra) entre deux projets.">
-  <PageHead k="3" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
-    <p>Quinze projets de développement. Chaque trait relie deux projets qui partagent au moins une technologie ou une étiquette : la carte n'invente aucun lien.</p>
+<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de HIBA Hedil : quinze projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
+  <PageHead k="2" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
+    <p>Quinze programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
   </PageHead>
   <LaboNav />
+  <a class="cadre charte-bande" href="/laboratoire/charte/">
+    <span class="mono">Avant de commencer</span>
+    <span class="display">Le logo de ce site cache sept signes. Deux visages, un vase, un fil…</span>
+    <span class="lien-fleche">La charte H²</span>
+  </a>
 
   <div class="cadre outils-atlas">
     <label class="champ"><span class="mono">Rechercher</span><input type="search" data-recherche placeholder="Python, jeu, PHP…" /></label>
@@ -77,6 +84,29 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
 
   <div class="liste" id="liste">
     <h2 class="cadre liste-titre display">Tous les projets</h2>
+    <section class="cat cadre" id="programmes" aria-labelledby="cat-on">
+      <div class="cat-tete">
+        <h3 id="cat-on" class="display">Sites en ligne <span class="mono">{sites.length}</span></h3>
+        <p class="texte-2">{contexteSites} <a href="/laboratoire/on/projet-on/">Le dossier du projet</a>.</p>
+      </div>
+      <ul class="cartes">
+        {sites.map((x) => (
+          <li class="carte carte-site">
+            <a class="carte-img" href={`/laboratoire/on/${slugSite(x.id)}/`} tabindex="-1" aria-hidden="true">
+              {x.captures[0] && <Media m={{ src: x.captures[0].src, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />}
+            </a>
+            <p class="mono carte-cat">Web · {x.statut}</p>
+            <h3 class="display carte-titre"><a href={`/laboratoire/on/${slugSite(x.id)}/`}>{x.nom}</a></h3>
+            <p class="carte-desc">{x.accroche}</p>
+            <ul class="tags" aria-label="Accès"><li>{x.urlAffichee}</li><li>{x.acces}</li></ul>
+            <p class="carte-actions">
+              <a class="bouton plein" href={`/laboratoire/on/${slugSite(x.id)}/`}>Fiche<span class="sr-only"> de {x.nom}</span></a>
+              <a class="bouton" href={x.url} rel="noopener">Visiter<span class="sr-only"> {x.urlAffichee}</span></a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
     {devCategories.map((c) => {
       const liste = devProjets.filter((p) => p.category === c.cat);
       return liste.length > 0 && (
@@ -124,7 +154,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
     const q = recherche.value.trim().toLowerCase();
     const cats = new Set(filtres.filter((f) => f.checked).map((f) => f.value));
     const visibles = new Set<string>();
-    document.querySelectorAll<HTMLElement>(".sommet, .carte").forEach((el) => {
+    document.querySelectorAll<HTMLElement>(".sommet, .carte:not(.carte-site)").forEach((el) => {
       const ok = cats.has(el.dataset.cat!) && (!q || el.dataset.texte!.includes(q));
       if (ok) visibles.add(el.dataset.id!);
       el.classList.toggle("eteint", !ok);
@@ -182,6 +212,10 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   .compte { margin: 0 0 0 auto; text-transform: none; }
   :global(html:not(.js)) .outils-atlas { display: none; }
 
+  .charte-bande { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--filet); text-decoration: none; color: inherit; }
+  .charte-bande .mono { color: var(--accent-texte); }
+  .charte-bande .display { font-size: var(--t-l); font-style: italic; flex: 1 1 24rem; }
+  .charte-bande:hover .display { text-decoration: underline; text-decoration-thickness: 1px; }
   .carte-atlas { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 1fr); gap: var(--gouttiere); padding-block: 2rem 3rem; align-items: start; }
   .planche { border: 1px solid var(--encre); background: var(--papier); background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px); background-size: 20px 20px; padding: 0.5rem; }
   .planche svg { width: 100%; height: auto; display: block; overflow: visible; }

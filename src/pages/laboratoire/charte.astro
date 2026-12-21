@@ -1,0 +1,338 @@
+---
+/**
+ * H² — La charte du logo, d'après « H² — Charte graphique » (document de HIBA Hedil).
+ * Le rouge n'y sert qu'à annoter : il ne fait pas partie de l'identité.
+ */
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource-variable/inter/wght.css";
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import LaboNav from "../../components/LaboNav.astro";
+import Ref from "../../components/Ref.astro";
+import { LOGO_VIEWBOX, hibaStem, hedilTete, hedilPied, hedilStem, liaison, axeTraverse } from "../../lib/logo";
+
+/** Les sept signes. `clip` : zones du dessin qui portent le signe ; `pt` : pastille de lecture. */
+const signes = [
+  { n: 1, id: "h", nom: "Le H", role: "La structure", texte: "Deux jambages, deux personnes, deux prénoms : Hiba et Hedil. Un H classique, à fort contraste, parfaitement symétrique.", mesures: [["Épaisseur du jambage", "e (unité de référence)"], ["Hauteur du H", "7,5 e"], ["Symétrie", "axe vertical central, miroir exact"]], pt: [396, 800] },
+  { n: 2, id: "empattements", nom: "Les empattements", role: "L'ancrage", texte: "Ils posent la lettre au sol et la coiffent. En haut, à l'intérieur, ils se prolongent pour dessiner le crâne des visages.", mesures: [["Forme", "courbe concave, pointe effilée"], ["Largeur totale", "≈ 2,6 e par jambage"], ["Règle", "identiques en haut et en bas"]], pt: [300, 944] },
+  { n: 3, id: "visages", nom: "Les visages", role: "La rencontre", texte: "Deux profils identiques, creusés dans le bord intérieur des jambages. Ils se font face, à la même hauteur, d'égal à égal.", mesures: [["Hauteur", "≈ 3,7 e"], ["Symétrie", "miroir exact, jamais rompu"], ["Lisibilité", "à partir de 30 mm / 120 px"]], pt: [472, 470] },
+  { n: 4, id: "vase", nom: "Le vase", role: "Ce qui naît de l'échange", texte: "L'espace blanc entre les deux visages. On voit deux visages ou un vase : le vase n'est pas dessiné, il est fait de vide. C'est ce que les deux visages créent ensemble.", mesures: [["Nature", "contre-forme (espace vide)"], ["Largeur", "≈ 3,5 e entre les jambages"], ["Règle", "toujours de la couleur du fond"]], pt: [568, 450] },
+  { n: 5, id: "fil", nom: "Le fil", role: "Le lien", texte: "Il remplace la barre horizontale du H. Né du jambage gauche, il monte, passe devant le jambage droit et devient le 2. Un parcours, une progression.", mesures: [["Épaisseur", "fine, ≈ 0,2 e"], ["Départ", "bord intérieur du jambage gauche"], ["Arrivée", "se fond dans le 2"]], pt: [560, 646] },
+  { n: 6, id: "coupure", nom: "La coupure", role: "La profondeur", texte: "Un trait blanc très fin sépare le fil du jambage droit. Le fil passe devant : premier plan, arrière-plan.", mesures: [["Largeur", "≈ 0,08 e, constante"], ["Position", "sous le fil, dans le jambage droit"], ["Règle", "jamais comblée, jamais élargie"]], pt: [742, 600] },
+  { n: 7, id: "deux", nom: "Le 2", role: "L'exposant", texte: "H × H, Hiba et Hedil, au carré. Le 2 transforme la lettre en formule : la puissance, multiplier plutôt qu'additionner.", mesures: [["Hauteur", "≈ 0,45 × hauteur du H"], ["Position", "en exposant, au-dessus du jambage droit"], ["Règle", "jamais détaché, jamais déplacé"]], pt: [1000, 300] },
+];
+// Le bord inférieur du fil, là où il passe devant le jambage droit : c'est la coupure.
+const coupure = "M" + axeTraverse.filter(([x]) => x > 698 && x < 782).map(([x, y, w]) => `${x} ${(y + w / 2 + 1).toFixed(1)}`).join("L");
+const cotes = [
+  ["Hauteur du H", "7,5 e"], ["Espace entre les jambages", "3,5 e"], ["Hauteur des visages", "≈ 3,7 e"],
+  ["Épaisseur du fil", "≈ 0,2 e"], ["Largeur de la coupure", "≈ 0,08 e"], ["Hauteur du 2", "≈ 0,45 × hauteur du H"], ["Proportions du logo", "largeur ≈ 1,08 × hauteur"],
+];
+const couleurs = [
+  { nom: "Noir", hex: "#000000", rvb: "0 0 0", usage: "Le logo sur fond clair. Couleur principale." },
+  { nom: "Blanc", hex: "#FFFFFF", rvb: "255 255 255", usage: "Le logo sur fond sombre ou photo foncée." },
+  { nom: "Ivoire", hex: "#F4F1EA", rvb: "244 241 234", usage: "Fond d'accompagnement : pages, cartes." },
+];
+const interdits = [
+  { id: "deformer", t: "Déformer" }, { id: "pivoter", t: "Pivoter" }, { id: "couleur", t: "Changer la couleur" }, { id: "contour", t: "Contour seul" },
+  { id: "ombre", t: "Ombre ou effet" }, { id: "visages", t: "Retirer les visages" }, { id: "vase", t: "Remplir le vase" }, { id: "contraste", t: "Fond peu contrasté" },
+];
+---
+<Base title="H² — Le laboratoire : la charte du logo" description="La charte graphique du logo H² : sept signes, une seule unité de mesure, noir et blanc sans exception, deux familles de caractères, déclinaisons et usages interdits.">
+  <PageHead k="2" label="La charte du logo" titre="Sept signes,<br /><em>une seule forme</em>">
+    <p>Deux prénoms qui commencent par la même lettre. H pour Hiba, H pour Hedil.</p>
+    <p class="ch-formule"><span>H × H</span> = H²<Ref id="h2" /></p>
+  </PageHead>
+  <LaboNav />
+
+  <!-- 1. Anatomie : un signe à la fois -->
+  <section class="anatomie" aria-labelledby="t-anat" data-anatomie data-signe="tout">
+    <div class="cadre anat-g">
+      <div class="anat-dessin">
+        <svg viewBox={LOGO_VIEWBOX} role="img" aria-labelledby="t-anat-svg">
+          <title id="t-anat-svg">Le logo H², annoté de ses sept signes</title>
+          <defs>
+            <clipPath id="z-empattements"><rect x="270" y="370" width="600" height="62" /><rect x="270" y="884" width="600" height="70" /></clipPath>
+            <clipPath id="z-visages"><rect x="438" y="376" width="80" height="248" /><rect x="620" y="376" width="80" height="248" /></clipPath>
+            <clipPath id="z-fil"><rect x="430" y="490" width="440" height="250" /></clipPath>
+            <clipPath id="z-deux"><path d="M862 240H1040V530H862Z" /></clipPath>
+          </defs>
+          <rect class="a-vase" x="440" y="377" width="262" height="236" />
+          <g class="a-fond">
+            <path d={hibaStem} /><path d={hedilStem} /><path d={liaison} />
+          </g>
+          <g class="a-sig" data-s="h"><path d={hibaStem} /><path d={hedilStem} /></g>
+          <g class="a-sig" data-s="empattements" clip-path="url(#z-empattements)"><path d={hibaStem} /><path d={hedilStem} /></g>
+          <g class="a-sig" data-s="visages" clip-path="url(#z-visages)"><path d={hibaStem} /><path d={hedilTete} /></g>
+          <g class="a-sig" data-s="fil" clip-path="url(#z-fil)"><path d={liaison} /></g>
+          <g class="a-sig" data-s="deux" clip-path="url(#z-deux)"><path d={liaison} /></g>
+          <path class="a-coupure" d={coupure} />
+          <circle class="a-loupe" cx="742" cy="598" r="40" />
+          <g class="a-pts">
+            {signes.map((s) => (
+              <g class="a-pt" data-s={s.id} transform={`translate(${s.pt[0]} ${s.pt[1]})`}><circle r="17" /><text y="6" text-anchor="middle">{s.n}</text></g>
+            ))}
+          </g>
+        </svg>
+      </div>
+      <div class="anat-texte">
+        <h2 id="t-anat" class="display anat-t">Anatomie</h2>
+        <p class="texte-2">Chaque signe a un rôle. Aucun ne peut être modifié séparément.</p>
+        <div class="anat-choix" role="group" aria-label="Lire un signe">
+          <button type="button" aria-pressed="true" data-choix="tout">Les sept</button>
+          {signes.map((s) => <button type="button" aria-pressed="false" data-choix={s.id}><span class="mono">{s.n}</span> {s.nom}</button>)}
+        </div>
+        <div class="anat-fiches" aria-live="polite">
+          <div class="anat-fiche" data-fiche="tout">
+            <p class="display anat-nom">Un seul trait, une seule lecture</p>
+            <p>Le H classique, puis deux visages qui se font face, puis le vase entre eux, puis le fil qui traverse la lettre pour devenir l'exposant. Le logo se lit plusieurs fois, et chaque regard ajoute une couche.</p>
+          </div>
+          {signes.map((s) => (
+            <div class="anat-fiche" data-fiche={s.id} hidden>
+              <p class="mono anat-n">Signe {s.n} — {s.role}</p>
+              <p class="display anat-nom">{s.nom}</p>
+              <p>{s.texte}</p>
+              <dl class="anat-m">{s.mesures.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Construction -->
+  <section class="cadre bloc" aria-labelledby="t-constr">
+    <div class="bloc-tete"><p class="mono accent">Construction</p><h2 id="t-constr" class="display">Une seule unité : e</h2></div>
+    <div class="constr-g">
+      <svg class="constr" viewBox="110 220 1090 800" role="img" aria-label="Le logo coté : hauteur du H 7,5 e, épaisseur du jambage e, axe de symétrie au centre">
+        <path class="c-axe" d="M568 230V990" />
+        <path class="c-cote" d="M240 376V946M232 376H248M232 946H248" />
+        <text class="c-t" x="226" y="670" text-anchor="end">7,5 e</text>
+        <path class="c-cote" d="M358 975H433M358 967V983M433 967V983" />
+        <text class="c-t" x="396" y="1000" text-anchor="middle">e</text>
+        <path class="c-cote" d="M520 352H624M520 344V360M624 344V360" />
+        <text class="c-t" x="572" y="338" text-anchor="middle">≈ 1,4 e</text>
+        <text class="c-t petit" x="576" y="984">axe de symétrie</text>
+        <g class="c-logo"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></g>
+        <path class="c-cote" d="M1060 254V520M1052 254H1068M1052 520H1068" />
+        <text class="c-t" x="1070" y="395">0,45 H</text>
+      </svg>
+      <div>
+        <p>Toutes les proportions découlent de l'épaisseur du jambage, notée e. Le logo se redessine à n'importe quelle taille sans perdre une seule cote.</p>
+        <dl class="table-c">{cotes.map(([k, v]) => <div><dt>{k}</dt><dd class="mono-n">{v}</dd></div>)}</dl>
+        <p class="texte-2 petit">Le visage gauche est le miroir exact du visage droit. Le fil et le 2 sont les seuls éléments asymétriques.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Respirer, rester lisible -->
+  <section class="cadre bloc" aria-labelledby="t-taille">
+    <div class="bloc-tete"><p class="mono accent">Protection et tailles minimales</p><h2 id="t-taille" class="display">Laisser respirer, rester lisible</h2></div>
+    <div class="taille-g">
+      <figure class="zone">
+        <div class="zone-in"><svg viewBox={LOGO_VIEWBOX} role="img" aria-label="Le logo entouré de sa zone de protection"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg></div>
+        <figcaption>Aucun texte, aucune image ne doit entrer dans une marge égale à e autour du logo. Quand c'est possible, prévoir le double.</figcaption>
+      </figure>
+      <div class="tailles">
+        {[[160, "40 mm · 160 px", "usage recommandé"], [100, "25 mm · 100 px", "visages lisibles"], [64, "15 mm · 64 px", "minimum absolu"]].map(([w, t, u]) => (
+          <figure>
+            <svg viewBox={LOGO_VIEWBOX} style={`width:${w}px`} role="img" aria-label={`Le logo à ${t}`}><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg>
+            <figcaption><span class="mono-n">{t}</span><br /><span class="texte-2">{u}</span></figcaption>
+          </figure>
+        ))}
+        <p class="texte-2 petit">Les visages et la coupure sont des détails fins. Sous 25 mm (100 px), ils deviennent difficiles à lire. Ne jamais descendre sous 15 mm (64 px).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Couleurs -->
+  <section class="cadre bloc" aria-labelledby="t-coul">
+    <div class="bloc-tete"><p class="mono accent">Couleurs</p><h2 id="t-coul" class="display">Noir et blanc, sans exception</h2></div>
+    <p class="chapeau">Le logo est monochrome. Sa force vient du contraste entre le plein et le vide : c'est ce contraste qui fait apparaître les visages et le vase.</p>
+    <ul class="nuancier">
+      {couleurs.map((c) => (
+        <li><span class="pastille" style={`background:${c.hex}`}></span><p class="display">{c.nom}</p><p class="mono-n">{c.hex}<br />RVB {c.rvb}</p><p class="texte-2 petit">{c.usage}</p></li>
+      ))}
+    </ul>
+    <p class="annot"><span class="mono">Note</span> Le rouge utilisé sur cette page sert uniquement à annoter. Il ne fait pas partie de l'identité. C'est aussi la règle de tout le site : le logo y reste noir ou blanc, le vermillon montre, il ne signe pas.</p>
+  </section>
+
+  <!-- 5. Typographie -->
+  <section class="cadre bloc" aria-labelledby="t-typo">
+    <div class="bloc-tete"><p class="mono accent">Typographie</p><h2 id="t-typo" class="display">Deux familles</h2></div>
+    <div class="typo-g">
+      <div class="specimen cormorant"><p class="mono">Titres — Cormorant Garamond</p><p class="aa" aria-hidden="true">Aa</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="texte-2 petit specimen-n">Serif à fort contraste, de la même famille d'esprit que le H. Pour les titres, le nom et les citations.</p></div>
+      <div class="specimen inter"><p class="mono">Texte — Inter</p><p class="aa" aria-hidden="true">Aa</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="texte-2 petit specimen-n">Linéale sobre et très lisible. Pour le texte courant, les légendes et l'interface du portfolio.</p></div>
+    </div>
+    <div class="signature" aria-label="Signature : le logo, HIBA HEDIL, portfolio">
+      <svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg>
+      <p><span class="sig-nom">HIBA HEDIL</span><span class="sig-sous">Portfolio</span></p>
+    </div>
+  </section>
+
+  <!-- 6. Déclinaisons -->
+  <section class="cadre bloc" aria-labelledby="t-decl">
+    <div class="bloc-tete"><p class="mono accent">Déclinaisons</p><h2 id="t-decl" class="display">Sur clair, sur sombre</h2></div>
+    <ul class="decl">
+      {[["noir-blanc", "Noir sur blanc"], ["noir-ivoire", "Noir sur ivoire"], ["blanc-noir", "Blanc sur noir"]].map(([c, t]) => (
+        <li class={c}><svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg><span class="mono">{t}</span></li>
+      ))}
+      {[["noir-ivoire large", "Signature horizontale"], ["blanc-noir large", "Signature inversée"]].map(([c, t]) => (
+        <li class={c}><span class="decl-sig"><svg viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></svg><span><span class="sig-nom">HIBA HEDIL</span><span class="sig-sous">Portfolio</span></span></span><span class="mono">{t}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 7. Interdits -->
+  <section class="cadre bloc" aria-labelledby="t-int">
+    <div class="bloc-tete"><p class="mono accent">Usages interdits</p><h2 id="t-int" class="display">Ce qu'il ne faut jamais faire</h2></div>
+    <ul class="interdits">
+      {interdits.map((x) => (
+        <li class={`i-${x.id}`}>
+          <span class="i-cadre">
+            <svg viewBox={LOGO_VIEWBOX} aria-hidden="true">
+              {x.id === "vase" && <rect x="440" y="377" width="262" height="236" class="i-vase" />}
+              {x.id === "visages"
+                ? <><path d="M288 377H511V946H288ZM625 377H851V946H625Z" class="i-plein" /><path d={liaison} /></>
+                : <><path d={hibaStem} /><path d={hedilStem} /><path d={liaison} /></>}
+            </svg>
+          </span>
+          <span class="mono i-t"><span aria-hidden="true">✕ </span>{x.t}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="texte-2 petit">Le logo s'utilise toujours à partir des fichiers fournis (SVG, PDF, PNG), sans le redessiner ni le recomposer.</p>
+  </section>
+
+  <section class="cadre bloc source">
+    <p class="texte-2">Source : « H² — Charte graphique », document de 16 pages conçu par HIBA Hedil. Les cotes sont celles de la charte ; le dessin affiché ici est le fichier vectoriel du site.</p>
+    <p><a class="lien-fleche" href="/laboratoire/graphisme/">Les autres créations graphiques</a></p>
+  </section>
+</Base>
+
+<script>
+  const bloc = document.querySelector<HTMLElement>("[data-anatomie]");
+  if (bloc) {
+    const choisir = (id: string) => {
+      bloc.dataset.signe = id;
+      bloc.querySelectorAll<HTMLButtonElement>("[data-choix]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.choix === id)));
+      bloc.querySelectorAll<HTMLElement>("[data-fiche]").forEach((f) => (f.hidden = f.dataset.fiche !== id));
+    };
+    bloc.addEventListener("click", (e) => {
+      const t = e.target as Element;
+      const b = t.closest<HTMLElement>("[data-choix]");
+      const pt = t.closest<SVGGElement>(".a-pt");
+      if (b) choisir(b.dataset.choix!);
+      else if (pt) choisir(pt.dataset.s!);
+    });
+  }
+</script>
+
+<style>
+  .ch-formule { font-family: var(--f-display); font-size: var(--t-xl); color: var(--texte); margin-top: 0.75rem; }
+  .ch-formule span { color: var(--texte-2); }
+
+  .anatomie { background: #F4F1EA; border-bottom: 1px solid var(--encre); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .anat-g { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .anat-dessin { position: sticky; top: calc(var(--header-h) + 4.5rem); }
+  .anat-dessin svg { width: 100%; height: auto; overflow: visible; }
+  .a-fond path { fill: #000; transition: fill 0.5s; }
+  [data-signe]:not([data-signe="tout"]) .a-fond path { fill: #DAD5C8; }
+  .a-sig path { fill: var(--vermillon); }
+  .a-sig { opacity: 0; transition: opacity 0.5s; }
+  .a-vase { fill: var(--vermillon); opacity: 0; transition: opacity 0.5s; }
+  .a-coupure { fill: none; stroke: var(--vermillon); stroke-width: 5; opacity: 0; transition: opacity 0.5s; }
+  .a-loupe { fill: none; stroke: var(--vermillon); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0; transition: opacity 0.5s; }
+  [data-signe="h"] .a-sig[data-s="h"], [data-signe="empattements"] .a-sig[data-s="empattements"], [data-signe="visages"] .a-sig[data-s="visages"],
+  [data-signe="fil"] .a-sig[data-s="fil"], [data-signe="deux"] .a-sig[data-s="deux"], [data-signe="vase"] .a-vase,
+  [data-signe="coupure"] .a-coupure, [data-signe="coupure"] .a-loupe { opacity: 1; }
+  [data-signe="coupure"] .a-fond path { fill: #000; }
+  .a-pt { cursor: pointer; }
+  .a-pt circle { fill: var(--vermillon); stroke: #F4F1EA; stroke-width: 4; transition: transform 0.3s var(--ease); }
+  .a-pt text { font: 600 19px var(--f-mono); fill: #fff; pointer-events: none; }
+  .a-pt:hover circle { transform: scale(1.18); }
+  [data-signe]:not([data-signe="tout"]) .a-pt { opacity: 0.35; }
+  [data-signe="h"] .a-pt[data-s="h"], [data-signe="empattements"] .a-pt[data-s="empattements"], [data-signe="visages"] .a-pt[data-s="visages"], [data-signe="vase"] .a-pt[data-s="vase"],
+  [data-signe="fil"] .a-pt[data-s="fil"], [data-signe="coupure"] .a-pt[data-s="coupure"], [data-signe="deux"] .a-pt[data-s="deux"] { opacity: 1; }
+  .anat-t { font-size: var(--t-xxl); margin-bottom: 0.5rem; }
+  .anat-choix { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0; }
+  .anat-choix button { font: inherit; font-size: var(--t-s); padding: 0.5rem 0.8rem; min-height: 40px; border: 1px solid var(--encre); background: transparent; color: var(--encre); cursor: pointer; }
+  .anat-choix button .mono { color: var(--vermillon-texte); margin-right: 0.2rem; }
+  .anat-choix button[aria-pressed="true"] { background: var(--encre); color: var(--ivoire); }
+  .anat-choix button[aria-pressed="true"] .mono { color: var(--vermillon-clair); }
+  .anat-fiche { border-top: 1px solid var(--encre); padding-top: 1.25rem; }
+  .anat-n { color: var(--accent-texte); }
+  .anat-nom { font-size: var(--t-xl); margin: 0.3rem 0 0.8rem; }
+  .anat-m, .table-c { margin: 1.25rem 0 0; }
+  .anat-m div, .table-c div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--filet); font-size: var(--t-s); }
+  .anat-m dt, .table-c dt { font-weight: 600; }
+  .anat-m dd, .table-c dd { margin: 0; text-align: right; color: var(--texte-2); }
+
+  .bloc { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--filet); }
+  .bloc-tete { margin-bottom: 2rem; }
+  .bloc-tete h2 { font-size: var(--t-xxl); margin-top: 0.4rem; }
+  .petit { font-size: var(--t-xs); }
+  .constr-g, .taille-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .constr { width: 100%; height: auto; }
+  .c-logo path { fill: #000; }
+  .c-axe { stroke: var(--vermillon); stroke-dasharray: 6 8; stroke-width: 1.5; }
+  .c-cote { stroke: var(--vermillon); stroke-width: 2; fill: none; }
+  .c-t { font: 500 24px var(--f-mono); fill: var(--vermillon-texte); }
+  .c-t.petit { font-size: 16px; }
+
+  .zone { margin: 0; }
+  .zone-in { padding: clamp(2rem, 6vw, 4rem); outline: 1px dashed var(--vermillon); outline-offset: -1px; background: #fff; position: relative; }
+  .zone-in svg { width: 100%; height: auto; display: block; outline: 1px solid rgba(217, 56, 36, 0.35); }
+  .zone-in svg path, .tailles svg path, .signature svg path, .decl svg path, .interdits svg path { fill: currentColor; }
+  .zone figcaption { margin-top: 0.75rem; font-size: var(--t-s); color: var(--texte-2); }
+  .tailles { display: flex; flex-wrap: wrap; align-items: end; gap: 2rem; }
+  .tailles figure { margin: 0; }
+  .tailles svg { height: auto; display: block; color: #000; }
+  .tailles figcaption { margin-top: 0.6rem; font-size: var(--t-xs); }
+
+  .nuancier { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gouttiere); margin: 2rem 0; }
+  .pastille { display: block; aspect-ratio: 16 / 10; border: 1px solid var(--filet); margin-bottom: 0.75rem; }
+  .nuancier .display { font-size: var(--t-l); }
+  .annot { border-left: 3px solid var(--vermillon); padding: 0.4rem 0 0.4rem 1rem; max-width: 62ch; }
+  .annot .mono { color: var(--accent-texte); margin-right: 0.5rem; }
+
+  .typo-g { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gouttiere); }
+  .specimen { border-top: 1px solid var(--encre); padding-top: 1rem; }
+  .specimen .aa { font-size: clamp(4rem, 9vw, 7rem); line-height: 1; margin: 0.5rem 0; }
+  .cormorant > p:not(.mono):not(.specimen-n) { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+  .inter > p:not(.mono):not(.specimen-n) { font-family: "Inter Variable", Arial, sans-serif; }
+  .signature { display: flex; align-items: center; gap: 1.5rem; margin-top: 2.5rem; padding: 2rem; background: #F4F1EA; color: #000; }
+  .signature svg { width: 5rem; height: auto; }
+  .sig-nom { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0.32em; line-height: 1; }
+  .sig-sous { display: block; font-family: "Inter Variable", Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 0.4rem; }
+
+  .decl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gouttiere); }
+  .decl li { aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; border: 1px solid var(--filet); padding: 1.5rem; }
+  .decl li.large { grid-column: span 3; aspect-ratio: auto; min-height: 11rem; }
+  .decl svg { width: 45%; height: auto; }
+  .decl .mono { position: absolute; left: 0.75rem; bottom: 0.6rem; font-size: 0.625rem; }
+  .noir-blanc { background: #fff; color: #000; } .noir-ivoire { background: #F4F1EA; color: #000; } .blanc-noir { background: #000; color: #fff; }
+  .decl-sig { display: flex; align-items: center; gap: 1.5rem; }
+  .decl-sig svg { width: 5rem; }
+
+  .interdits { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); margin-bottom: 1.5rem; }
+  .i-cadre { display: grid; place-items: center; aspect-ratio: 1; background: #F4F1EA; color: #000; overflow: hidden; position: relative; }
+  .i-cadre::after { content: ""; position: absolute; left: -21%; top: 50%; width: 142%; height: 2px; background: var(--vermillon); opacity: 0.8; transform: rotate(-45deg); }
+  .i-cadre svg { width: 62%; height: auto; overflow: visible; }
+  .i-t { display: block; margin-top: 0.6rem; color: var(--vermillon-texte); }
+  .i-deformer svg { transform: scaleX(1.45) scaleY(0.8); }
+  .i-pivoter svg { transform: rotate(-16deg); }
+  .i-couleur .i-cadre { color: #2F5BD3; }
+  .i-contour svg path { fill: none !important; stroke: #000; stroke-width: 4; }
+  .i-ombre svg { filter: drop-shadow(14px 14px 6px rgba(0, 0, 0, 0.45)); }
+  .i-vase .i-vase { fill: #C9A227; }
+  .i-contraste .i-cadre { background: #5C5850; color: #3E3B36; }
+  .source { border-bottom: 0; }
+
+  @media (max-width: 900px) {
+    .anat-g, .constr-g, .taille-g, .typo-g { grid-template-columns: 1fr; }
+    .anat-dessin { position: static; max-width: 34rem; }
+    .interdits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nuancier, .decl { grid-template-columns: 1fr; }
+    .decl li.large { grid-column: auto; }
+  }
+</style>

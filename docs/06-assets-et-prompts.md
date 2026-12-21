@@ -11,36 +11,46 @@ Toutes ont été regardées une à une. Règle appliquée : **rien de publié qu
 
 > Confirmé par HIBA Hedil (20 décembre 2026) : la personne seule sur les photos retenues, c'est lui.
 
-### Publiées (12) — `src/assets/origines/`
+### Publiées (19) — `src/assets/origines/`
+
+Traitement « isolement » (script `isole.py`, décembre 2026) : en dehors d'un masque adouci autour de HIBA Hedil, flou gaussien fort (rayon ≥ 1,6 % de la largeur), virage vers le papier et trame d'encre légère. Aucun visage de tiers ne reste lisible. Les photos ont été recadrées au plus près quand un tiers restait au bord du masque.
 
 | Fichier | Source Drive (début d'ID) | Traitement | Fiche |
 |---|---|---|---|
 | scout-camp-2019.jpg | 1n7EmmJI | redimensionnée | Foulard |
-| colis-local-scout.jpg | 1Ic5gIBq | — (aucune personne) | Foulard |
-| plateaux-repas.jpg | 15y0DnEE | — (aucune personne) | Foulard |
+| scout-micro-veillee.jpg | 17w3iSKP | isolement : la troupe floutée | Foulard |
+| scout-foulard-trio.jpg | 1hd3Ux8K | recadrée sur la personne du milieu (**identité à confirmer**) | Foulard |
+| scout-chant-plage.jpg | 1Kvd7FGh | isolement, recadrée (**identité à confirmer**) | Foulard |
+| scout-colis-covid.jpg | 1CPrpsQ1 | isolement : les voisins floutés | Foulard |
 | maquillage-clown.jpg | 1BsmsJhU | — | Nez rouge |
-| mascottes.jpg | 1uhHAwX2 | arrière-plan flouté (silhouettes lointaines) | Nez rouge |
+| animation-atelier.jpg | 1g33HpdE | isolement : enfants floutés, vu de dos | Nez rouge |
+| clown-selfie.jpg | 1eZqMo4w | recadrée ; un visage partiel flouté | Nez rouge |
+| joker-bafa.jpg | 1cVMIzpm (24675) | recadrée ; remplace la photo à la cigarette | Nez rouge |
 | pirate-2022.jpg | 1V0lr8WG | recadrée, redimensionnée | Nez rouge |
-| costume-escalier.jpg | 1m_02RcN (24682) | — | Nez rouge |
-| monologue-2026.jpg | 1ZI_7c4S | — | Microphone |
+| animation-costume.jpg | 1rLuRki_ | isolement : personnes de l'arrière-plan floutées | Nez rouge |
+| mascottes.jpg | 1uhHAwX2 | arrière-plan flouté | Nez rouge |
+| animation-foule.jpg | 1be4fzmb | recadrée sur le haut, public flouté, vu de dos | Nez rouge |
+| monologue-2026.jpg | 1ay6OhZ4 (WhatsApp) | recadrée pour retirer la tête d'un spectateur | Microphone |
 | micro-chapeau.jpg | 1NEbFg7Y | — | Microphone |
+| poesie-prix-bibliotheque.jpg | 1LMwjamz | recadrée : les deux autres personnes retirées | Microphone |
+| poesie-certificat.jpg | 1p4gyDZZ | recadrée : les autres personnes retirées | Microphone |
 | decor-theatre.jpg | 11LkHecd | — | Microphone |
-| scene-maison-jeunes.jpg | 1VUgMSwE | recadrée pour exclure une personne au bord gauche | Microphone |
-| formation-photoshop-2020.jpg | 1do9cbIa | recadrée sur l'écran Photoshop : noms et visages des participants retirés | Ordinateur |
+| formation-photoshop-2020.jpg | 1do9cbIa | recadrée sur l'écran : participants retirés | Ordinateur |
+
+Retirées en décembre 2026, à la demande de HIBA Hedil : `colis-local-scout.jpg`, `plateaux-repas.jpg` (photos de repas), `costume-escalier.jpg` (cigarette), `scene-maison-jeunes.jpg`.
 
 ### Non publiées
 
 | ID | Raison |
 |---|---|
 | 1TQ7XzRb | groupe d'enfants identifiables |
-| 1be4fzmb | foule d'enfants et de parents |
 | 1reUJKHd | veillée avec mineurs |
-| 1f4eqhzY, 1hd3Ux8K, 1Kvd7FGh, 1g33HpdE, 1eZqMo4w, 17w3iSKP | scouts mineurs / enfants identifiables |
-| 1pjhpMX4, 1KMds1v2, 1YQtMHyg | participants en situation de handicap identifiables |
-| 1OUihUZn, 1LMwjamz, 1p4gyDZZ, 1CPrpsQ1 | adultes identifiables (remises de prix, groupe) |
-| 1rLuRki_ | costume intéressant, mais plusieurs adultes identifiables derrière |
+| 1f4eqhzY | scouts mineurs identifiables |
+| animation près d'un arbre | un enfant restait visible au bord du masque |
+| veillée au feu | trop abstraite une fois floutée |
+| 1pjhpMX4, 1KMds1v2, 1YQtMHyg | participants en situation de handicap : non publiés, même floutés |
+| 1OUihUZn | adultes identifiables |
 | 1WNzo1mq | doublon basse définition de micro-chapeau |
-| 1cVMIzpm (24675) | doublon de costume-escalier |
 | 1m2xmqvK | capture du dossier BAFA (données personnelles) : seule l'appréciation de l'organisme est citée en texte |
 
 Pour publier l'une d'elles : obtenir l'autorisation écrite des personnes (des responsables légaux pour les mineurs), puis renseigner `autorisation: true` dans le `MediaSlot`.

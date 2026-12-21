@@ -1,5 +1,16 @@
 # 08 — Recette : tests réalisés et résultats
 
+## Recette du 21 décembre 2026 (fusion Projets → Laboratoire, charte, échelle)
+
+- Build : 30 pages + 5 redirections `/projets/…`, aucune erreur.
+- axe-core, 17 pages × 1440 px et 390 px : **aucune violation** (une corrigée : `aria-label` sur un `<p>` dans le slogan).
+- Liens internes de `dist/` : **0 cassé**.
+- Console : aucune erreur sur 7 pages × 2 largeurs.
+- Captures vérifiées : accueil, origines, qui suis-je, laboratoire, charte, essentiel (desktop et 390 × 844).
+
+---
+
+
 Mesures prises le 20 décembre 2026 sur le build statique servi par `astro preview` (Chromium headless, Playwright).
 
 ## Build

@@ -1,14 +1,14 @@
 ---
-import Base from "../../layouts/Base.astro";
-import T from "../../components/T.astro";
-import Qui from "../../components/Qui.astro";
-import Statut from "../../components/Statut.astro";
-import Media from "../../components/Media.astro";
-import Exp from "../../components/Exp.astro";
-import { projets, onVolets, onPersonas, onPersonasComplementaires, onEquipe, type Projet, type Item } from "../../data/projets";
-import { sites, contexteSites, type Site } from "../../data/sites";
-import { isTodo } from "../../data/types";
-import { site } from "../../data/site";
+import Base from "../../../layouts/Base.astro";
+import T from "../../../components/T.astro";
+import Qui from "../../../components/Qui.astro";
+import Statut from "../../../components/Statut.astro";
+import Media from "../../../components/Media.astro";
+import Exp from "../../../components/Exp.astro";
+import { projets, onVolets, onPersonas, onPersonasComplementaires, onEquipe, type Projet, type Item } from "../../../data/projets";
+import { sites, contexteSites, type Site } from "../../../data/sites";
+import { isTodo } from "../../../data/types";
+import { site } from "../../../data/site";
 
 /** Slugs des fiches de sites (le slug « projet-on » est réservé à l'étude de cas). */
 const slugSite = (s: Site) => (s.id === "projet-on" ? "site-projet-on" : s.id);
@@ -25,7 +25,7 @@ const norm = (it: Item) => (typeof it === "string" || isTodo(it) ? { t: it } : i
 /** Scène : ce que le public voit. Coulisses : comment on y est arrivé. */
 const SCENE = new Set(["problematique", "objectifs", "publics", "demarche", "livrables", "resultats", "perspectives"]);
 const sections = p ? p.sections.filter((x) => site.showDrafts || !(x.intro && isTodo(x.intro) && !x.items?.some((i) => !isTodo(norm(i).t)))) : [];
-const fiches = sites.map((x) => ({ href: `/projets/${slugSite(x)}/`, nom: x.nom }));
+const fiches = sites.map((x) => ({ href: `/laboratoire/on/${slugSite(x)}/`, nom: x.nom }));
 const titre = p ? `${p.titre} — étude de cas` : `${s!.nom} — fiche`;
 const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (${s!.urlAffichee}) : ${s!.accroche}`;
 ---
@@ -35,7 +35,7 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
   <article class="etude" data-vue="tout">
     <header class="e-tete">
       <div class="cadre grille e-tete-g">
-        <p class="mono e-fil"><a href="/projets/"><Exp k="2" /> La table de conception</a> / Étude de cas</p>
+        <p class="mono e-fil"><a href="/laboratoire/"><Exp k="2" /> Le laboratoire</a> / <a href="/laboratoire/#programmes">Programmes réalisés</a> / Étude de cas</p>
         <h1 class="display e-titre">{p.titre}</h1>
         <p class="display e-sous">{p.sousTitre.replace(/\.$/, "")}</p>
         <dl class="e-meta">
@@ -180,7 +180,7 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
   <article class="etude fiche" data-vue="tout">
     <header class="e-tete">
       <div class="cadre grille e-tete-g">
-        <p class="mono e-fil"><a href="/projets/"><Exp k="2" /> La table de conception</a> / <a href="/projets/projet-on/">Projet ON</a> / Fiche</p>
+        <p class="mono e-fil"><a href="/laboratoire/"><Exp k="2" /> Le laboratoire</a> / <a href="/laboratoire/#programmes">Programmes réalisés</a> / <a href="/laboratoire/on/projet-on/">Projet ON</a> / Fiche</p>
         <h1 class="display e-titre f-titre">{s.nom}</h1>
         <p class="display e-sous">{s.accroche.replace(/\.$/, "")}</p>
         <p class="e-resume">{contexteSites}</p>
@@ -223,7 +223,7 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
     <nav class="e-suite inverse" aria-label="Retour à l'étude de cas">
       <div class="cadre e-suite-in">
         <span class="mono">Le dispositif complet</span>
-        <a class="display e-suite-t" href="/projets/projet-on/">Projet ON, l'étude de cas <span aria-hidden="true">→</span></a>
+        <a class="display e-suite-t" href="/laboratoire/on/projet-on/">Projet ON, l'étude de cas <span aria-hidden="true">→</span></a>
         <ul class="e-fiches petit">{fiches.filter((f) => f.nom !== s.nom).map((f) => <li><a href={f.href}>{f.nom}</a></li>)}</ul>
       </div>
     </nav>

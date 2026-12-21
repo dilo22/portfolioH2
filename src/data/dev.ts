@@ -1,5 +1,5 @@
 /**
- * H³ — Projets de développement.
+ * H² (laboratoire) — Projets de développement.
  * Repris tels quels de l'ancien portfolio (dilo.homes) : catégorie, descriptions
  * courte / longue / étendue, technologies, tags, liens GitHub et démo.
  * Ajouter un projet = ajouter un objet ; sa page détaillée se crée seule.
@@ -377,6 +377,8 @@ Le projet intègre également un système de suivi pour les QR codes dynamiques,
       "E-commerce accessoires chats + blog, catégories, contenu éditorial.",
     longDescription:
       "Site e-commerce spécialisé : catégories, mise en avant produit, et blog associé. Travail orienté UI et structure des pages pour une navigation claire.",
+    extendedDescription:
+      "En novembre 2026, j'ai monté la boutique MiaouMarket sur Shopify. Elle n'a pas marché : je n'avais pas les moyens de la faire connaître, notamment en publicité.",
     tech: ["HTML", "CSS", "JavaScript"],
     githubUrl: "https://github.com/dilo22/MiaouMarket",
     imagePath: "labo/apps/miaoumarket.png",

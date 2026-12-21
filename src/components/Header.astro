@@ -45,7 +45,8 @@ const path = Astro.url.pathname;
         <p class="mono carte-k">Les pièces — explorer librement</p>
         <ul class="carte-p">
           {puissances.map((p) => <li><a href={p.href}><Exp k={p.key} /> <span>{p.label}</span></a></li>)}
-          <li><a href="/laboratoire/graphisme/"><span class="mono">H³</span> <span>La chambre noire</span></a></li>
+          <li><a href="/laboratoire/graphisme/"><span class="mono">H²</span> <span>La chambre noire</span></a></li>
+          <li><a href="/laboratoire/charte/"><span class="mono">H²</span> <span>La charte du logo</span></a></li>
           <li><a href="/references/"><span class="mono">*</span> <span>Ce que vous n'avez peut-être pas remarqué</span></a></li>
         </ul>
       </div>
@@ -53,7 +54,7 @@ const path = Astro.url.pathname;
         <p class="mono carte-k">Consulter vite</p>
         <ul class="carte-p">
           <li><a href="/essentiel/">L'essentiel en 60 secondes</a></li>
-          <li><a href="/projets/projet-on/">Projet ON — direction de projet</a></li>
+          <li><a href="/laboratoire/on/projet-on/">Projet ON — direction de projet</a></li>
           <li><a href="/la-suite/#contact">Me contacter</a></li>
         </ul>
       </div>
@@ -69,7 +70,7 @@ const path = Astro.url.pathname;
   }
   .barre { display: flex; align-items: center; gap: 1.25rem; min-height: var(--header-h); }
   .marque { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; flex-shrink: 0; }
-  .marque :global(.marque-logo) { width: 2.2rem; height: auto; --c-logo: var(--encre); --c-liaison: var(--vermillon); }
+  .marque :global(.marque-logo) { width: 2.2rem; height: auto; --c-logo: #000; }
   .marque-nom { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; }
   .nav { margin-left: auto; }
   .nav ul { list-style: none; display: flex; gap: clamp(0.6rem, 1.6vw, 1.6rem); }

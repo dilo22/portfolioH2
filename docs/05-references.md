@@ -22,7 +22,8 @@ Source unique : `src/data/references.ts`, rendue sur `/references/`. Chaque réf
 | lambert | J. H. Lambert | loi du cosinus | fait | démo raytracing |
 | van-wijk | van Wijk & Nuij | zoom optimal | fait | caméra de l'accueil |
 | gantt | H. L. Gantt | diagramme de Gantt | fait | accueil 6 |
-| salut | scoutisme | salut scout | personnel | accueil 4 — **à valider avec le mouvement** |
+| salut | scoutisme | salut scout | personnel | accueil 1, origines (foulard) — significations fournies par HIBA Hedil |
+| ecureuil | expression populaire | syndrome de l'écureuil (syllogomanie, DSM-5) | fait | origines, ouverture ; et une mascotte écureuil |
 
 Règle : **aucune citation inventée**. Une seule citation au sens strict (Palo Alto, traduction usuelle signalée). Les phrases de HIBA Hedil viennent de ses propres documents (mini-portfolio de compétences L3).
 L'appréciation de l'organisme BAFA citée dans Origines est recopiée de la capture fournie dans le Drive.

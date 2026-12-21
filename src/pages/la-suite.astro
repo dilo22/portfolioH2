@@ -77,7 +77,7 @@ const horizons = [
           </a>
         ))}
       </svg>
-      <p class="obs-info" data-info-sortie aria-live="polite">Survolez ou parcourez les étoiles au clavier : la lunette les vise.</p>
+      <p class="obs-info" data-info-sortie aria-live="polite">Promenez la souris dans le ciel : la lunette la suit, et s'arrête sur les étoiles. Au clavier, parcourez-les avec Tab.</p>
       <p class="obs-note mono">Coordonnées de la planche dessinée, pas du ciel réel.</p>
     </div>
   </section>
@@ -157,10 +157,27 @@ const horizons = [
     document.querySelectorAll(".astre.vise").forEach((x) => x.classList.remove("vise"));
     a.classList.add("vise");
   };
-  document.querySelectorAll<SVGAElement>(".astre").forEach((a) => {
-    a.addEventListener("pointerenter", () => viser(a));
-    a.addEventListener("focus", () => viser(a));
+  const astres = [...document.querySelectorAll<SVGAElement>(".astre")];
+  astres.forEach((a) => a.addEventListener("focus", () => viser(a)));
+  /* La lunette suit la souris ; près d'une étoile, elle s'y accroche. */
+  const ciel = document.querySelector<SVGSVGElement>(".ciel");
+  const PX = 104, PY = 372;
+  let vise: SVGAElement | null = null;
+  ciel?.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const m = ciel.getScreenCTM();
+    if (!m) return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const proche = astres.find((a) => Math.hypot(Number(a.dataset.x) - p.x, Number(a.dataset.y) - p.y) < 22);
+    if (proche) { if (proche !== vise) { vise = proche; lunette?.classList.remove("suit"); viser(proche); } return; }
+    vise = null;
+    document.querySelectorAll(".astre.vise").forEach((x) => x.classList.remove("vise"));
+    const alt = Math.max(-4, Math.min(88, Math.round((Math.atan2(PY - p.y, p.x - PX) * 180) / Math.PI)));
+    lunette?.classList.add("suit");
+    lunette?.style.setProperty("transform", `rotate(${-alt}deg)`);
+    if (lecture) lecture.textContent = `alt ${alt}° — ciel vide`;
   });
+  astres.forEach((a) => a.addEventListener("pointerenter", () => { vise = a; lunette?.classList.remove("suit"); viser(a); }));
   const b = document.querySelector<HTMLButtonElement>("[data-copier]");
   const st = document.querySelector<HTMLElement>("[data-copie-statut]");
   b?.addEventListener("click", async () => {
@@ -191,8 +208,9 @@ const horizons = [
   .sol-nuit { fill: #171717; }
   .grille { fill: none; stroke: #F1EFE6; stroke-opacity: 0.12; stroke-dasharray: 1 3; }
   .silhouette path { fill: #2E2C28; }
-  .silhouette .sil-liaison { fill: #D93824; fill-opacity: 0.75; }
+
   .lunette { transform: rotate(-30deg); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .lunette.suit { transition: transform 0.18s linear; }
   .tube { fill: #171717; stroke: #CFCBC0; stroke-width: 1.2; }
   .pied { fill: none; stroke: #8A857A; stroke-width: 1.4; }
   .pivot { fill: #CFCBC0; }

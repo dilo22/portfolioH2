@@ -2,11 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Monde from "../components/monde/Monde.astro";
 import Ref from "../components/Ref.astro";
-import T from "../components/T.astro";
+import Slogan from "../components/Slogan.astro";
 import { site } from "../data/site";
 import { chapitres } from "../data/chapitres";
 import { devProjets } from "../data/dev";
-import { todo } from "../data/types";
 import { construireGraphe, dijkstra } from "../lib/graphe";
 import { cameras, sentier, ST, pontY } from "../lib/monde/poi";
 import { salut, SALUT_VIEWBOX } from "../lib/monde/salut";
@@ -43,7 +42,7 @@ const donnees = {
   pente: +((pontY(760) - pontY(700)) / 60).toFixed(4),
 };
 ---
-<Base classe="accueil" description="H² — HIBA Hedil. Un sentier à suivre, dans l'ordre : scoutisme, engagement associatif, animation, poésie, théâtre, informatique, communication. Pour me connaître, il faut y regarder de plus près.">
+<Base classe="accueil" description="H² — HIBA Hedil. Un sentier à suivre, dans l'ordre : scoutisme, engagement associatif, animation, poésie, théâtre, informatique, communication. H² ≠ H + H : je ne suis pas la somme de mes expériences, je suis le produit de leurs rencontres.">
   <Monde graphe={graphe} labels={labels} source={source} chemin={cheminDefaut?.ordre ?? []} />
   <script type="application/json" id="donnees-monde" set:html={JSON.stringify(donnees)} />
 
@@ -58,11 +57,11 @@ const donnees = {
         <div class="ouverture">
           <p class="mono kicker">H² — portfolio</p>
           <h1 id="t-paysage" class="display nom">HIBA Hedil</h1>
-          <p class="devise display">« Pour me connaître, il faut y regarder de plus <em>près</em> »</p>
-          <p class="chapo">Tout mon parcours est dans ce paysage, même si on ne distingue encore rien. Un sentier vermillon relie les étapes dans l'ordre où je les ai vécues : le camp scout, la table, le chapiteau, le micro, la scène, puis le pont de l'informatique et les deux visages de la communication. Chaque défilement vous rapproche de l'une d'elles.</p>
+          <Slogan class="devise" />
+          <p class="chapo">Tout mon parcours tient dans ce paysage. Un sentier relie les étapes, dans l'ordre où je les ai vécues. Suivez-le.</p>
           <div class="acces">
             <a class="bouton plein" href="#scoutisme">Suivre le sentier</a>
-            <a class="bouton" href="/essentiel/">Accéder à l'essentiel</a>
+            <a class="bouton" href="/essentiel/">L'essentiel en 60 s</a>
           </div>
           <p class="indice mono">Départ — tout à gauche, une tente au bord de la forêt</p>
         </div>
@@ -73,25 +72,26 @@ const donnees = {
     <section id="scoutisme" class="chap chap-nuit" data-chapitre="scoutisme" aria-labelledby="t-1">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 1 — Scoutisme</p>
+          <p class="mono planche">2008 · Scoutisme</p>
           <h2 id="t-1" class="display">Faire des liens</h2>
-          <p>Le sentier commence sur le hauban d'une tente, par un nœud plat : deux brins égaux, qui ne tiennent que si chacun passe au bon endroit.<Ref id="noeud-plat" /> Entré enfant, devenu guide : c'est au camp que j'ai appris qu'un groupe ne s'organise pas tout seul.</p>
-          <div class="objets" role="group" aria-label="Objets du camp">
+          <p class="fort">Entré enfant. Guide en 2017.</p>
+          <p>Le sentier commence par un nœud plat : deux brins égaux, qui ne tiennent que si chacun passe au bon endroit.<Ref id="noeud-plat" /></p>
+          <div class="objets" role="group" aria-label="Éclairer un objet du camp">
             <button type="button" data-objet-btn data-objet="feu" aria-pressed="true">Le feu</button>
             <button type="button" data-objet-btn data-objet="boussole" aria-pressed="false">La boussole</button>
             <button type="button" data-objet-btn data-objet="carnet-camp" aria-pressed="false">La tente</button>
-            <button type="button" data-objet-btn data-objet="noeud" aria-pressed="false">Les nœuds</button>
+            <button type="button" data-objet-btn data-objet="noeud" aria-pressed="false">Le nœud</button>
           </div>
-          <div data-objet-panneau="feu"><h3>Le collectif</h3><p>Encadrer des jeunes pendant les activités et les campements. Participer à la mobilisation du groupe pendant la Covid-19. Encourager des élèves lors de leurs premières épreuves du bac.</p></div>
-          <div data-objet-panneau="boussole" hidden><h3>Les valeurs</h3><p>Ce qui oriente : le sens des responsabilités et l'autonomie, appris en encadrant d'autres que soi.</p><T v={todo("Valeurs et devise de mon mouvement scout, à valider avec lui")} /></div>
-          <div data-objet-panneau="carnet-camp" hidden><h3>Les responsabilités</h3><p>Préparer les campements : autorisations, programme d'ateliers éducatifs et de jeux, planification des repas. Trésorier d'un campement : budget, courses, factures conservées, rapport final détaillant chaque dépense.</p></div>
-          <div data-objet-panneau="noeud" hidden><h3>La coordination</h3><p>Organiser des actions de sensibilisation et des campements, contribuer au suivi administratif et financier, faire avec des moyens matériels limités.</p></div>
+          <p data-objet-panneau="feu">Encadrer un groupe.</p>
+          <p data-objet-panneau="boussole" hidden>Savoir où l'on va.</p>
+          <p data-objet-panneau="carnet-camp" hidden>Monter un camp. Tenir ses comptes.</p>
+          <p data-objet-panneau="noeud" hidden>Coordonner, avec peu de moyens.</p>
           <figure class="salut-fig">
             <svg viewBox={SALUT_VIEWBOX} role="img" aria-label="Dessin d'une main faisant le salut scout"><path d={salut} /></svg>
-            <figcaption>Le salut, gravé sur le poteau à côté du feu.<Ref id="salut" /> <T v={todo("Signification du salut dans mon mouvement, à présenter après validation")} /></figcaption>
+            <figcaption>Trois doigts levés, trois devoirs. Le reste du geste a aussi un sens.<Ref id="salut" /></figcaption>
           </figure>
-          <a class="lien-fleche" href="/origines/#foulard">Ouvrir la fiche du foulard</a>
-          <p class="indice mono">Suite — au matin, le sentier mène à une table</p>
+          <a class="lien-fleche" href="/origines/#foulard">La fiche du foulard</a>
+          <p class="indice mono">Suite — au matin, une table</p>
         </article>
       </div>
     </section>
@@ -100,19 +100,19 @@ const donnees = {
     <section id="organisations" class="chap chap-court" data-chapitre="organisations" aria-labelledby="t-2">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 2 — Engagement associatif</p>
+          <p class="mono planche">Engagement associatif</p>
           <h2 id="t-2" class="display">De l'autre côté de la table</h2>
-          <p>Le scoutisme m'a mené vers d'autres organisations. Ici, une main tend un repas à une autre, et des colis attendent. J'ai d'abord reçu, lors de distributions de repas. Je suis aujourd'hui responsable des groupes étudiants de La Garde et de Toulon.<Ref id="mauss" /></p>
+          <p class="fort">Venu pour recevoir. Resté pour coordonner.<Ref id="mauss" /></p>
           <div class="objets" role="group" aria-label="Les trois temps du don">
             <button type="button" data-geste="donner" aria-pressed="false">Donner</button>
             <button type="button" data-geste="recevoir" aria-pressed="true">Recevoir</button>
             <button type="button" data-geste="rendre" aria-pressed="false">Rendre</button>
           </div>
-          <div data-geste-panneau="recevoir"><p>J'y suis d'abord venu comme bénéficiaire. Je sais ce que coûte le fait de demander de l'aide.</p></div>
-          <div data-geste-panneau="donner" hidden><p>Donner, c'est d'abord du temps : coordonner les groupes étudiants de deux sites.</p><T v={todo("Missions précises : planning des bénévoles, logistique, accueil, lien avec l'association")} /></div>
-          <div data-geste-panneau="rendre" hidden><p>Rendre n'était pas un devoir, c'était la suite logique. J'en garde une règle pour chaque projet : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».</p></div>
-          <a class="lien-fleche" href="/origines/#carton">Ouvrir la fiche du carton</a>
-          <p class="indice mono">Suite — le sentier passe sous la falaise et monte sur une scène</p>
+          <p data-geste-panneau="recevoir">D'abord bénéficiaire d'une distribution de repas.</p>
+          <p data-geste-panneau="donner" hidden>Depuis 2023, coordinateur des groupes étudiants de La Garde et de Toulon.</p>
+          <p data-geste-panneau="rendre" hidden>Une règle gardée : ne jamais demander à quelqu'un de prouver qu'il est « précaire ».</p>
+          <a class="lien-fleche" href="/origines/#carton">La fiche du carton</a>
+          <p class="indice mono">Suite — un chapiteau</p>
         </article>
       </div>
     </section>
@@ -121,17 +121,13 @@ const donnees = {
     <section id="animation" class="chap chap-court" data-chapitre="animation" aria-labelledby="t-3">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 3 — Animation</p>
+          <p class="mono planche">2018 · Animation</p>
           <h2 id="t-3" class="display">Le premier métier</h2>
-          <p>Découverte au scoutisme, l'animation est devenue mon premier métier à 18 ans. Un chapiteau, des ballons, un nez rouge posé sur la malle : jardins d'enfants, espaces familiaux, anniversaires, événements bénévoles.</p>
-          <ul class="tirets">
-            <li>Concevoir et animer des activités pour enfants, en les adaptant au lieu, à l'âge et au nombre de participants.</li>
-            <li>Proposer des animations bénévoles, notamment pour des personnes porteuses de trisomie 21.</li>
-            <li>Formation générale BAFA (24 octobre – 4 novembre 2022), validée avec un avis favorable.</li>
-          </ul>
-          <p class="citation-src">« À l'aise face à un groupe, il a su jouer des personnages crédibles afin d'accompagner ses activités. » <span>— appréciation de l'organisme de formation BAFA</span></p>
-          <a class="lien-fleche" href="/origines/#nez-rouge">Ouvrir la fiche du nez rouge</a>
-          <p class="indice mono">Suite — quelques pas plus loin, un micro</p>
+          <p class="fort">18 ans. Un nez rouge. Mes propres contrats.</p>
+          <p>Jardins d'enfants, anniversaires à domicile, un espace familial. Puis le BAFA, en 2022.</p>
+          <p class="citation-src">« À l'aise face à un groupe. » <span>— organisme de formation BAFA</span></p>
+          <a class="lien-fleche" href="/origines/#nez-rouge">La fiche du nez rouge</a>
+          <p class="indice mono">Suite — un micro</p>
         </article>
       </div>
     </section>
@@ -140,12 +136,12 @@ const donnees = {
     <section id="poesie" class="chap chap-court" data-chapitre="poesie" aria-labelledby="t-4">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 4 — Poésie</p>
+          <p class="mono planche">2018 · Poésie</p>
           <h2 id="t-4" class="display">À voix haute</h2>
-          <p>Un club de littérature rejoint un peu par hasard au lycée. Puis des textes dits au micro, lors de plusieurs événements de poésie, et un premier prix dans ma ville : sur le pupitre, le livre ouvert et la rosette.</p>
-          <T v={todo("Nom de l'événement, année et intitulé exact du premier prix de poésie")} />
-          <a class="lien-fleche" href="/origines/#microphone">Ouvrir la fiche du microphone</a>
-          <p class="indice mono">Suite — le même plateau, toutes lumières éteintes</p>
+          <p class="tampon-mini"><span class="mono">21 mars 2018</span> Meilleure poésie de ma ville, compétition scolaire</p>
+          <p>Sur le pupitre : un livre ouvert, une rosette.</p>
+          <a class="lien-fleche" href="/origines/#microphone">La fiche du microphone</a>
+          <p class="indice mono">Suite — le même plateau, lumières éteintes</p>
         </article>
       </div>
     </section>
@@ -154,27 +150,14 @@ const donnees = {
     <section id="theatre" class="chap chap-theatre" data-chapitre="theatre" aria-labelledby="t-5">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 5 — Théâtre</p>
+          <p class="mono planche">Théâtre</p>
           <h2 id="t-5" class="display">De l'autre côté du décor</h2>
-          <p class="didascalie">Les plans du paysage se décrochent : ils étaient suspendus. Le ciel, les falaises, la vallée ne sont que des châssis. Côté cour, une chaise attend dans la poursuite.<Ref id="cour-jardin" /></p>
+          <p class="didascalie">Les plans du paysage se décrochent : ils étaient suspendus.<Ref id="cour-jardin" /></p>
           <button class="bouton" type="button" data-coulisses aria-pressed="false"><span data-libelle>Passer en coulisses</span></button>
-          <div data-face="scene">
-            <h3 class="face-t">Sur scène</h3>
-            <p class="citation">« Le théâtre n'est pas seulement ma passion, c'est mon oxygène. »</p>
-            <ul class="tirets">
-              <li>Plusieurs pièces jouées avec la maison de jeunesse de ma ville.</li>
-              <li>Un monologue lors de la dernière séance du club de théâtre de la fac, le 8 octobre 2026.</li>
-            </ul>
-            <T v={todo("Texte du monologue ou captation à publier (avec sous-titres)")} />
-          </div>
-          <div data-face="coulisses" hidden>
-            <h3 class="face-t">En coulisses</h3>
-            <p class="citation">« Le trac ? Mon meilleur ami ! »</p>
-            <p>Il est toujours là. J'ai appris à le transformer en énergie pour captiver et transmettre. Une soutenance est une scène : un texte, un rythme, un public à convaincre. Le théâtre m'a appris à défendre une idée sans la réciter.<Ref id="goffman" /></p>
-            <T v={todo("Comment je prépare un rôle : répétitions, mémorisation, échauffement, gestion du public")} />
-          </div>
-          <p class="marge">Au fond du plateau, une échelle de guindes monte jusqu'au pont : le mot que tout le monde attend ici ne se prononce pas<Ref id="corde" />.</p>
-          <p class="indice mono">Suite — montez à l'échelle</p>
+          <div data-face="scene"><p class="citation">« Le théâtre n'est pas ma passion. C'est mon oxygène. »</p></div>
+          <div data-face="coulisses" hidden><p class="citation">« Le trac ? Mon meilleur ami ! »<Ref id="goffman" /></p></div>
+          <p class="marge">Une échelle monte jusqu'au pont. Le mot que tout le monde attend ici ne se prononce pas<Ref id="corde" />.</p>
+          <p class="indice mono">Suite — montez</p>
         </article>
       </div>
     </section>
@@ -183,11 +166,12 @@ const donnees = {
     <section id="informatique" class="chap" data-chapitre="informatique" aria-labelledby="t-6">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 6 — Licence d'informatique</p>
+          <p class="mono planche">2020 → 2026 · Informatique</p>
           <h2 id="t-6" class="display">Le plus court chemin</h2>
-          <p>Le pont est la liaison du logo. Sous son tablier pendent onze de mes projets de développement, et chaque arc relie deux projets qui partagent vraiment une technologie ou un domaine.<Ref id="dijkstra" /></p>
+          <p class="fort">Six ans de licence. Les plus durs. Pas lâché.</p>
+          <p>Sous le pont pendent onze de mes programmes, reliés par leurs technologies communes.<Ref id="dijkstra" /></p>
           <fieldset class="destinations">
-            <legend>Départ : <em>Plus court chemin</em>, mon projet de géométrie algorithmique. Choisissez l'arrivée</legend>
+            <legend>Depuis <em>Plus court chemin</em>, aller vers</legend>
             {choix.slice(1).map(([id, label]) => (
               <label><input type="radio" name="destination" value={id} checked={id === cibleDefaut} /> {label}</label>
             ))}
@@ -195,9 +179,9 @@ const donnees = {
           <p class="sortie" data-chemin-sortie aria-live="polite">
             {cheminDefaut ? <>Distance {String(cheminDefaut.distance).replace(".", ",")} : {cheminDefaut.ordre.map((id) => labels[id]).join(" → ")}</> : "Aucun chemin."}
           </p>
-          <p class="marge">Poids d'un arc : 12 ÷ nombre de points communs. Le calcul est fait par l'algorithme de Dijkstra, dans votre navigateur. La théorie des graphes est née d'un problème de ponts<Ref id="euler" /> ; et la mesure de l'information s'appelle H<Ref id="shannon" />.</p>
-          <a class="lien-fleche" href="/laboratoire/">Entrer dans le laboratoire</a>
-          <p class="indice mono">Suite — en haut du pont, deux visages se font face</p>
+          <p class="marge">Tout a commencé par un problème de ponts<Ref id="euler" />. Et l'information se mesure en H<Ref id="shannon" />.</p>
+          <a class="lien-fleche" href="/laboratoire/">Le laboratoire</a>
+          <p class="indice mono">Suite — deux visages se font face</p>
         </article>
       </div>
     </section>
@@ -206,21 +190,21 @@ const donnees = {
     <section id="communication" class="chap" data-chapitre="communication" aria-labelledby="t-7">
       <div class="porte">
         <article class="panneau">
-          <p class="mono planche">Étape 7 — Licence d'information-communication</p>
+          <p class="mono planche">2026 · Information-communication</p>
           <h2 id="t-7" class="display">Entre les lignes</h2>
-          <p>L3 Information-Communication à Ingémédia, Université de Toulon. Les deux fûts du logo sont deux profils, et la liaison détache la tête du second : elle peut glisser. Faites varier la distance qui les sépare : chaque distance appelle une autre manière de communiquer.<Ref id="hall" /></p>
+          <p>L3 à Ingémédia, Université de Toulon. Éloignez les deux visages.<Ref id="hall" /></p>
           <label class="curseur">
             <span class="mono">Distance entre les deux personnes</span>
             <input type="range" min="15" max="600" step="5" value="80" data-distance />
             <output class="mono" data-distance-sortie>80 cm — distance personnelle</output>
           </label>
           <div class="zones">
-            <div data-zone="intime" hidden><h3>Intime</h3><p>Écrire et dire des textes : une parole qui se travaille de très près.</p></div>
-            <div data-zone="personnelle"><h3>Personnelle</h3><p>Le travail en équipe. Écouter les propositions de chacun avant de réagir : c'est même l'un de mes chantiers en cours.</p></div>
-            <div data-zone="sociale" hidden><h3>Sociale</h3><p>Animer un groupe, encadrer des jeunes en campement, initier des débutants aux bases de Photoshop. Lire une salle en temps réel.<Ref id="jakobson" /></p></div>
-            <div data-zone="publique" hidden><h3>Publique</h3><p>La scène et la soutenance : un texte, un rythme, un public à convaincre. Même à cette distance, on ne peut pas ne pas communiquer.<Ref id="palo-alto" /></p></div>
+            <div data-zone="intime" hidden><p>Écrire. Dire. De très près.</p></div>
+            <div data-zone="personnelle"><p>L'équipe. Écouter avant de répondre.</p></div>
+            <div data-zone="sociale" hidden><p>Le groupe. Lire une salle en temps réel.<Ref id="jakobson" /></p></div>
+            <div data-zone="publique" hidden><p>La scène. On ne peut pas ne pas communiquer.<Ref id="palo-alto" /></p></div>
           </div>
-          <p class="marge">Un exemple parmi les projets de la licence : le projet ON, mené en équipe pour un commanditaire réel, que j'ai coordonné. <a href="/projets/projet-on/">Voir le projet</a>. Le corps parle avant la voix<Ref id="birdwhistell" />.</p>
+          <p class="marge">Le corps parle avant la voix<Ref id="birdwhistell" />.</p>
           <p class="indice mono">Suite — reculez</p>
         </article>
       </div>
@@ -231,10 +215,12 @@ const donnees = {
       <div class="porte">
         <div class="fin">
           <h2 id="t-fin" class="display">{site.final}</h2>
-          <p>Les deux falaises étaient les fûts du H, le pont sa liaison, et le sentier finissait dans l'exposant. Tout ce que vous venez de traverser tenait dans ces deux lettres.<Ref id="h2" /></p>
+          <p>Les falaises étaient les jambages du H. Le pont, son fil. Le sentier finissait dans le 2.<Ref id="h2" /></p>
+          <p class="fin-defi">Ce logo cache sept signes. Combien en avez-vous vu ?</p>
           <ul class="fin-liens">
-            <li><a class="bouton plein" href="/projets/">Les projets</a></li>
+            <li><a class="bouton plein" href="/laboratoire/charte/">Les sept signes</a></li>
             <li><a class="bouton" href="/qui-suis-je/">Le parcours</a></li>
+            <li><a class="bouton" href="/origines/">Les objets</a></li>
             <li><a class="bouton" href="/la-suite/#contact">Me contacter</a></li>
           </ul>
           <a class="lien-fleche" href="/references/">Ce que vous n'avez peut-être pas remarqué</a>
@@ -272,8 +258,10 @@ const donnees = {
   }
   .kicker { color: var(--accent-texte); margin-bottom: 0.75rem; }
   .nom { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.8rem); letter-spacing: -0.02em; margin-bottom: 0.9rem; }
-  .devise { font-size: var(--t-l); font-style: italic; line-height: 1.25; margin-bottom: 1.1rem; }
-  .devise em { color: var(--accent-texte); }
+  .ouverture :global(.devise) { font-size: var(--t-l); line-height: 1.2; margin-bottom: 1.25rem; }
+  .fort { font-family: var(--f-display); font-size: var(--t-l) !important; line-height: 1.2; }
+  .tampon-mini { display: inline-grid; gap: 0.15rem; border: 2px solid var(--vermillon-texte); color: var(--vermillon-texte); padding: 0.55rem 0.8rem; transform: rotate(-2deg); font-family: var(--f-display); font-size: var(--t-m, 1.05rem) !important; line-height: 1.2; }
+  .fin-defi { font-family: var(--f-display); font-style: italic; font-size: var(--t-l); }
   .chapo { color: var(--texte-2); max-width: 46ch; }
   .acces { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1.25rem; }
   .indice { color: var(--texte-2); margin: 1.25rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--filet); text-transform: none; letter-spacing: 0; }
