@@ -214,7 +214,7 @@ export const objets: Objet[] = [
       "Le laboratoire (H²) en est la suite directe. Ce site aussi : une identité conçue, dessinée et codée par la même personne.",
     medias: [
       { alt: "Affiche « Photoshop online courses »", src: "labo/affiches/poster-01.jpg", legende: "Affiche de la formation Photoshop en ligne, 2020." },
-      { src: "origines/formation-photoshop-2020.jpg", alt: "Écran partagé de Photoshop : une affiche en cours de montage, panneau des calques ouvert", legende: "Pendant la formation Photoshop en visioconférence, 26 décembre 2020. Capture recadrée sur l'écran partagé : les participants n'apparaissent pas." },
+      { src: "origines/formation-photoshop-2020.jpg", alt: "Écran partagé de Photoshop : une affiche en cours de montage, panneau des calques ouvert", legende: "Pendant la formation Photoshop en visioconférence, 26 décembre 2020." },
     ],
   },
 ];
