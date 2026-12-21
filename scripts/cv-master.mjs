@@ -1,4 +1,5 @@
 // Génère cv/CV-HIBA-Hedil-master-CIMPN.pdf (A4, une page) et sa source HTML.
+// Le CV proposé sur le site est une copie : cp cv/CV-HIBA-Hedil-master-CIMPN.pdf public/cv/CV-Hedil-HIBA.pdf
 // Usage : NODE_PATH=$(npm root -g) PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/cv-master.mjs
 // Identité : charte H² — logo noir, Cormorant Garamond (titres) + Inter (texte), rouge réservé aux repères.
 // Contenu : CV existant (public/cv/CV-Hedil-HIBA.pdf) + informations fournies par HIBA Hedil. Rien d'inventé.
