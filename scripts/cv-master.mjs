@@ -64,17 +64,17 @@ footer{display:flex;justify-content:space-between;align-items:end;border-top:.5p
     <p class="sous">Portfolio · Projets numériques et communication</p>
     <p class="cible">Candidature au master CIMPN — Ingémédia, Université de Toulon</p>
   </div>
-  <div class="contact">Toulon<br>07 67 83 61 87<br>hibahedil8@gmail.com<br>dilo.homes · github.com/dilo22</div>
+  <div class="contact">Toulon<br>07 67 83 61 87<br>hibahedil8@gmail.com<br>h2.dilo.homes<br>github.com/dilo22</div>
 </header>
 
-<p class="accroche">Diplômé d'une licence d'informatique et étudiant en L3 Information-Communication à Ingémédia, je dirige une équipe de six étudiants sur un projet d'inclusion numérique à Toulon. Je souhaite rejoindre le master CIMPN pour approfondir le pilotage de projets web et la conception de services adaptés aux publics.</p>
+<p class="accroche">Diplômé d'une licence d'informatique et étudiant en L3 Information-Communication à Ingémédia, je souhaite rejoindre le master CIMPN pour approfondir le pilotage de projets web et la conception de services adaptés aux publics.</p>
 
 <div class="g"><main>
 <section><h2><i>01</i> Projets numériques</h2>
 ${entree("Projet ON / Direction de projet", "Com'Osé · Ingémédia", "2026 – en cours", [
   "Coordination des contributions en rédaction, communication, graphisme et audiovisuel d'une équipe de six étudiants.",
   "Conception d'un dispositif d'inclusion numérique pour la métropole de Toulon : don de matériel, ateliers de proximité, tutoriels.",
-  "Trois sites en ligne : labalise.info, on.labalise.info et un outil de gestion. Première soutenance le 11 décembre 2026 : l'idée est validée.",
+  "Trois sites en ligne : labalise.info, on.labalise.info et un outil de gestion.",
 ])}
 ${entree("H² / Identité et portfolio", "projet personnel", "2026", [
   "Logo, charte graphique de 16 pages et site portfolio conçus, dessinés et développés seul (Astro, accessibilité testée).",
@@ -105,7 +105,7 @@ ${entree("Animateur événementiel indépendant", "Bizerte, Tunisie", "2018 – 
 
 <section><h2><i>03</i> Formation</h2>
 ${entree("L3 Information-Communication", "Ingémédia · Université de Toulon", "Depuis 2026")}
-${entree("Licence Informatique", "Université de Toulon", "Obtenue en 2026")}
+${entree("Licence Informatique", "Université de Toulon", "2020 – 2026")}
 ${entree("BAFA, formation générale", "IMSAT · La Garde", "2022")}
 ${entree("Baccalauréat, section informatique", "", "2020")}
 </section>
@@ -115,14 +115,13 @@ ${entree("Baccalauréat, section informatique", "", "2020")}
 <section class="bloc"><h2><i>04</i> Engagements</h2>
 <p><b>Guide scout</b> · Scouts Tunisiens<br><span class="k">2008 – 2020</span>Membre, puis guide en 2017. Encadrement de jeunes, organisation de camps ; trésorier d'un campement : budget, achats, bilan des dépenses.</p>
 <p><b>Solidarité étudiante</b><br><span class="k">Depuis 2023</span>Responsable des groupes de distribution de repas de La Garde et de Toulon.</p>
-<p><b>Scène</b><br>Pièces avec la maison de jeunesse ; monologue au club de théâtre de la fac (8 octobre 2026).</p>
+<p><b>Théâtre et art oratoire</b><br>À l'aise sur scène comme à l'oral : jouer, dire un texte, porter une parole devant un public.</p>
 </section>
-<div class="tampon"><span>21 mars 2018</span>Meilleure poésie de ma ville, compétition scolaire</div>
 
 <section class="bloc"><h2><i>05</i> Compétences</h2>
 <p><span class="k">Gestion de projet</span>Coordination d'équipe, budget, organisation d'événements.</p>
 <p><span class="k">Communication</span>Prise de parole, animation de groupes, interview, écriture.</p>
-<p><span class="k">Création visuelle</span>Illustrator, Photoshop, Premiere Pro ; initiations à Photoshop animées.</p>
+<p><span class="k">Création visuelle</span>Illustrator, Photoshop, Premiere Pro.</p>
 <p><span class="k">Développement</span>Python, C/C++, SQL, HTML, CSS, JavaScript, TypeScript, React, GitHub, GitLab.</p>
 </section>
 
