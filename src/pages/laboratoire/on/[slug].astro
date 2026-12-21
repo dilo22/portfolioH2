@@ -62,7 +62,7 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
         <ul aria-label="Légende">
           <li><span class="qui" data-who="moi">Moi</span></li>
           <li><span class="qui" data-who="equipe">Nous</span></li>
-          <li><span class="draft-mini">À faire</span> à compléter</li>
+          {site.showDrafts && <li><span class="draft-mini">À faire</span> à compléter</li>}
           <li><Statut s="Réalisé" /> fait</li>
           <li><Statut s="Hypothèse" /> supposé</li>
         </ul>
@@ -196,7 +196,7 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
         </div>
         <ul aria-label="Légende">
           <li><span class="qui" data-who="moi">Moi</span></li>
-          <li><span class="draft-mini">À faire</span> à compléter</li>
+          {site.showDrafts && <li><span class="draft-mini">À faire</span> à compléter</li>}
           <li><Statut s={s.statut === "En ligne" ? "Réalisé" : "Prototype réalisé"} /> {s.statut.toLowerCase()}</li>
         </ul>
       </div>

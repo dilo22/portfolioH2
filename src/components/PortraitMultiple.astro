@@ -5,6 +5,7 @@
  * comme des feuilles de papier calque. Chaque calque = une facette attestée.
  */
 import { hibaStem } from "../lib/logo";
+import { site } from "../data/site";
 const calques = [
   { id: "scout", nom: "Le scout", fait: "Entré enfant, devenu guide.", lien: "/origines/#foulard" },
   { id: "animateur", nom: "L'animateur", fait: "Premier métier à 18 ans.", lien: "/origines/" },
@@ -30,7 +31,7 @@ const calques = [
         <li><button type="button" data-c={c.id} aria-pressed="false"><span class="nom">{c.nom}</span><span class="fait">{c.fait}</span></button></li>
       ))}
     </ul>
-    <p class="note mono">Le profil est celui du logo, pas un visage dessiné. <span class="draft">Portrait photographique à fournir, si vous le souhaitez</span></p>
+    <p class="note mono">Le profil est celui du logo, pas un visage dessiné. {site.showDrafts && <span class="draft">Portrait photographique à fournir, si vous le souhaitez</span>}</p>
   </figcaption>
 </figure>
 
