@@ -27,27 +27,20 @@ Tous viennent des exports de la créatrice (dossier Drive « Hors cadre », déc
 - Vidéos converties depuis les GIF exportés : `logo-animation.mp4` (1280 × 720, 5 s, 80 Ko) et `affiche-vivante.mp4` (720 × 900, 8 s, 750 Ko). H.264, sans son.
 - Couleurs et typographies relevées sur la planche 05. Aucun code CMJN n'a été déduit : seul le bleu campagne a un CMJN, celui de la planche (C89 M71 J0 N0).
 
-## Ressources manquantes
+## Ressources
 
-Le connecteur Drive refuse les fichiers de plus de 10 Mo. Les exports suivants n'ont donc pas pu être récupérés. La page affiche à leur place un emplacement en pointillés qui décrit le visuel attendu, et la page reste en `noindex` tant qu'il en manque.
+Toutes les ressources attendues sont intégrées. La page n'est plus en `noindex`.
 
-| Section | Fichier à déposer | Dimensions conseillées | Original trop lourd |
-|---|---|---|---|
-| 08 Affichage urbain | `src/assets/hors-cadre/affiches-mur.jpg` | 2880 × 1620 | 08_Affichage_Urbain (21 Mo) |
-| 09 Billetterie | `src/assets/hors-cadre/billetterie.jpg` | 2880 × 1620 | 09_Billetterie (18 Mo) |
-| 10 Accréditations | `src/assets/hors-cadre/badges.jpg` | 2880 × 1620 | 10_Accreditations (16,5 Mo) |
-| 12 Smartphone | `src/assets/hors-cadre/smartphone.jpg` (ou `public/hors-cadre/smartphone.mp4`) | 2880 × 1800 | 12_Smartphone (12 Mo) |
-| 13 Tote bags | `src/assets/hors-cadre/totebags.jpg` | 2880 × 1800 | 13_Tote_Bags (16 Mo) |
-| 06 Danseuse (vidéo) | `public/hors-cadre/danseuse.mp4` | 1920 × 1080, H.264, sans son | HC_06_Danseuse_Behance.gif (16,7 Mo) |
+Les cinq mises en situation trop lourdes en PNG (plus de 10 Mo pour le connecteur Drive) ont été fournies en JPEG dans un second dossier (« HC_Behance_Presentation_*.jpg ») puis ramenées à 2880 px de large : `affiches-mur`, `billetterie`, `badges`, `smartphone`, `totebags`.
+La vidéo de la danseuse vient de `HC_06_Danseuse_Behance_Leger.gif` (960 × 540, 6 s), convertie en `public/hors-cadre/danseuse.mp4` (240 Ko). Le slogan est dans l'image : le titre HTML de la section reste lisible par les lecteurs d'écran seulement. Image d'attente : la dernière image du GIF.
 
-Formats : JPEG (qualité 85–90) ou WebP, sous 10 Mo. Il suffit de déposer le fichier sous ce nom puis de relancer `npm run build` : l'emplacement est remplacé automatiquement, sans toucher au code.
+Améliorations possibles :
+- un export MP4 1920 × 1080 de la danseuse depuis After Effects (plus net que le GIF agrandi) ;
+- l'animation originale du logo en MP4 ;
+- billets séparés (`billet-bleu`, `billet-ivoire`, `billet-noir` et versos) pour un éventail interactif ;
+- les sources des photographies employées dans les montages, pour les créditer.
 
-Facultatif, pour aller plus loin :
-- billets séparés `billet-bleu`, `billet-ivoire`, `billet-noir` et leurs versos `-verso` : ils permettraient l'éventail et le retournement recto/verso (non construits tant que les fichiers n'existent pas) ;
-- l'animation originale du logo en MP4 (meilleure qualité que la conversion depuis le GIF) ;
-- les sources des photographies utilisées dans les montages, pour les créditer.
-
-Pour masquer les emplacements sans attendre les fichiers : `emplacementsVisibles = false` dans `src/data/hors-cadre.ts` (les sections sans visuel se replient ; la page reste en `noindex` tant que des fichiers manquent).
+Mécanisme conservé pour l'avenir : un fichier déposé sous `src/assets/hors-cadre/<id>.jpg` ou `public/hors-cadre/<id>.mp4` est détecté au build ; une ressource attendue absente s'affiche en emplacement réservé (`emplacementsVisibles`) et remet la page en `noindex`, sauf si elle est marquée `facultative`.
 
 ## Animations
 

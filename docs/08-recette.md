@@ -67,6 +67,7 @@ Accueil, nouveau parcours chronologique (paysage, camp, nœud, salut, table, cha
 - Clavier : visionneuse (Entrée, flèches, Échap, focus rendu au lien), étapes du logo, boutons Pause et flottement.
 - Vidéos : en pause hors écran, lecture à l'écran, muettes, en boucle, `playsinline`, image d'attente ; bouton Pause/Lecture.
 - Mouvement réduit : aucune animation en cours, vidéos en pause, astronaute immobile au défilement, bouton de flottement masqué.
-- SEO : titre « HORS CADRE — Identité visuelle et motion design | Hedil HIBA », description, image de partage, URL canonique ; `noindex` tant que des ressources manquent.
-- Poids (Chromium, cache vide) : 680 Ko au chargement à 390 px, 800 Ko à 1440 px ; 1,8 à 2,2 Mo en parcourant toute la page (images en `lazy`, vidéos en `preload="none"`).
+- SEO : titre « HORS CADRE — Identité visuelle et motion design | Hedil HIBA », description, image de partage, URL canonique ; page indexable depuis l'intégration des dernières ressources.
+- Toutes ressources intégrées (second passage) : axe sans violation, aucun débordement de 320 à 1920 px, aucune image cassée, vidéos en pause hors écran.
+- Poids (Chromium, cache vide) : 680 Ko au chargement à 390 px, 800 Ko à 1440 px ; 2,1 à 2,8 Mo en parcourant toute la page (images en `lazy`, vidéos en `preload="none"`).
 - Non testé : Safari et Firefox réels, lecteurs d'écran réels, mesures Lighthouse.

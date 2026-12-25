@@ -27,6 +27,7 @@ const etapes = await Promise.all([1, 2, 3].map((n) => I(`logo-etape-${n}`)));
 const construction = await I("logo-construction");
 const danseusePoster = await I("danseuse-poster");
 const danseuseVideo = hcVideo("danseuse");
+const danseuseVideoPoster = await hcImage("danseuse-video-poster");
 const imgAffiches = await Promise.all(affiches.map(async (a) => ({ ...a, img: await I(a.id) })));
 const vivantePoster = await I("affiche-vivante-poster");
 const vivante = hcVideo("affiche-vivante");
@@ -50,7 +51,8 @@ const grands = {
 };
 
 const manquantes = await hcManquantes();
-const versionDeTravail = emplacementsVisibles && manquantes.length > 0;
+const bloquantes = manquantes.filter((m) => !m.facultative);
+const versionDeTravail = emplacementsVisibles && bloquantes.length > 0;
 const cc = calques.couverture;
 const kc = calques.concept;
 const pc = (v: number) => `${(v / kc.largeur) * 100}%`;
@@ -62,7 +64,7 @@ const bleuEcran = couleurs[0].hex;
   image="/og-hors-cadre.jpg"
   imageAlt="HORS CADRE : l'astronaute relié à son câble bleu à côté du logo blanc, sur fond bleu électrique"
   type="article"
-  noindex={manquantes.length > 0}
+  noindex={bloquantes.length > 0}
   classe="page-hc"
 >
   <nav class="hc-fil" aria-label="Fil d'Ariane">
@@ -75,8 +77,8 @@ const bleuEcran = couleurs[0].hex;
   {versionDeTravail && (
     <aside class="hc-travail" aria-label="Version de travail">
       <details class="cadre">
-        <summary class="mono">Version de travail : {manquantes.length} ressources restent à intégrer (emplacements en pointillés)</summary>
-        <ul>{manquantes.map((m) => <li><strong>{m.section}</strong> — {m.type === "video" ? `public/hors-cadre/${m.id}.mp4` : `src/assets/hors-cadre/${m.id}.jpg`} ({m.l} × {m.h} px). {m.note}</li>)}</ul>
+        <summary class="mono">Version de travail : {bloquantes.length} ressources restent à intégrer (emplacements en pointillés)</summary>
+        <ul>{bloquantes.map((m) => <li><strong>{m.section}</strong> — {m.type === "video" ? `public/hors-cadre/${m.id}.mp4` : `src/assets/hors-cadre/${m.id}.jpg`} ({m.l} × {m.h} px). {m.note}</li>)}</ul>
       </details>
     </aside>
   )}
@@ -198,10 +200,10 @@ const bleuEcran = couleurs[0].hex;
 
   <!-- 06 LA DANSEUSE -->
   <section class="hc-danse" aria-labelledby="hc-danse-t" data-hc-vu>
-    <h2 id="hc-danse-t" class="hc-titre hc-danse-t">24 images par seconde<br />Une qui danse</h2>
+    <h2 id="hc-danse-t" class:list={["hc-titre hc-danse-t", { "sr-only": danseuseVideo }]}>24 images par seconde<br />Une qui danse</h2>
     {danseuseVideo ? (
       <figure class="hc-video hc-danse-media">
-        <video data-hc-video muted loop playsinline preload="none" width="1920" height="1080" poster={(await getImage({ src: danseusePoster, format: "webp", quality: 85, width: 1920 })).src} aria-label="La danseuse passe par quatre poses, de recroquevillée à l'envol, et la dernière déborde du cadre bleu">
+        <video data-hc-video muted loop playsinline preload="none" width="960" height="540" poster={danseuseVideoPoster ? (await getImage({ src: danseuseVideoPoster, format: "webp", quality: 88 })).src : undefined} aria-label="Sous le slogan « 24 images par seconde, une qui danse », la danseuse apparaît en quatre poses, de recroquevillée à l'envol ; un cadre bleu se trace et la dernière pose le déborde">
           <source src={danseuseVideo} type="video/mp4" />
         </video>
         <button type="button" class="hc-pause" data-hc-pause aria-pressed="false">Pause</button>
@@ -267,13 +269,13 @@ const bleuEcran = couleurs[0].hex;
         {(billetterie || emplacementsVisibles) && (
           <figure class="hc-fest-billets">
             {billetterie ? <Image src={billetterie} alt={attendues.billetterie.alt} widths={[900, 1600, 2400]} sizes="(min-width: 900px) 60vw, 100vw" /> : <HCSlot a={attendues.billetterie} />}
-            <figcaption class="hc-note">Bleu, ivoire, noir : un billet par affiche.</figcaption>
+            <figcaption class="hc-note">Bleu, ivoire, noir : un billet par affiche, et son verso.</figcaption>
           </figure>
         )}
         {(badges || emplacementsVisibles) && (
           <figure class="hc-fest-badges">
             {badges ? <Image src={badges} alt={attendues.badges.alt} widths={[900, 1600, 2400]} sizes="(min-width: 900px) 40vw, 100vw" /> : <HCSlot a={attendues.badges} />}
-            <figcaption class="hc-note">Staff · Presse · Artiste</figcaption>
+            <figcaption class="hc-note">Staff · Artiste · Presse</figcaption>
           </figure>
         )}
       </div>
