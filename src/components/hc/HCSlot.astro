@@ -1,0 +1,26 @@
+---
+/** Emplacement réservé d'une ressource HORS CADRE manquante : jamais une fausse création. */
+import { emplacementsVisibles, type Attendue } from "../../data/hors-cadre";
+interface Props { a: Attendue; ton?: "clair" | "sombre" | "bleu"; class?: string }
+const { a, ton = "clair", class: cls } = Astro.props;
+const fichier = a.type === "video" ? `public/hors-cadre/${a.id}.mp4` : `src/assets/hors-cadre/${a.id}.jpg`;
+---
+{emplacementsVisibles && (
+  <figure class:list={["hc-slot", `hc-slot-${ton}`, cls]} style={`aspect-ratio:${a.l} / ${a.h}`} data-emplacement={a.id}>
+    <figcaption>
+      <span class="hc-slot-k">Ressource à intégrer — {a.section}</span>
+      <span class="hc-slot-t">{a.alt}</span>
+      <span class="hc-slot-f">{fichier} · {a.l} × {a.h} px · {a.format}</span>
+    </figcaption>
+  </figure>
+)}
+<style>
+  .hc-slot { position: relative; display: grid; place-items: center; width: 100%; border: 1px dashed currentColor; padding: clamp(1rem, 3vw, 2rem); text-align: center; }
+  .hc-slot-clair { color: #4f4b44; background: #ebe7dc; }
+  .hc-slot-sombre { color: #a8a398; background: #141414; }
+  .hc-slot-bleu { color: #dfe3ff; background: #1f33e0; }
+  .hc-slot figcaption { display: grid; gap: 0.5rem; max-width: 52ch; }
+  .hc-slot-k, .hc-slot-f { font-family: var(--hc-mono, monospace); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hc-slot-f { text-transform: none; word-break: break-word; }
+  .hc-slot-t { font-size: 1rem; line-height: 1.35; }
+</style>

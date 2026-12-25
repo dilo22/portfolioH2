@@ -17,5 +17,6 @@ export default defineConfig({
     "/projets/la-balise/": "/laboratoire/on/la-balise/",
     "/projets/site-projet-on/": "/laboratoire/on/site-projet-on/",
     "/projets/on-gere/": "/laboratoire/on/on-gere/",
+    "/projets/hors-cadre/": "/laboratoire/graphisme/hors-cadre/",
   },
 });

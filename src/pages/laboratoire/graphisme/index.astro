@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import LaboNav from "../../../components/LaboNav.astro";
+import Galerie from "../../../components/Galerie.astro";
+import Visionneuse from "../../../components/Visionneuse.astro";
+import Logo from "../../../components/Logo.astro";
+import HCEntree from "../../../components/hc/HCEntree.astro";
+import { selection, carnet } from "../../../data/graphisme";
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/labo/**/*.{jpg,png,webp}");
+const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img: (await all[`/src/assets/${p.src}`]()).default })));
+---
+<Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; la charte de H² ; un carnet de voyage illustré ; des pièces pour des associations. Par HIBA Hedil.">
+  <PageHead k="2" label="La chambre noire" titre="Ce que je<br /><em>dessine</em>" inverse>
+    <p>Des projets complets, de l'idée au dernier support. En tête : HORS CADRE, l'identité d'un festival de cinéma qui n'existe pas encore.</p>
+  </PageHead>
+  <LaboNav />
+
+  <section class="cadre une" aria-label="Projet principal">
+    <p class="mono une-k"><span>Projet 01</span><span>Direction artistique</span></p>
+    <HCEntree />
+  </section>
+
+  <section class="cadre autres" aria-labelledby="autres-t">
+    <h2 id="autres-t" class="mono autres-t">Autres projets</h2>
+
+    <article class="projet projet-charte">
+      <a class="projet-visuel charte-visuel" href="/laboratoire/charte/" aria-label="La charte de H² : lire la charte du logo">
+        <Logo decoratif class="charte-logo" />
+      </a>
+      <div class="projet-texte">
+        <p class="mono">Projet 02 · 2026 · Identité de ce portfolio</p>
+        <h3 class="display">La charte H²</h3>
+        <p>Deux visages, un vase, un fil : le logo de ce site cache sept signes. Construction, zone de protection, couleurs et interdits.</p>
+        <a class="lien-fleche" href="/laboratoire/charte/">Lire la charte</a>
+      </div>
+    </article>
+
+    <article id={carnet.id} class="projet projet-carnet" aria-labelledby="carnet-t">
+      <div class="projet-texte">
+        <p class="mono">Projet 03 · Illustration et mise en page</p>
+        <h3 id="carnet-t" class="display">{carnet.titre}</h3>
+        <p>{carnet.intro}</p>
+      </div>
+      <div class="projet-visuel">
+        <Galerie id="carnet" format="page" colonnes={6} items={carnet.pages.map((src, i) => ({ src, alt: i === 0 ? "Carnet de voyage — couverture" : i === carnet.pages.length - 1 ? "Carnet de voyage — dos" : `Carnet de voyage — page ${i}` }))} />
+      </div>
+    </article>
+
+    <article id={selection.id} class="projet projet-commandes" aria-labelledby="cmd-t">
+      <div class="projet-texte">
+        <p class="mono">Projet 04 · Commandes · 2019 — 2022</p>
+        <h3 id="cmd-t" class="display">{selection.titre}</h3>
+        <p>{selection.intro}</p>
+      </div>
+      <ul class="commandes" data-galerie="commandes">
+        {pieces.map((p, i) => (
+          <li class:list={[`c-${p.format}`]}>
+            <a href={p.img.src} data-i={i} data-alt={p.titre} data-titre={p.titre} aria-label={`${p.titre} — agrandir`}>
+              <Image src={p.img} alt={p.titre} widths={[320, 520, 760].filter((w) => w <= p.img.width)} sizes="(min-width: 900px) 22vw, 45vw" format="webp" quality={78} loading="lazy" />
+            </a>
+            <p class="mono-n c-legende">{p.titre}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </section>
+
+  <Visionneuse />
+</Base>
+
+<style>
+  .une { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
+  .une-k { display: flex; justify-content: space-between; border-bottom: 1px solid var(--encre); padding-bottom: 0.75rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+  .autres { padding-block: 0 clamp(4rem, 8vw, 7rem); }
+  .autres-t { border-top: 1px solid var(--encre); padding-top: 0.75rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .projet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gouttiere); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--filet); }
+  .projet h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; }
+  .projet-texte .mono { color: var(--accent-texte); }
+  .projet-texte p:not(.mono) { max-width: 44ch; color: var(--texte-2); }
+  /* La charte : visuel noir à gauche, texte à droite */
+  .projet-charte .projet-visuel { grid-column: 1 / span 5; }
+  .projet-charte .projet-texte { grid-column: 7 / span 6; }
+  .charte-visuel { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--encre); padding: 12%; }
+  .charte-visuel :global(.charte-logo) { width: 70%; height: auto; --c-logo: #fff; transition: transform 0.8s var(--ease); }
+  .charte-visuel:hover :global(.charte-logo) { transform: scale(1.03); }
+  /* Le carnet : texte à gauche, pages à droite */
+  .projet-carnet .projet-texte { grid-column: 1 / span 4; align-self: start; }
+  .projet-carnet .projet-visuel { grid-column: 5 / span 8; }
+  .projet-carnet :global(.galerie) { --cols: 4 !important; }
+  /* Commandes : quelques pièces, tailles mêlées */
+  .projet-commandes .projet-texte { grid-column: 1 / span 4; align-self: start; }
+  .commandes { grid-column: 5 / span 8; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); align-items: end; }
+  .commandes a { display: block; background: #fff; border: 1px solid var(--filet); cursor: zoom-in; }
+  .commandes img { width: 100%; height: auto; }
+  .c-carre a { padding: 0.75rem; }
+  .c-legende { margin-top: 0.5rem; font-size: var(--t-xs); color: var(--texte-2); }
+  @media (max-width: 900px) {
+    .projet > * { grid-column: 1 / -1 !important; }
+    .projet-carnet :global(.galerie) { --cols: 3 !important; }
+    .commandes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

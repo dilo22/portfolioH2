@@ -37,3 +37,8 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 ## Autorisations
 
 - [ ] Autorisations écrites pour toute photo montrant des tiers (voir `06-assets-et-prompts.md`)
+
+## HORS CADRE (décembre 2026)
+
+Six exports trop lourds pour le connecteur Drive (plus de 10 Mo) restent à fournir : mur d'affiches (08), billetterie (09), accréditations (10), smartphone (12), tote bags (13) et la vidéo de la danseuse. Noms de fichiers, dimensions et formats : voir `docs/09-hors-cadre.md`, section « Ressources manquantes ».
+Également utile : les sources des photographies employées dans les montages, pour les créditer.

@@ -29,7 +29,7 @@ const path = Astro.url.pathname;
         <span class="mvt-ico" aria-hidden="true"></span><span class="mvt-t">Réduire les animations</span>
       </button>
       <button class="outil outil-carte" type="button" aria-expanded="false" aria-controls="carte" data-carte-btn hidden>
-        <span class="carte-ico" aria-hidden="true"></span>Carte
+        <span class="carte-ico" aria-hidden="true"></span><span class="carte-t">Carte</span>
       </button>
     </div>
   </div>
@@ -105,11 +105,13 @@ const path = Astro.url.pathname;
   .carte a:hover { color: var(--accent-texte); }
   .carte-chap .mono { min-width: 1.4rem; color: var(--texte-2); }
   :global(html:not(.js)) .carte { display: none; }
-  @media (max-width: 1180px) { .marque-nom { display: none; } }
+  @media (max-width: 1180px) {
+    .marque-nom { display: none; }
+    .mvt-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   @media (max-width: 1020px) {
     .nav { display: none; }
     .outils { margin-left: auto; }
-    .mvt-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
   @media (max-width: 1020px) { :global(html:not(.js)) .nav { display: block; } }
   @media (max-width: 760px) {
@@ -117,6 +119,11 @@ const path = Astro.url.pathname;
     .carte-g { grid-template-columns: 1fr; gap: 1.25rem; max-height: calc(100svh - var(--header-h)); overflow: auto; }
     .rapide span:first-child { display: none; }
     .rapide::before { content: "Essentiel"; }
+  }
+  @media (max-width: 400px) {
+    .outils { gap: 0.3rem; }
+    .rapide, .outil { padding-inline: 0.5rem; }
+    .carte-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>
 
