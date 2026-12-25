@@ -1,0 +1,718 @@
+---
+/**
+ * HORS CADRE — étude de cas. Chaque interaction sert l'idée du projet :
+ * une image qui refuse de rester dans le cadre.
+ */
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import "@fontsource/anton/400.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import Base from "../../../layouts/Base.astro";
+import Exp from "../../../components/Exp.astro";
+import Visionneuse from "../../../components/Visionneuse.astro";
+import HCSlot from "../../../components/hc/HCSlot.astro";
+import { meta, behance, couleurs, typos, affiches, publications, competences, credits, calques, attendues, emplacementsVisibles } from "../../../data/hors-cadre";
+import { hcImage, hcImageRequise, hcVideo, hcManquantes } from "../../../lib/hc";
+
+const I = hcImageRequise;
+const grand = async (img: ImageMetadata, w = 2000) => (await getImage({ src: img, width: Math.min(w, img.width), format: "webp", quality: 85 })).src;
+
+const logo = await I("logo-blanc");
+const astro = await I("astronaute");
+const coureur = await I("coureur");
+const silhouettes = await Promise.all([1, 2, 3].map((n) => I(`silhouette-${n}`)));
+const logoPoster = await I("logo-animation-poster");
+const logoVideo = hcVideo("logo-animation");
+const etapes = await Promise.all([1, 2, 3].map((n) => I(`logo-etape-${n}`)));
+const construction = await I("logo-construction");
+const danseusePoster = await I("danseuse-poster");
+const danseuseVideo = hcVideo("danseuse");
+const danseuseVideoPoster = await hcImage("danseuse-video-poster");
+const imgAffiches = await Promise.all(affiches.map(async (a) => ({ ...a, img: await I(a.id) })));
+const vivantePoster = await I("affiche-vivante-poster");
+const vivante = hcVideo("affiche-vivante");
+const mur = await hcImage(attendues.mur.id);
+const billetterie = await hcImage(attendues.billetterie.id);
+const badges = await hcImage(attendues.badges.id);
+const pubs = await Promise.all(publications.map(async (p) => ({ ...p, img: await I(p.id) })));
+const smartphone = await hcImage(attendues.smartphone.id);
+const smartphoneVideo = hcVideo("smartphone");
+const totebags = await hcImage(attendues.totebags.id);
+const tshirts = await I("tshirts");
+const stickers = await I("stickers");
+const finFond = await I("fin-fond");
+const finCable = await I("fin-cable");
+
+const grands = {
+  affiches: await Promise.all(imgAffiches.map((a) => grand(a.img, 1600))),
+  construction: await grand(construction, 1800),
+  pubs: await Promise.all(pubs.map((p) => grand(p.img, 1080))),
+  objets: [await grand(tshirts, 2400), await grand(stickers, 2400)],
+};
+
+const manquantes = await hcManquantes();
+const bloquantes = manquantes.filter((m) => !m.facultative);
+const versionDeTravail = emplacementsVisibles && bloquantes.length > 0;
+const cc = calques.couverture;
+const kc = calques.concept;
+const pc = (v: number) => `${(v / kc.largeur) * 100}%`;
+const bleuEcran = couleurs[0].hex;
+---
+<Base
+  titreComplet={meta.seoTitre}
+  description={meta.seoDescription}
+  image="/og-hors-cadre.jpg"
+  imageAlt="HORS CADRE : l'astronaute relié à son câble bleu à côté du logo blanc, sur fond bleu électrique"
+  type="article"
+  noindex={bloquantes.length > 0}
+  classe="page-hc"
+>
+  <nav class="hc-fil" aria-label="Fil d'Ariane">
+    <div class="cadre hc-fil-in">
+      <p class="mono"><a href="/laboratoire/"><Exp k="2" /> Le laboratoire</a> / <a href="/laboratoire/graphisme/">Création graphique</a> / <span aria-current="page">HORS CADRE</span></p>
+      <a class="mono hc-fil-retour" href="/laboratoire/graphisme/">← Retour aux créations</a>
+    </div>
+  </nav>
+
+  {versionDeTravail && (
+    <aside class="hc-travail" aria-label="Version de travail">
+      <details class="cadre">
+        <summary class="mono">Version de travail : {bloquantes.length} ressources restent à intégrer (emplacements en pointillés)</summary>
+        <ul>{bloquantes.map((m) => <li><strong>{m.section}</strong> — {m.type === "video" ? `public/hors-cadre/${m.id}.mp4` : `src/assets/hors-cadre/${m.id}.jpg`} ({m.l} × {m.h} px). {m.note}</li>)}</ul>
+      </details>
+    </aside>
+  )}
+
+  <!-- 01 OUVERTURE -->
+  <header class="hc-ouv" data-hc-ouv>
+    <div class="hc-scene">
+      <h1 class="hc-l hc-l-logo" style={`--x:${cc.logo.x}%;--y:${cc.logo.y}%;--w:${cc.logo.w}%`}>
+        <Image src={logo} alt="HORS CADRE" widths={[600, 900, 1136]} sizes="(min-width: 1000px) 44vw, 80vw" loading="eager" fetchpriority="high" />
+      </h1>
+      <div class="hc-l hc-l-astro" style={`--x:${cc.astronaute.x}%;--y:${cc.astronaute.y}%;--w:${cc.astronaute.w}%`}>
+        <Image src={astro} alt="Un astronaute en apesanteur, relié à un câble bleu dont l'embout flotte près du logo" widths={[800, 1200, 1588]} sizes="(min-width: 1000px) 62vw, 110vw" loading="eager" />
+      </div>
+      <p class="hc-info hc-i1">Festival de cinéma indépendant</p>
+      <p class="hc-info hc-i2">Toulon — 2027</p>
+      <p class="hc-info hc-i3">Direction artistique / Identité visuelle / Motion design</p>
+      <p class="hc-info hc-i4">Projet personnel — 2026</p>
+    </div>
+    <p class="sr-only">Le festival est fictif : il n'a jamais eu lieu. Le projet a été conçu en 2026, l'édition imaginée se tiendrait en 2027.</p>
+  </header>
+
+  <!-- 02 CONCEPT -->
+  <section class="hc-concept" aria-labelledby="hc-concept-t" data-hc-vu>
+    <div class="cadre hc-concept-g">
+      <div class="hc-k-scene" aria-hidden="true">
+        <svg class="hc-24" viewBox="0 0 3480 3240" focusable="false"><text x="153" y="3061" font-size="3067" letter-spacing="-66">24</text></svg>
+        {silhouettes.map((s, i) => (
+          <Image class={`hc-sil hc-sil-${i + 1}`} src={s} alt="" style={`left:${pc(kc.silhouettes[i].x)};top:${kc.silhouettes[i].y}%;width:${pc(kc.silhouettes[i].w)}`} widths={[s.width]} />
+        ))}
+        <Image class="hc-coureur" src={coureur} alt="" style={`left:${pc(kc.coureur.x)};top:${kc.coureur.y}%;width:${pc(kc.coureur.w)}`} widths={[500, 800, 1045]} sizes="(min-width: 1000px) 40vw, 90vw" />
+      </div>
+      <div class="hc-concept-txt">
+        <p class="hc-num">02 / Le concept</p>
+        <h2 id="hc-concept-t" class="hc-titre">24 images par seconde<br /><span class="hc-bleu">Une qui s'échappe</span></h2>
+        <p>J'ai imaginé HORS CADRE, un festival fictif de cinéma indépendant à Toulon, autour d'une question simple : et si une image refusait de rester dans le cadre ?</p>
+        <p>Sur chaque affiche, le mouvement se décompose image par image. Puis un personnage quitte la séquence, franchit les limites du cadre et poursuit sa trajectoire. Une manière de donner forme à la liberté du cinéma indépendant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ANIMATION DU LOGO -->
+  <section class="hc-anim" aria-labelledby="hc-anim-t">
+    <div class="cadre">
+      <div class="hc-entete hc-entete-inv">
+        <p class="hc-num">03 / Animation du logo</p>
+        <h2 id="hc-anim-t" class="sr-only">Animation du logo</h2>
+        <p class="hc-note">After Effects · 5 secondes, en boucle</p>
+      </div>
+      <figure class="hc-video hc-video-logo">
+        {logoVideo ? (
+          <video data-hc-video muted loop playsinline preload="none" width="1280" height="720" poster={(await getImage({ src: logoPoster, format: "webp", quality: 85 })).src} aria-label="Animation du logo : le rectangle apparaît, les lettres ADR s'y inscrivent, le C et le E le débordent, puis HORS se pose au-dessus">
+            <source src={logoVideo} type="video/mp4" />
+          </video>
+        ) : (
+          <Image src={logoPoster} alt="Le logo HORS CADRE" widths={[1280]} />
+        )}
+        {logoVideo && <button type="button" class="hc-pause" data-hc-pause aria-pressed="false">Pause</button>}
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 CONSTRUCTION -->
+  <section class="hc-constr" aria-labelledby="hc-constr-t" data-hc-etapes>
+    <div class="cadre hc-constr-g">
+      <div class="hc-constr-txt">
+        <p class="hc-num">04 / Construction du logo</p>
+        <h2 id="hc-constr-t" class="hc-titre">Le cadre fait partie du mot</h2>
+        <p>Le rectangle encadre les lettres ADR. Le C et le E en franchissent les limites, tandis que le mot HORS reste au-dessus. Avant même d'être lu, le nom du festival est déjà mis en scène.</p>
+        <div class="hc-etapes-btn" role="group" aria-label="Étapes de construction">
+          {["La typographie", "Le cadre", "Le débordement"].map((t, i) => (
+            <button type="button" data-etape={i} aria-pressed={i === 2 ? "true" : "false"}><span>0{i + 1}</span> {t}</button>
+          ))}
+        </div>
+      </div>
+      <div class="hc-etapes-img">
+        {etapes.map((e, i) => (
+          <Image class:list={["hc-etape", { actif: i === 2 }]} data-etape-img={i} src={e} alt={["Étape 1 : HORS au-dessus de CADRE, les lettres seules entre leurs lignes de construction", "Étape 2 : un rectangle bleu encadre les lettres ADR", "Étape 3 : le rectangle devient plein, le C et le E restent dehors"][i]} widths={[500, 800, 1006]} sizes="(min-width: 1000px) 50vw, 100vw" />
+        ))}
+        <p class="sr-only" aria-live="polite" data-etape-annonce></p>
+      </div>
+    </div>
+    <figure class="cadre hc-trace" data-galerie="construction">
+      <a href={grands.construction} data-i="0" data-alt="Le logo tracé en grand, avec ses lignes de capitale, de base et les bords du cadre" data-titre="Construction du logo : hauteurs de capitale, lignes de base, bords du cadre, axe commun">
+        <Image src={construction} alt="Le logo tracé en grand, avec ses lignes de capitale, de base et les bords du cadre" widths={[800, 1200, 1800]} sizes="(min-width: 1200px) 1200px, 100vw" />
+      </a>
+      <figcaption class="hc-note">Le tracé complet : hauteurs de capitale, lignes de base, bords du cadre et axe commun. Cliquez pour agrandir.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 05 LANGAGE VISUEL -->
+  <section class="hc-langage" aria-labelledby="hc-langage-t">
+    <div class="hc-lg-typo">
+      <p class="hc-num">05 / Langage graphique</p>
+      <h2 id="hc-langage-t" class="sr-only">Le langage visuel : typographies et couleurs</h2>
+      <p class="hc-aa" aria-hidden="true">Aa</p>
+      <dl class="hc-typos">
+        {typos.map((t) => (
+          <div>
+            <dt style={t.nom === "Anton" ? "font-family:Anton,Impact,sans-serif" : "font-family:'Space Grotesk Variable',sans-serif;font-weight:500"}>{t.nom}</dt>
+            <dd><span>{t.graisses}</span> {t.role}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="hc-lg-couleurs">
+      <p class="hc-lg-chapeau">Le bleu de HORS CADRE évolue avec son support. À l'écran, il est électrique et lumineux. Sur les supports imprimés, il adopte une tonalité plus profonde.</p>
+      <ul class="hc-nuancier">
+        {couleurs.map((c) => (
+          <li>
+            <span class:list={["hc-pastille", { cerne: c.hex === "#000000" }]} style={`background:${c.hex}`} aria-hidden="true"></span>
+            <span class="hc-c-nom">{c.nom}</span>
+            <span class="hc-c-val">{c.hex}{c.cmjn && <><br />{c.cmjn}</>}</span>
+            <span class="hc-c-us">{c.usage}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 LA DANSEUSE -->
+  <section class="hc-danse" aria-labelledby="hc-danse-t" data-hc-vu>
+    <h2 id="hc-danse-t" class:list={["hc-titre hc-danse-t", { "sr-only": danseuseVideo }]}>24 images par seconde<br />Une qui danse</h2>
+    {danseuseVideo ? (
+      <figure class="hc-video hc-danse-media">
+        <video data-hc-video muted loop playsinline preload="none" width="960" height="540" poster={danseuseVideoPoster ? (await getImage({ src: danseuseVideoPoster, format: "webp", quality: 88 })).src : undefined} aria-label="Sous le slogan « 24 images par seconde, une qui danse », la danseuse apparaît en quatre poses, de recroquevillée à l'envol ; un cadre bleu se trace et la dernière pose le déborde">
+          <source src={danseuseVideo} type="video/mp4" />
+        </video>
+        <button type="button" class="hc-pause" data-hc-pause aria-pressed="false">Pause</button>
+      </figure>
+    ) : (
+      <figure class="hc-danse-media hc-images">
+        <Image src={danseusePoster} alt="La danseuse en quatre poses successives, de recroquevillée à l'envol ; la dernière, en robe noire, franchit le cadre bleu" widths={[900, 1400, 2000, 2880]} sizes="100vw" />
+      </figure>
+    )}
+  </section>
+
+  <!-- 07 / 08 AFFICHES -->
+  <section class="hc-affiches" aria-labelledby="hc-aff-t">
+    <div class="cadre">
+      <div class="hc-entete">
+        <p class="hc-num">07 / Campagne d'affichage</p>
+        <h2 id="hc-aff-t" class="hc-titre">Trois affiches, trois évasions</h2>
+      </div>
+      <ul class="hc-aff" data-galerie="affiches">
+        {imgAffiches.map((a, i) => (
+          <li>
+            <a href={grands.affiches[i]} data-i={i} data-alt={`Affiche ${a.n}, ${a.titre.toLowerCase()} : ${a.l1}, ${a.l2.toLowerCase()}`} data-titre={`${a.n} — ${a.titre} · ${a.l1}. ${a.l2}`} aria-label={`Affiche ${a.n}, ${a.titre} — agrandir`}>
+              <Image src={a.img} alt={`Affiche ${a.n}, ${a.titre.toLowerCase()} : « ${a.l1}, ${a.l2.toLowerCase()} », 18 – 21 juin 2027, Toulon`} widths={[400, 700, 1000]} sizes="(min-width: 900px) 30vw, 78vw" />
+            </a>
+            <p class="hc-aff-leg"><span class="hc-num">{a.n} — {a.titre}</span><span>{a.l1}<br />{a.l2}</span></p>
+          </li>
+        ))}
+      </ul>
+      <p class="hc-glisser" aria-hidden="true">Faites glisser →</p>
+
+      {vivante && (
+        <div class="hc-vivante">
+          <figure class="hc-video">
+            <video data-hc-video muted loop playsinline preload="none" width="720" height="900" poster={(await getImage({ src: vivantePoster, format: "webp", quality: 85 })).src} aria-label="L'affiche de l'astronaute en version animée">
+              <source src={vivante} type="video/mp4" />
+            </video>
+            <button type="button" class="hc-pause" data-hc-pause aria-pressed="false">Pause</button>
+          </figure>
+          <div>
+            <p class="hc-num">Affiche vivante</p>
+            <p class="hc-vivante-t">La troisième affiche existe aussi en mouvement, pour les écrans.</p>
+          </div>
+        </div>
+      )}
+    </div>
+    <div class="hc-mur">
+      {mur ? (
+        <Image src={mur} alt={attendues.mur.alt} widths={[1000, 1600, 2400, 2880]} sizes="100vw" />
+      ) : (
+        <div class="cadre"><HCSlot a={attendues.mur} /></div>
+      )}
+    </div>
+  </section>
+
+  <!-- 09 / 10 FESTIVAL -->
+  {(billetterie || badges || emplacementsVisibles) && <section class="hc-festival" aria-labelledby="hc-fest-t">
+    <div class="cadre">
+      <div class="hc-entete">
+        <p class="hc-num">09 — 10 / Le festival en main</p>
+        <h2 id="hc-fest-t" class="hc-titre">Billets et accréditations</h2>
+      </div>
+      <div class="hc-fest-g">
+        {(billetterie || emplacementsVisibles) && (
+          <figure class="hc-fest-billets">
+            {billetterie ? <Image src={billetterie} alt={attendues.billetterie.alt} widths={[900, 1600, 2400]} sizes="(min-width: 900px) 60vw, 100vw" /> : <HCSlot a={attendues.billetterie} />}
+            <figcaption class="hc-note">Bleu, ivoire, noir : un billet par affiche, et son verso.</figcaption>
+          </figure>
+        )}
+        {(badges || emplacementsVisibles) && (
+          <figure class="hc-fest-badges">
+            {badges ? <Image src={badges} alt={attendues.badges.alt} widths={[900, 1600, 2400]} sizes="(min-width: 900px) 40vw, 100vw" /> : <HCSlot a={attendues.badges} />}
+            <figcaption class="hc-note">Staff · Artiste · Presse</figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>}
+
+  <!-- 11 / 12 COMMUNICATION DIGITALE -->
+  <section class="hc-digital" aria-labelledby="hc-dig-t">
+    <div class="cadre hc-dig-g">
+      <div class="hc-dig-txt">
+        <p class="hc-num">11 / Communication digitale</p>
+        <h2 id="hc-dig-t" class="hc-titre">Neuf publications, un seul fil</h2>
+        <p>Sur le profil, le câble bleu passe d'une image à l'autre : le coureur prend son élan, traverse le cadre et s'en échappe. La grille se lit comme une séquence.</p>
+      </div>
+      <ul class="hc-grille" data-galerie="instagram">
+        {pubs.map((p, i) => (
+          <li>
+            <a href={grands.pubs[i]} data-i={i} data-alt={p.alt} data-titre={p.alt} aria-label={`${p.alt} — agrandir`}>
+              <Image src={p.img} alt={p.alt} widths={[360, 540, 1080]} sizes="(min-width: 900px) 18vw, 31vw" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="cadre hc-phone">
+      {smartphoneVideo ? (
+        <figure class="hc-video"><video data-hc-video muted loop playsinline preload="none" aria-label={attendues.smartphone.alt}><source src={smartphoneVideo} type="video/mp4" /></video><button type="button" class="hc-pause" data-hc-pause aria-pressed="false">Pause</button></figure>
+      ) : smartphone ? (
+        <Image src={smartphone} alt={attendues.smartphone.alt} widths={[900, 1600, 2400]} sizes="100vw" />
+      ) : (
+        <HCSlot a={attendues.smartphone} />
+      )}
+    </div>
+  </section>
+
+  <!-- 13 / 14 / 15 OBJETS -->
+  <section class="hc-objets" aria-labelledby="hc-obj-t">
+    <div class="cadre hc-entete">
+      <p class="hc-num">13 — 15 / Hors de l'écran</p>
+      <h2 id="hc-obj-t" class="hc-titre">Le festival se porte</h2>
+    </div>
+    <div class="cadre hc-tote">
+      {totebags ? <Image src={totebags} alt={attendues.totebags.alt} widths={[900, 1600, 2400]} sizes="100vw" /> : <HCSlot a={attendues.totebags} />}
+    </div>
+    <div data-galerie="objets">
+      <figure class="hc-tshirts">
+        <a href={grands.objets[0]} data-i="0" data-alt="Deux t-shirts noirs HORS CADRE suspendus à un fil à linge bleu, devant la mer" data-titre="T-shirts : le fil à linge rappelle le câble de l'astronaute">
+          <Image src={tshirts} alt="Deux t-shirts noirs HORS CADRE suspendus à un fil à linge bleu, devant la mer ; au dos, l'astronaute sort d'un cadre bleu" widths={[900, 1600, 2400, 2880]} sizes="100vw" />
+        </a>
+        <figcaption class="cadre hc-note">Le fil à linge reprend le câble de l'astronaute.</figcaption>
+      </figure>
+      <figure class="cadre hc-stickers">
+        <a href={grands.objets[1]} data-i="1" data-alt="La planche de stickers HORS CADRE posée sur un fond texturé, dans l'ombre d'un feuillage" data-titre="Stickers">
+          <Image src={stickers} alt="Planche de stickers HORS CADRE : logo, coureur, clap, bobine, danseuse, slogan, astronaute, billet, caméra, pop-corn, Toulon, dates" widths={[800, 1400, 2000]} sizes="(min-width: 900px) 66vw, 100vw" />
+        </a>
+        <figcaption class="hc-note">Douze stickers, du logo au pop-corn.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RETOUR D'EXPÉRIENCE -->
+  <section class="hc-retour" aria-labelledby="hc-retour-t">
+    <div class="cadre grille">
+      <p class="mono hc-retour-k">Ce que ce projet m'a appris</p>
+      <div class="hc-retour-txt">
+        <h2 id="hc-retour-t" class="display">Au départ, je voulais simplement apprendre <em>Illustrator</em></h2>
+        <p>J'ai commencé HORS CADRE avec une intention assez simple : apprendre à utiliser Illustrator. Au fil des créations, l'exercice s'est transformé en un projet complet de direction artistique.</p>
+        <p>De la construction du logo à l'animation sur After Effects, chaque support m'a confronté à une nouvelle problématique. Comment traduire le mouvement sur une affiche fixe ? Comment conserver une identité cohérente entre l'impression et le numérique ? Comment faire vivre un logo dans le temps ?</p>
+        <p class="hc-chute display">Ce festival n'existe pas. Pourtant, j'ai voulu concevoir son identité comme s'il devait ouvrir ses portes demain à Toulon.</p>
+      </div>
+      <div class="hc-retour-cols">
+        <div>
+          <h3 class="mono">Compétences mobilisées</h3>
+          <ul class="hc-comp">{competences.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="mono">Crédits et transparence</h3>
+          <dl class="hc-credits">
+            {credits.map((c) => <div><dt>{c.role}</dt><dd>{c.qui}</dd></div>)}
+          </dl>
+          <p class="hc-note-h2">HORS CADRE est un projet personnel. Le festival est fictif : ni commande, ni événement organisé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 FIN -->
+  <section class="hc-fin" aria-labelledby="hc-fin-t" data-hc-fin>
+    <h2 id="hc-fin-t" class="sr-only">Fin</h2>
+    <div class="hc-fin-scene">
+      <Image class="hc-fin-fond" src={finFond} alt="" widths={[900, 1600, 2400, 2880]} sizes="100vw" />
+      <Image class="hc-fin-cable" src={finCable} alt="" widths={[900, 1600, 2694]} sizes="100vw" style={`left:${calques.fin.cable.x}%;top:${(calques.fin.cable.y / calques.fin.hauteur) * 100}%;width:${calques.fin.cable.w}%`} />
+      <p class="sr-only">Le mot FIN, en grandes capitales noires ; le câble bleu de l'astronaute s'enroule dans les lettres, son embout métallique flotte. L'astronaute, lui, est sorti du cadre.</p>
+    </div>
+    <div class="cadre hc-fin-pied">
+      <button type="button" class="hc-flotte" data-hc-flotte aria-pressed="false">Arrêter le flottement</button>
+      <nav class="hc-fin-nav" aria-label="Après HORS CADRE">
+        <a class="bouton plein" href={behance} rel="noopener">Voir le projet sur Behance <span aria-hidden="true">↗</span></a>
+        <a class="bouton" href="/laboratoire/graphisme/">← Retour aux créations</a>
+        <a class="bouton" href="/">Accueil du portfolio</a>
+      </nav>
+      <p class="hc-sign">HORS CADRE · Toulon — 2027 · Hedil HIBA, 2026</p>
+    </div>
+  </section>
+
+  <Visionneuse />
+</Base>
+
+<script>
+  const racine = document.documentElement;
+  const reduit = () => racine.dataset.mouvement === "reduit";
+  const nettoyages: (() => void)[] = [];
+
+  // 01 — L'astronaute quitte le cadre de l'ouverture au fil du défilement (sans bloquer le scroll)
+  const ouv = document.querySelector<HTMLElement>("[data-hc-ouv]");
+  if (ouv) {
+    let actif = false, prevu = 0;
+    const maj = () => {
+      prevu = 0;
+      const r = ouv.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+      ouv.style.setProperty("--p", reduit() ? "0" : p.toFixed(4));
+    };
+    const surScroll = () => { if (actif && !prevu) prevu = requestAnimationFrame(maj); };
+    const io = new IntersectionObserver(([e]) => { actif = e.isIntersecting; if (actif) maj(); }, { rootMargin: "0px 0px 60% 0px" });
+    io.observe(ouv);
+    addEventListener("scroll", surScroll, { passive: true });
+    nettoyages.push(() => { io.disconnect(); removeEventListener("scroll", surScroll); });
+  }
+
+  // Révélations à l'entrée dans la fenêtre (concept, danseuse)
+  const ioVu = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add("vu"); ioVu.unobserve(e.target); }
+  }, { threshold: 0.35 });
+  document.querySelectorAll("[data-hc-vu]").forEach((s) => ioVu.observe(s));
+  nettoyages.push(() => ioVu.disconnect());
+
+  // Vidéos : lecture seulement quand visibles, pause sinon ; bouton Pause/Lecture
+  document.querySelectorAll<HTMLVideoElement>("video[data-hc-video]").forEach((v) => {
+    const btn = v.parentElement?.querySelector<HTMLButtonElement>("[data-hc-pause]");
+    let voulu = !reduit();
+    const etiquette = () => { if (btn) { btn.textContent = v.paused ? "Lecture" : "Pause"; btn.setAttribute("aria-pressed", String(v.paused)); } };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && voulu) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.35 });
+    io.observe(v);
+    v.addEventListener("play", etiquette); v.addEventListener("pause", etiquette); etiquette();
+    btn?.addEventListener("click", () => { voulu = v.paused; voulu ? v.play().catch(() => {}) : v.pause(); });
+    addEventListener("h2:mouvement", () => { voulu = !reduit(); if (!voulu) v.pause(); });
+    nettoyages.push(() => io.disconnect());
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) document.querySelectorAll<HTMLVideoElement>("video[data-hc-video]").forEach((v) => v.pause());
+  });
+
+  // 04 — Construction du logo : trois étapes, au clic ou d'elles-mêmes à l'arrivée
+  const et = document.querySelector<HTMLElement>("[data-hc-etapes]");
+  if (et) {
+    const btns = [...et.querySelectorAll<HTMLButtonElement>("[data-etape]")];
+    const imgs = [...et.querySelectorAll<HTMLElement>("[data-etape-img]")];
+    const annonce = et.querySelector<HTMLElement>("[data-etape-annonce]")!;
+    let touche = false, minuteur = 0;
+    const voir = (n: number, dire = true) => {
+      btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+      imgs.forEach((im, i) => im.classList.toggle("actif", i === n));
+      if (dire) annonce.textContent = `Étape ${n + 1} sur 3 : ${btns[n].textContent?.replace(/^0\d\s*/, "")}`;
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () => { touche = true; clearTimeout(minuteur); voir(i); }));
+    if (!reduit()) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        let n = 0; voir(0, false);
+        const suite = () => { if (touche || ++n > 2) return; voir(n, false); minuteur = window.setTimeout(suite, 1300); };
+        minuteur = window.setTimeout(suite, 1300);
+      }, { threshold: 0.5 });
+      io.observe(et.querySelector(".hc-etapes-img")!);
+      nettoyages.push(() => { io.disconnect(); clearTimeout(minuteur); });
+    }
+  }
+
+  // 16 — Le câble flotte ; on peut l'arrêter
+  const fin = document.querySelector<HTMLElement>("[data-hc-fin]");
+  const bf = fin?.querySelector<HTMLButtonElement>("[data-hc-flotte]");
+  if (fin && bf) {
+    const maj = () => {
+      const arret = reduit() || fin.classList.contains("immobile");
+      bf.hidden = reduit();
+      bf.textContent = arret ? "Faire flotter le câble" : "Arrêter le flottement";
+      bf.setAttribute("aria-pressed", String(arret));
+    };
+    bf.addEventListener("click", () => { fin.classList.toggle("immobile"); maj(); });
+    addEventListener("h2:mouvement", maj); maj();
+  }
+
+  addEventListener("pagehide", () => nettoyages.forEach((f) => f()), { once: true });
+</script>
+
+<style>
+  :global(.page-hc) {
+    --hc-bleu: #243bff;
+    --hc-bleu-p: #30519f;
+    --hc-ivoire: #f4f1e8;
+    --hc-noir: #000;
+    --hc-titre: "Anton", Impact, "Arial Narrow", sans-serif;
+    --hc-texte: "Space Grotesk Variable", "Space Grotesk", var(--f-texte);
+    --hc-mono: var(--f-mono);
+    --hc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.page-hc main) { overflow-x: clip; }
+  .hc-titre { font-family: var(--hc-titre); font-weight: 400; letter-spacing: 0; line-height: 1.02; font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.6rem); }
+  .hc-bleu { color: var(--hc-bleu); }
+  .hc-num { font-family: var(--hc-texte); font-size: var(--t-s); font-weight: 500; letter-spacing: 0.01em; margin: 0 0 1rem; }
+  .hc-note { font-family: var(--hc-texte); font-size: var(--t-s); color: #5c5850; margin-top: 0.75rem; }
+  .hc-entete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; border-bottom: 1px solid currentColor; padding-bottom: 1rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .hc-entete .hc-num { margin: 0; }
+  .hc-entete .hc-note { margin: 0; }
+
+  /* Fil d'Ariane */
+  .hc-fil { background: var(--ivoire); border-bottom: 1px solid var(--encre); }
+  .hc-fil-in { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 0.7rem; }
+  .hc-fil p { margin: 0; }
+  .hc-fil a { text-decoration: none; }
+  .hc-fil a:hover { text-decoration: underline; }
+  .hc-travail { background: #fff6d6; border-bottom: 1px solid #c9b46a; font-size: var(--t-s); }
+  .hc-travail details { padding-block: 0.6rem; }
+  .hc-travail summary { cursor: pointer; }
+  .hc-travail ul { margin: 0.75rem 0 0.25rem 1.25rem; display: grid; gap: 0.35rem; }
+
+  /* ---------- 01 Ouverture ---------- */
+  .hc-ouv { --p: 0; position: relative; z-index: 3; background: var(--hc-bleu); color: #fff; min-height: calc(100svh - var(--header-h) - 2.6rem); display: grid; align-items: center; overflow-x: clip; }
+  .hc-scene { position: relative; container-type: inline-size; width: min(100%, calc((100svh - var(--header-h) - 2.6rem) * 16 / 9)); aspect-ratio: 16 / 9; margin-inline: auto; }
+  .hc-l { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
+  .hc-l :global(img) { width: 100%; height: auto; max-width: none; }
+  .hc-l-logo { z-index: 1; }
+  .hc-l-astro { z-index: 2; transform: translate3d(calc(var(--p) * 9%), calc(var(--p) * 62%), 0) rotate(calc(var(--p) * -7deg)); opacity: calc(1.6 - var(--p) * 1.5); will-change: transform; }
+  .hc-info { position: absolute; margin: 0; font-family: var(--hc-texte); font-size: max(0.8rem, 1.42cqw); line-height: 1.2; letter-spacing: 0.005em; }
+  .hc-i1 { left: 4.46%; top: 7%; }
+  .hc-i2 { right: 4.2%; top: 7%; }
+  .hc-i3 { left: 4.46%; bottom: 6%; }
+  .hc-i4 { right: 4.2%; bottom: 6%; opacity: 0.85; }
+  /* Entrée : le logo se révèle, l'astronaute arrive, son câble se déroule vers le logo, puis les informations */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mouvement="reduit"])) .hc-l-logo :global(img) { animation: hc-reveler 1s var(--hc-ease) 0.1s both; }
+    :global(html:not([data-mouvement="reduit"])) .hc-l-astro :global(img) { animation: hc-arrivee 1.5s var(--hc-ease) 0.45s both; }
+    :global(html:not([data-mouvement="reduit"])) .hc-info { animation: hc-apparait 0.8s ease 1.3s both; }
+    :global(html:not([data-mouvement="reduit"])) .hc-i2 { animation-delay: 1.45s; }
+    :global(html:not([data-mouvement="reduit"])) .hc-i3 { animation-delay: 1.6s; }
+    :global(html:not([data-mouvement="reduit"])) .hc-i4 { animation-delay: 1.75s; }
+  }
+  @keyframes hc-reveler { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes hc-arrivee { from { clip-path: inset(0 0 0 58%); transform: translate(4%, -3%); } 60% { transform: none; } to { clip-path: inset(0 0 0 0); transform: none; } }
+  @keyframes hc-apparait { from { opacity: 0; } }
+  :global([data-mouvement="reduit"]) .hc-l-astro { transform: none; opacity: 1; }
+
+  /* ---------- 02 Concept ---------- */
+  .hc-concept { position: relative; z-index: 1; background: var(--hc-ivoire); color: var(--hc-noir); padding-block: clamp(3rem, 7vw, 6rem); }
+  .hc-concept-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .hc-k-scene { position: relative; aspect-ratio: 3480 / 3240; }
+  .hc-24 { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hc-24 text { font-family: var(--hc-titre); fill: var(--hc-bleu); }
+  .hc-k-scene :global(img) { position: absolute; height: auto; max-width: none; }
+  .hc-concept-txt p:not(.hc-num) { font-family: var(--hc-texte); font-size: var(--t-m); line-height: 1.5; max-width: 40ch; }
+  .hc-concept-txt .hc-titre { margin-bottom: 1.5rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mouvement="reduit"])) .hc-concept :global(.hc-sil) { opacity: 0; transform: translateX(-14px); transition: opacity 0.5s ease, transform 0.6s var(--hc-ease); }
+    :global(html:not([data-mouvement="reduit"])) .hc-concept :global(.hc-coureur) { opacity: 0; transform: translateX(-12%); transition: opacity 0.6s ease 1s, transform 1.4s var(--hc-ease) 1s; }
+    :global(html:not([data-mouvement="reduit"])) .hc-concept.vu :global(:is(.hc-sil, .hc-coureur)) { opacity: 1; transform: none; }
+    :global(html:not([data-mouvement="reduit"])) .hc-concept.vu :global(.hc-sil-2) { transition-delay: 0.3s; }
+    :global(html:not([data-mouvement="reduit"])) .hc-concept.vu :global(.hc-sil-3) { transition-delay: 0.6s; }
+  }
+
+  /* ---------- 03 Animation du logo ---------- */
+  /* Le navigateur restitue le bleu de la vidéo en rgb(36,59,245) : la section prend cette valeur pour qu'aucun bord ne se voie. */
+  .hc-anim { background: #243bf5; color: #fff; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); }
+  .hc-entete-inv { border-bottom-color: rgb(255 255 255 / 0.5); }
+  .hc-entete-inv .hc-note { color: #dfe3ff; }
+  .hc-video { position: relative; margin: 0; }
+  .hc-video video { width: 100%; height: auto; display: block; }
+  .hc-video-logo { max-width: 1100px; margin-inline: auto; background: #243bf5; }
+  .hc-pause { position: absolute; right: 0.75rem; bottom: 0.75rem; min-height: 40px; padding: 0.4rem 0.9rem; font-family: var(--hc-texte); font-size: var(--t-xs); background: rgb(0 0 0 / 0.35); color: #fff; border: 1px solid rgb(255 255 255 / 0.7); cursor: pointer; }
+  .hc-pause:hover { background: #fff; color: #000; }
+
+  /* ---------- 04 Construction ---------- */
+  .hc-constr { background: var(--hc-ivoire); color: var(--hc-noir); padding-block: clamp(3rem, 7vw, 6rem); }
+  .hc-constr-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .hc-constr-txt > p:not(.hc-num) { font-family: var(--hc-texte); font-size: var(--t-m); max-width: 42ch; }
+  .hc-constr-txt .hc-titre { margin-bottom: 1.25rem; }
+  .hc-etapes-btn { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .hc-etapes-btn button { min-height: 44px; padding: 0.5rem 0.9rem; font-family: var(--hc-texte); font-size: var(--t-s); background: none; border: 1px solid var(--hc-noir); cursor: pointer; }
+  .hc-etapes-btn button span { color: var(--hc-bleu); font-weight: 600; }
+  .hc-etapes-btn button[aria-pressed="true"] { background: var(--hc-noir); color: #fff; }
+  .hc-etapes-btn button[aria-pressed="true"] span { color: #8f9bff; }
+  .hc-etapes-img { position: relative; display: grid; }
+  .hc-etapes-img :global(.hc-etape) { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity 0.45s ease; }
+  .hc-etapes-img :global(.hc-etape.actif) { opacity: 1; }
+  .hc-trace { margin-top: clamp(2rem, 5vw, 4rem); }
+  .hc-trace a { display: block; cursor: zoom-in; border: 1px solid #ddd8ca; }
+  .hc-trace :global(img) { width: 100%; height: auto; }
+
+  /* ---------- 05 Langage ---------- */
+  .hc-langage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hc-lg-typo { background: var(--hc-bleu); color: #fff; padding: clamp(2rem, 5vw, 4.5rem) var(--marge); display: grid; align-content: space-between; gap: 2rem; }
+  .hc-aa { font-family: var(--hc-titre); font-size: clamp(9rem, 4rem + 18vw, 22rem); line-height: 0.85; margin: 0; }
+  .hc-typos { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2.5rem; margin: 0; }
+  .hc-typos div { display: contents; }
+  .hc-typos dt { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.6rem); line-height: 1; }
+  .hc-typos dd { margin: 0; font-family: var(--hc-texte); font-size: var(--t-s); line-height: 1.4; }
+  .hc-typos dd span { display: block; font-weight: 600; }
+  .hc-lg-couleurs { background: #000; color: #fff; padding: clamp(2rem, 5vw, 4.5rem) var(--marge); display: grid; align-content: space-between; gap: 2.5rem; }
+  .hc-lg-chapeau { font-family: var(--hc-texte); font-size: var(--t-l); line-height: 1.35; max-width: 30ch; margin: 0; }
+  .hc-nuancier { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+  .hc-nuancier li { display: grid; gap: 0.35rem; font-family: var(--hc-texte); font-size: var(--t-xs); align-content: start; }
+  .hc-pastille { display: block; aspect-ratio: 3 / 5; transform: skewX(-15deg); transform-origin: bottom left; margin-bottom: 0.5rem; }
+  .hc-pastille.cerne { outline: 1px solid #fff; outline-offset: -1px; }
+  .hc-c-nom { font-weight: 600; font-size: var(--t-s); }
+  .hc-c-val { font-variant-numeric: tabular-nums; }
+  .hc-c-us { color: #b9b6ad; }
+
+  /* ---------- 06 Danseuse ---------- */
+  .hc-danse { position: relative; background: #000; color: #fff; padding-block: clamp(2rem, 5vw, 4rem) 0; }
+  .hc-danse-t { position: absolute; left: 4.2%; top: clamp(2rem, 5vw, 4rem); z-index: 1; font-size: clamp(1.4rem, 0.7rem + 2.7vw, 3.6rem); }
+  .hc-danse-media { padding-top: clamp(3.5rem, 7vw, 5rem); }
+  .hc-danse-media :global(img) { width: 100%; height: auto; }
+  /* Image par image : les quatre poses apparaissent l'une après l'autre */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mouvement="reduit"])) .hc-danse .hc-images :global(img) { clip-path: inset(0 100% 0 0); }
+    :global(html:not([data-mouvement="reduit"])) .hc-danse.vu .hc-images :global(img) { animation: hc-poses 1.5s steps(1, end) both; }
+  }
+  @keyframes hc-poses { 0% { clip-path: inset(0 85% 0 0); } 25% { clip-path: inset(0 70% 0 0); } 50% { clip-path: inset(0 49% 0 0); } 75%, 100% { clip-path: inset(0 0 0 0); } }
+
+  /* ---------- 07 / 08 Affiches ---------- */
+  .hc-affiches { background: var(--hc-ivoire); color: var(--hc-noir); padding-block: clamp(3rem, 7vw, 6rem) 0; }
+  .hc-aff { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+  .hc-aff a { display: block; cursor: zoom-in; transition: transform 0.6s var(--hc-ease), box-shadow 0.6s var(--hc-ease); box-shadow: 0 1px 0 rgb(0 0 0 / 0.08); }
+  .hc-aff a:hover, .hc-aff a:focus-visible { transform: translateY(-8px); box-shadow: 0 22px 34px -22px rgb(0 0 0 / 0.45); }
+  .hc-aff :global(img) { width: 100%; height: auto; }
+  .hc-aff-leg { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-family: var(--hc-texte); font-size: var(--t-s); line-height: 1.3; }
+  .hc-aff-leg .hc-num { margin: 0; }
+  .hc-aff-leg span:last-child { text-align: right; color: #5c5850; }
+  .hc-glisser { display: none; }
+  .hc-vivante { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: end; margin-top: clamp(3rem, 7vw, 5rem); max-width: 860px; }
+  .hc-vivante-t { font-family: var(--hc-titre); font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem); line-height: 1.05; max-width: 18ch; }
+  .hc-mur { padding-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 7vw, 6rem); }
+  .hc-mur > :global(img) { width: 100%; height: auto; }
+
+  /* ---------- 09 / 10 Festival ---------- */
+  .hc-festival { background: var(--hc-ivoire); color: var(--hc-noir); padding-block: 0 clamp(3rem, 7vw, 6rem); }
+  .hc-fest-g { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  .hc-fest-g figure { margin: 0; }
+  .hc-fest-g :global(img) { width: 100%; height: auto; }
+
+  /* ---------- 11 / 12 Digital ---------- */
+  .hc-digital { background: #000; color: #fff; padding-block: clamp(3rem, 7vw, 6rem); }
+  .hc-digital .hc-num { color: #fff; }
+  .hc-dig-g { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+  .hc-dig-txt p:not(.hc-num) { font-family: var(--hc-texte); font-size: var(--t-m); color: #d6d3ca; max-width: 38ch; }
+  .hc-dig-txt .hc-titre { margin-bottom: 1.25rem; }
+  .hc-grille { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4%; row-gap: 0; padding: 4%; background: var(--hc-ivoire); }
+  .hc-grille li { margin-bottom: 9%; }
+  .hc-grille li:nth-last-child(-n + 3) { margin-bottom: 0; }
+  .hc-grille a { display: block; cursor: zoom-in; }
+  .hc-grille :global(img) { width: 100%; height: auto; display: block; }
+  .hc-grille a:hover :global(img), .hc-grille a:focus-visible :global(img) { outline: 2px solid var(--hc-bleu); outline-offset: 2px; }
+  .hc-phone { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .hc-phone > :global(img) { width: 100%; height: auto; }
+
+  /* ---------- 13 — 15 Objets ---------- */
+  .hc-objets { background: var(--hc-ivoire); color: var(--hc-noir); padding-block: clamp(3rem, 7vw, 6rem); }
+  .hc-tote { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .hc-tote > :global(img) { width: 100%; height: auto; }
+  .hc-tshirts { margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
+  .hc-tshirts a, .hc-stickers a { display: block; cursor: zoom-in; }
+  .hc-tshirts :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 35%; }
+  .hc-stickers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gouttiere); align-items: end; }
+  .hc-stickers a { grid-column: 4 / -1; }
+  .hc-stickers :global(img) { width: 100%; height: auto; }
+  .hc-stickers figcaption { grid-column: 1 / span 3; grid-row: 1; }
+
+  /* ---------- Retour d'expérience (la voix de H²) ---------- */
+  .hc-retour { background: var(--ivoire); color: var(--encre); padding-block: clamp(4rem, 9vw, 8rem); border-top: 1px solid var(--encre); }
+  .hc-retour-k { grid-column: 1 / span 3; color: var(--accent-texte); }
+  .hc-retour-txt { grid-column: 4 / span 8; }
+  .hc-retour-txt h2 { font-size: var(--t-xxl); margin-bottom: 2rem; }
+  .hc-retour-txt p:not(.hc-chute) { font-size: var(--t-l); line-height: 1.45; max-width: 46ch; color: var(--texte-2); }
+  .hc-chute { font-size: var(--t-xl); line-height: 1.12; margin-top: 2.5rem; padding-left: 1.25rem; border-left: 3px solid var(--hc-bleu); max-width: 26ch; }
+  .hc-retour-cols { grid-column: 4 / span 8; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+  .hc-retour-cols h3 { margin-bottom: 1rem; color: var(--texte-2); }
+  .hc-comp { list-style: none; display: grid; gap: 0.4rem; }
+  .hc-comp li { padding-bottom: 0.4rem; border-bottom: 1px solid var(--filet); }
+  .hc-credits { display: grid; gap: 1rem; margin: 0; }
+  .hc-credits dt { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; color: var(--texte-2); }
+  .hc-credits dd { margin: 0.2rem 0 0; font-size: var(--t-s); }
+  .hc-note-h2 { margin-top: 1.5rem; font-size: var(--t-s); color: var(--texte-2); }
+
+  /* ---------- 16 FIN ---------- */
+  .hc-fin { background: var(--hc-ivoire); color: var(--hc-noir); padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); overflow-x: clip; }
+  .hc-fin-scene { position: relative; }
+  .hc-fin-scene :global(.hc-fin-fond) { width: 100%; height: auto; }
+  .hc-fin-scene :global(.hc-fin-cable) { position: absolute; height: auto; max-width: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mouvement="reduit"])) .hc-fin:not(.immobile) :global(.hc-fin-cable) { animation: hc-flotte 7s ease-in-out infinite alternate; }
+  }
+  @keyframes hc-flotte { from { transform: translateY(0); } to { transform: translateY(-0.45%); } }
+  .hc-fin-pied { display: grid; justify-items: center; gap: 1.5rem; margin-top: clamp(1rem, 3vw, 2rem); text-align: center; }
+  .hc-flotte { background: none; border: 0; padding: 0.5rem; min-height: 44px; font-family: var(--hc-texte); font-size: var(--t-xs); color: #5c5850; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .hc-fin-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .hc-fin-nav .bouton { font-family: var(--hc-texte); }
+  .hc-sign { font-family: var(--hc-texte); font-size: var(--t-xs); color: #5c5850; margin: 0; }
+
+  /* ---------- Tablette et mobile ---------- */
+  @media (max-width: 900px) {
+    .hc-concept-g, .hc-constr-g, .hc-dig-g, .hc-langage, .hc-fest-g { grid-template-columns: 1fr; }
+    .hc-nuancier { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
+    .hc-retour-k, .hc-retour-txt, .hc-retour-cols { grid-column: 1 / -1; }
+    .hc-retour-cols { grid-template-columns: 1fr; }
+    .hc-stickers a, .hc-stickers figcaption { grid-column: 1 / -1; grid-row: auto; }
+    .hc-aff { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; margin-inline: calc(-1 * var(--marge)); padding: 0.5rem var(--marge) 1rem; scrollbar-width: thin; }
+    .hc-aff li { flex: 0 0 min(78vw, 420px); scroll-snap-align: center; }
+    .hc-glisser { display: block; font-family: var(--hc-texte); font-size: var(--t-xs); color: #5c5850; text-align: right; margin: 0; }
+  }
+  @media (max-width: 700px) {
+    .hc-ouv { min-height: 0; }
+    .hc-scene { width: 100%; aspect-ratio: 3 / 4.5; }
+    .hc-l-logo { --x: 6% !important; --y: 12% !important; --w: 72% !important; }
+    .hc-l-astro { --x: 20% !important; --y: 50% !important; --w: 80% !important; }
+    .hc-info { font-size: 0.8rem; }
+    .hc-i1 { top: 4%; left: 6%; max-width: 55%; }
+    .hc-i2 { top: 4%; right: 6%; }
+    .hc-i3 { bottom: 7.5%; left: 6%; max-width: 70%; }
+    .hc-i4 { bottom: 3%; left: 6%; right: auto; }
+    .hc-vivante { grid-template-columns: 1fr 1fr; }
+    .hc-danse-t { position: static; padding-inline: var(--marge); }
+    .hc-danse-media { padding-top: 1rem; }
+    .hc-typos { grid-template-columns: 1fr; gap: 0.4rem; }
+    .hc-typos dd { margin-bottom: 1rem; }
+    .hc-nuancier { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.25rem; }
+    .hc-tshirts :global(img) { aspect-ratio: 4 / 3; object-position: 75% 40%; }
+  }
+</style>

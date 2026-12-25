@@ -87,3 +87,18 @@ Accueil, nouveau parcours chronologique (paysage, camp, nœud, salut, table, cha
 4. **Photos** : identité confirmée ; lieu et date encore à préciser (voir `06-assets-et-prompts.md`).
 5. **Salut scout** : la représentation reste en attente de validation par le mouvement.
 6. **Non testé** : Safari et Firefox réels, lecteurs d'écran (NVDA, VoiceOver), appareils mobiles physiques, `astro check` (paquet `@astrojs/check` non installé).
+
+## Recette HORS CADRE (25 décembre 2026, branche feature/hors-cadre-integration)
+
+- Build Astro : OK (31 pages).
+- axe-core (WCAG 2.x A/AA), toutes les pages, 1440 et 390 px : aucune violation.
+- Liens internes, `src`, `srcset` et `poster` du site construit : 0 cassé. Aucune image cassée sur la page (vérifié dans le navigateur).
+- Console : aucune erreur à 320, 375, 390, 430, 768, 1024, 1440, 1920 px.
+- Débordement horizontal : aucun sur la page HORS CADRE ni sur la galerie, de 320 à 1920 px. Corrigé au passage dans l'en-tête du site (boutons trop larges entre 1020 et 1180 px et sous 400 px). Restent, hors périmètre : l'accueil et Origines à 320 px, Origines à 1024 px, le Laboratoire à 375 px.
+- Clavier : visionneuse (Entrée, flèches, Échap, focus rendu au lien), étapes du logo, boutons Pause et flottement.
+- Vidéos : en pause hors écran, lecture à l'écran, muettes, en boucle, `playsinline`, image d'attente ; bouton Pause/Lecture.
+- Mouvement réduit : aucune animation en cours, vidéos en pause, astronaute immobile au défilement, bouton de flottement masqué.
+- SEO : titre « HORS CADRE — Identité visuelle et motion design | Hedil HIBA », description, image de partage, URL canonique ; page indexable depuis l'intégration des dernières ressources.
+- Toutes ressources intégrées (second passage) : axe sans violation, aucun débordement de 320 à 1920 px, aucune image cassée, vidéos en pause hors écran.
+- Poids (Chromium, cache vide) : 680 Ko au chargement à 390 px, 800 Ko à 1440 px ; 2,1 à 2,8 Mo en parcourant toute la page (images en `lazy`, vidéos en `preload="none"`).
+- Non testé : Safari et Firefox réels, lecteurs d'écran réels, mesures Lighthouse.

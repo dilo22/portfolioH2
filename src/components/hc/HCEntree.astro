@@ -1,0 +1,90 @@
+---
+/**
+ * Entrée de HORS CADRE dans la galerie : la couverture recomposée en calques.
+ * Au survol (ou quand l'entrée arrive au centre de l'écran, sur mobile),
+ * l'astronaute franchit le cadre ; le câble le suit, le logo bouge à peine.
+ */
+import { Image } from "astro:assets";
+import { meta, calques } from "../../data/hors-cadre";
+import { hcImageRequise } from "../../lib/hc";
+import "@fontsource/anton/400.css";
+const logo = await hcImageRequise("logo-blanc");
+const astro = await hcImageRequise("astronaute");
+const c = calques.couverture;
+---
+<article class="hce" aria-labelledby="hce-t">
+  <a class="hce-lien" href={meta.url} aria-describedby="hce-d">
+    <div class="hce-scene" data-hce>
+      <span class="hce-cadre" aria-hidden="true"></span>
+      <Image class="hce-logo" src={logo} alt="" widths={[480, 800, 1136]} sizes="(min-width: 1000px) 30vw, 45vw" style={`left:${c.logo.x}%;top:${c.logo.y}%;width:${c.logo.w}%`} />
+      <Image class="hce-astro" src={astro} alt="" widths={[600, 1000, 1588]} sizes="(min-width: 1000px) 42vw, 70vw" style={`left:${c.astronaute.x}%;top:${c.astronaute.y}%;width:${c.astronaute.w}%`} />
+      <span class="hce-invite" aria-hidden="true">Sortir du cadre <span>→</span></span>
+    </div>
+    <div class="hce-texte">
+      <p class="mono hce-k">Étude de cas · {meta.annee} · {meta.nature}</p>
+      <h2 id="hce-t" class="display hce-t">HORS CADRE</h2>
+      <p id="hce-d" class="hce-st">{meta.sousTitre}</p>
+      <dl class="hce-dl">
+        <div><dt class="mono">Disciplines</dt><dd>{meta.disciplines.join(" · ")}</dd></div>
+        <div><dt class="mono">Logiciels</dt><dd>{meta.logiciels.join(" · ")}</dd></div>
+      </dl>
+      <span class="lien-fleche hce-cta">Découvrir l'étude</span>
+    </div>
+  </a>
+</article>
+
+<script>
+  const reduit = () => document.documentElement.dataset.mouvement === "reduit";
+  document.querySelectorAll<HTMLElement>("[data-hce]").forEach((s) => {
+    const lien = s.closest("a")!;
+    // Profondeur : léger décalage des calques selon le pointeur
+    lien.addEventListener("pointermove", (e) => {
+      if (reduit() || e.pointerType !== "mouse") return;
+      const r = s.getBoundingClientRect();
+      s.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      s.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    lien.addEventListener("pointerleave", () => { s.style.setProperty("--mx", "0"); s.style.setProperty("--my", "0"); });
+    // Sans survol (écrans tactiles) : l'astronaute sort quand l'entrée est bien visible
+    if (!matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => s.classList.toggle("sort", e.isIntersecting), { threshold: 0.75 }).observe(s);
+    }
+  });
+</script>
+
+<style>
+  .hce { --hc-bleu: #243bff; }
+  .hce-lien { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: end; text-decoration: none; color: inherit; }
+  .hce-scene { --mx: 0; --my: 0; position: relative; aspect-ratio: 16 / 9; background: var(--hc-bleu); isolation: isolate; }
+  .hce-cadre { position: absolute; inset: 7%; border: 1px solid rgb(255 255 255 / 0.55); z-index: 0; transition: inset 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .hce-scene :global(img) { position: absolute; height: auto; max-width: none; pointer-events: none; }
+  .hce-scene :global(.hce-logo) { z-index: 1; transform: translate(calc(var(--mx) * -4px), calc(var(--my) * -4px)); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .hce-scene :global(.hce-astro) { z-index: 2; transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 10px)); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .hce-invite { position: absolute; right: 7%; bottom: 3%; z-index: 3; font-family: "Space Grotesk Variable", "Space Grotesk", var(--f-texte); font-size: var(--t-xs); color: #fff; letter-spacing: 0.02em; opacity: 0.85; }
+  .hce-invite span { display: inline-block; transition: transform 0.5s var(--ease); }
+  @media (hover: hover) {
+    .hce-lien:is(:hover, :focus-visible) .hce-scene :global(.hce-astro),
+    .hce-scene.sort :global(.hce-astro) { transform: translate(calc(5% + var(--mx) * 14px), calc(-11% + var(--my) * 10px)); }
+    .hce-lien:is(:hover, :focus-visible) .hce-scene :global(.hce-logo) { transform: translate(calc(-0.6% + var(--mx) * -4px), calc(var(--my) * -4px)); }
+    .hce-lien:is(:hover, :focus-visible) .hce-invite span { transform: translateX(4px); }
+  }
+  .hce-scene.sort :global(.hce-astro) { transform: translate(5%, -11%); }
+  .hce-k { color: var(--accent-texte); margin-bottom: 0.75rem; }
+  .hce-t { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; font-size: clamp(2.6rem, 1.5rem + 3.6vw, 5rem); line-height: 0.95; margin-bottom: 0.75rem; }
+  .hce-st { font-size: var(--t-l); line-height: 1.3; max-width: 26ch; }
+  .hce-dl { display: grid; gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
+  .hce-dl dt { color: var(--texte-2); }
+  .hce-dl dd { margin: 0.15rem 0 0; font-size: var(--t-s); }
+  .hce-lien:hover .hce-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; text-decoration-color: var(--hc-bleu); }
+  .hce-lien:focus-visible { outline: none; }
+  .hce-lien:focus-visible .hce-scene { outline: 3px solid var(--encre); outline-offset: 4px; }
+  :global([data-mouvement="reduit"]) .hce-scene :global(img), :global([data-mouvement="reduit"]) .hce-cadre { transition: none; transform: none !important; }
+  @media (max-width: 900px) {
+    .hce-lien { grid-template-columns: 1fr; }
+    .hce-scene { aspect-ratio: 4 / 3; }
+    .hce-scene :global(.hce-logo) { left: 5% !important; top: 9% !important; width: 50% !important; }
+    .hce-scene :global(.hce-astro) { left: 34% !important; top: 44% !important; width: 68% !important; }
+    .hce-scene.sort :global(.hce-astro) { transform: translate(4%, 10%); }
+    .hce-invite { display: none; }
+  }
+</style>

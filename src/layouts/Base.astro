@@ -19,9 +19,13 @@ interface Props {
   image?: string;
   classe?: string;
   type?: "website" | "article";
+  /** Titre exact (remplace la forme « titre — H² · auteur »). */
+  titreComplet?: string;
+  imageAlt?: string;
+  noindex?: boolean;
 }
-const { title, description = site.description, image = "/og.png", classe, type = "website" } = Astro.props;
-const fullTitle = title ? `${title} — H² · ${site.author}` : `H² — ${site.author} · ${site.equation}`;
+const { title, description = site.description, image = "/og.png", classe, type = "website", titreComplet, imageAlt, noindex = false } = Astro.props;
+const fullTitle = titreComplet ?? (title ? `${title} — H² · ${site.author}` : `H² — ${site.author} · ${site.equation}`);
 const canonical = Astro.url.pathname === "/404/" ? null : new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 const jsonLd = {
@@ -46,6 +50,7 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {canonical && noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={site.author} />
     <meta name="theme-color" content="#F1EFE6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -62,7 +67,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="H² ≠ H + H — Hedil HIBA. Je ne suis pas la somme de mes expériences. Je suis le produit de leurs rencontres." />
+    <meta property="og:image:alt" content={imageAlt ?? "H² ≠ H + H — Hedil HIBA. Je ne suis pas la somme de mes expériences. Je suis le produit de leurs rencontres."} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>

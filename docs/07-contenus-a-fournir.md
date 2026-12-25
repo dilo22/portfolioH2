@@ -38,3 +38,7 @@ Tout ce qui manque est affiché sur le site comme « À compléter » (tant que 
 
 - [ ] Vérifier les accords de diffusion de la photo de groupe `scout-rassemblement.jpg` avant mise en ligne. La photo figure dans le build local.
 - [ ] Autorisations écrites pour toute photo montrant des tiers (voir `06-assets-et-prompts.md`)
+
+## HORS CADRE (décembre 2026)
+
+Toutes les ressources sont intégrées. Facultatif : un MP4 1920 × 1080 de la danseuse, les sources des photographies des montages (voir `docs/09-hors-cadre.md`).
