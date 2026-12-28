@@ -7,14 +7,14 @@ import LaboNav from "../../../components/LaboNav.astro";
 import CarnetCarrousel from "../../../components/CarnetCarrousel.astro";
 import SuiteNav from "../../../components/SuiteNav.astro";
 import HIEntree from "../../../components/hi/HIEntree.astro";
+import BBEntree from "../../../components/bb/BBEntree.astro";
 import Visionneuse from "../../../components/Visionneuse.astro";
-import Logo from "../../../components/Logo.astro";
 import HCEntree from "../../../components/hc/HCEntree.astro";
 import { selection, carnet } from "../../../data/graphisme";
 const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/labo/**/*.{jpg,png,webp}");
 const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img: (await all[`/src/assets/${p.src}`]()).default })));
 ---
-<Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; L'Héritage invisible, une exploration des langages silencieux de l'amour parental ; la charte de H² ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
+<Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; L'Héritage invisible, une exploration des langages silencieux de l'amour parental ; Bruit blanc, quand les notifications couvrent la conversation ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
   <PageHead k="2" label="La chambre noire" titre="Ce que je<br /><em>dessine</em>" inverse>
     <p>Des projets complets, de l'idée au dernier support. En tête : HORS CADRE, l'identité d'un festival de cinéma qui n'existe pas encore.</p>
   </PageHead>
@@ -30,20 +30,13 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
     <HIEntree />
   </section>
 
+  <section class="cadre une une-2" aria-label="Troisième projet">
+    <p class="mono une-k"><span>Projet 03</span><span>Identité et campagne</span></p>
+    <BBEntree />
+  </section>
+
   <section class="cadre autres" aria-labelledby="autres-t">
     <h2 id="autres-t" class="mono autres-t">Autres projets</h2>
-
-    <article class="projet projet-charte">
-      <a class="projet-visuel charte-visuel" href="/laboratoire/charte/" aria-label="La charte de H² : lire la charte du logo">
-        <Logo decoratif class="charte-logo" />
-      </a>
-      <div class="projet-texte">
-        <p class="mono">Projet 03 · 2026 · Identité de ce portfolio</p>
-        <h3 class="display">La charte H²</h3>
-        <p>Deux visages, un vase, un fil : le logo de ce site cache sept signes. Construction, zone de protection, couleurs et interdits.</p>
-        <a class="lien-fleche" href="/laboratoire/charte/">Lire la charte</a>
-      </div>
-    </article>
 
     <article id={carnet.id} class="projet projet-carnet" aria-labelledby="carnet-t">
       <div class="projet-texte">
@@ -90,12 +83,6 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
   .projet h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; }
   .projet-texte .mono { color: var(--accent-texte); }
   .projet-texte p:not(.mono) { max-width: 44ch; color: var(--texte-2); }
-  /* La charte : visuel noir à gauche, texte à droite */
-  .projet-charte .projet-visuel { grid-column: 1 / span 5; }
-  .projet-charte .projet-texte { grid-column: 7 / span 6; }
-  .charte-visuel { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--encre); padding: 12%; }
-  .charte-visuel :global(.charte-logo) { width: 70%; height: auto; --c-logo: #fff; transition: transform 0.8s var(--ease); }
-  .charte-visuel:hover :global(.charte-logo) { transform: scale(1.03); }
   /* Le carnet : texte à gauche, pages à droite */
   .projet-carnet .projet-texte { grid-column: 1 / span 4; align-self: start; }
   .projet-carnet .projet-visuel { grid-column: 1 / -1; min-width: 0; }
