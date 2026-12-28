@@ -3,6 +3,7 @@
  * Les visuels sont les exports 1920 × 1080 du projet (src/assets/bruit-blanc/),
  * dans l'ordre des fichiers fournis. Les titres de section reprennent les noms
  * de ces fichiers ; les textes alternatifs décrivent ce que montre chaque composition.
+ * Lien Behance fourni par Hedil.
  * Sections 03 « Juste une seconde » et 12 « Le vortex » : GIF trop lourds pour
  * être récupérés (12,6 Mo et 43,7 Mo), à ajouter quand une version légère existera.
  */
@@ -13,6 +14,7 @@ export const meta = {
   accroche: "Qui écoute encore ?",
   /** Supports présents dans le projet, d'après les visuels. */
   supports: ["Identité typographique", "Affiches", "Affichage urbain", "Dépliant", "Proposition d’installation immersive"],
+  behanceUrl: "https://www.behance.net/gallery/260607813/BRUIT-BLANC",
   seoTitre: "Bruit blanc — Identité et campagne graphique | Hedil HIBA",
   seoDescription:
     "Bruit blanc : notifications, alertes et mises à jour couvrent la conversation. Identité typographique, affiches, affichage urbain, dépliant et proposition d’installation, par Hedil HIBA.",
