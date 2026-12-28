@@ -153,6 +153,10 @@ abbr[title] { text-decoration: none; }
 }
 .lien-fleche::after { content: "→"; font-family: var(--f-texte); }
 .lien-fleche:hover { gap: 1em; color: var(--accent-texte); }
+/* Lien externe : flèche oblique */
+.lien-fleche.ext::after { content: "↗"; transition: transform 0.3s var(--ease); }
+.lien-fleche.ext:hover { gap: 0.6em; }
+.lien-fleche.ext:hover::after { transform: translate(2px, -2px); }
 
 .bouton {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;

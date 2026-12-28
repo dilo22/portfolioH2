@@ -6,6 +6,7 @@ import T from "../components/T.astro";
 import Draft from "../components/Draft.astro";
 import Ref from "../components/Ref.astro";
 import Balance from "../components/Balance.astro";
+import SuiteNav from "../components/SuiteNav.astro";
 import { ref } from "../data/references";
 import { echelle, traits, methode, innovation, forces, chantiers } from "../data/profil";
 ---
@@ -141,6 +142,8 @@ import { echelle, traits, methode, innovation, forces, chantiers } from "../data
       </ol>
     </div>
   </section>
+
+  <SuiteNav suivant={{ href: "/laboratoire/", titre: "Le laboratoire" }} />
 </Base>
 
 <style>

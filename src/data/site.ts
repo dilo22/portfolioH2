@@ -33,9 +33,11 @@ export const contact = {
   cvTodo: todo("Déposer le CV (PDF) dans public/cv/ et renseigner contact.cv"),
 };
 
-export type Lien = { label: string; href: string | null; todo?: string };
+/** externe : s'ouvre dans un nouvel onglet. */
+export type Lien = { label: string; href: string | null; todo?: string; externe?: boolean };
 export const liens: Lien[] = [
   { label: "GitHub", href: "https://github.com/dilo22" },
+  { label: "Behance", href: "https://www.behance.net/dilohedil1", externe: true },
   { label: "Portfolio précédent", href: "https://dilo.homes" },
   { label: "LinkedIn", href: null, todo: "URL du profil LinkedIn à renseigner" },
 ];

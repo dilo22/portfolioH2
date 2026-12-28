@@ -8,12 +8,13 @@ import { Image } from "astro:assets";
 import { meta, calques } from "../../data/hors-cadre";
 import { hcImageRequise } from "../../lib/hc";
 import "@fontsource/anton/400.css";
+import ProjetActions from "../ProjetActions.astro";
 const logo = await hcImageRequise("logo-blanc");
 const astro = await hcImageRequise("astronaute");
 const c = calques.couverture;
 ---
 <article class="hce" aria-labelledby="hce-t">
-  <a class="hce-lien" href={meta.url} aria-describedby="hce-d">
+  <div class="hce-lien">
     <div class="hce-scene" data-hce>
       <span class="hce-cadre" aria-hidden="true"></span>
       <Image class="hce-logo" src={logo} alt="" widths={[480, 800, 1136]} sizes="(min-width: 1000px) 30vw, 45vw" style={`left:${c.logo.x}%;top:${c.logo.y}%;width:${c.logo.w}%`} />
@@ -28,15 +29,15 @@ const c = calques.couverture;
         <div><dt class="mono">Disciplines</dt><dd>{meta.disciplines.join(" · ")}</dd></div>
         <div><dt class="mono">Logiciels</dt><dd>{meta.logiciels.join(" · ")}</dd></div>
       </dl>
-      <span class="lien-fleche hce-cta">Découvrir l'étude</span>
+      <ProjetActions etude={meta.url} behanceUrl={meta.behanceUrl} projet="HORS CADRE" />
     </div>
-  </a>
+  </div>
 </article>
 
 <script>
   const reduit = () => document.documentElement.dataset.mouvement === "reduit";
   document.querySelectorAll<HTMLElement>("[data-hce]").forEach((s) => {
-    const lien = s.closest("a")!;
+    const lien = s.closest<HTMLElement>(".hce")!;
     // Profondeur : léger décalage des calques selon le pointeur
     lien.addEventListener("pointermove", (e) => {
       if (reduit() || e.pointerType !== "mouse") return;
@@ -54,6 +55,7 @@ const c = calques.couverture;
 
 <style>
   .hce { --hc-bleu: #243bff; }
+  .hce { position: relative; }
   .hce-lien { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: end; text-decoration: none; color: inherit; }
   .hce-scene { --mx: 0; --my: 0; position: relative; aspect-ratio: 16 / 9; background: var(--hc-bleu); isolation: isolate; }
   .hce-cadre { position: absolute; inset: 7%; border: 1px solid rgb(255 255 255 / 0.55); z-index: 0; transition: inset 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -63,10 +65,10 @@ const c = calques.couverture;
   .hce-invite { position: absolute; right: 7%; bottom: 3%; z-index: 3; font-family: "Space Grotesk Variable", "Space Grotesk", var(--f-texte); font-size: var(--t-xs); color: #fff; letter-spacing: 0.02em; opacity: 0.85; }
   .hce-invite span { display: inline-block; transition: transform 0.5s var(--ease); }
   @media (hover: hover) {
-    .hce-lien:is(:hover, :focus-visible) .hce-scene :global(.hce-astro),
+    .hce:is(:hover, :focus-within) .hce-scene :global(.hce-astro),
     .hce-scene.sort :global(.hce-astro) { transform: translate(calc(5% + var(--mx) * 14px), calc(-11% + var(--my) * 10px)); }
-    .hce-lien:is(:hover, :focus-visible) .hce-scene :global(.hce-logo) { transform: translate(calc(-0.6% + var(--mx) * -4px), calc(var(--my) * -4px)); }
-    .hce-lien:is(:hover, :focus-visible) .hce-invite span { transform: translateX(4px); }
+    .hce:is(:hover, :focus-within) .hce-scene :global(.hce-logo) { transform: translate(calc(-0.6% + var(--mx) * -4px), calc(var(--my) * -4px)); }
+    .hce:is(:hover, :focus-within) .hce-invite span { transform: translateX(4px); }
   }
   .hce-scene.sort :global(.hce-astro) { transform: translate(5%, -11%); }
   .hce-k { color: var(--accent-texte); margin-bottom: 0.75rem; }
@@ -75,9 +77,7 @@ const c = calques.couverture;
   .hce-dl { display: grid; gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
   .hce-dl dt { color: var(--texte-2); }
   .hce-dl dd { margin: 0.15rem 0 0; font-size: var(--t-s); }
-  .hce-lien:hover .hce-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; text-decoration-color: var(--hc-bleu); }
-  .hce-lien:focus-visible { outline: none; }
-  .hce-lien:focus-visible .hce-scene { outline: 3px solid var(--encre); outline-offset: 4px; }
+  .hce:hover .hce-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; text-decoration-color: var(--hc-bleu); }
   :global([data-mouvement="reduit"]) .hce-scene :global(img), :global([data-mouvement="reduit"]) .hce-cadre { transition: none; transform: none !important; }
   @media (max-width: 900px) {
     .hce-lien { grid-template-columns: 1fr; }

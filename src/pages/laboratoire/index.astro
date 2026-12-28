@@ -4,6 +4,7 @@ import PageHead from "../../components/PageHead.astro";
 import LaboNav from "../../components/LaboNav.astro";
 import Media from "../../components/Media.astro";
 import Ref from "../../components/Ref.astro";
+import SuiteNav from "../../components/SuiteNav.astro";
 import { devProjets, devCategories } from "../../data/dev";
 import { sites, contexteSites } from "../../data/sites";
 const slugSite = (id: string) => (id === "projet-on" ? "site-projet-on" : id);
@@ -137,6 +138,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
       );
     })}
   </div>
+  <SuiteNav suivant={{ href: "/laboratoire/graphisme/", titre: "Création graphique" }} />
   <script type="application/json" id="donnees-atlas" set:html={JSON.stringify(donnees)} />
 </Base>
 

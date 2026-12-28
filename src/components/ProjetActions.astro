@@ -1,0 +1,22 @@
+---
+/**
+ * Les deux actions d'un projet graphique : l'étude dans le portfolio
+ * et, s'il existe, le projet publié sur Behance (nouvel onglet).
+ * Le lien d'étude couvre toute la carte parente (position: relative) :
+ * le visuel reste cliquable sans imbriquer de liens.
+ */
+interface Props { etude: string; behanceUrl?: string; projet: string; etiquette?: string }
+const { etude, behanceUrl, projet, etiquette = "Découvrir l’étude" } = Astro.props;
+---
+<p class="pa">
+  <a class="lien-fleche pa-etude" href={etude}>{etiquette}<span class="sr-only"> : {projet}</span></a>
+  {behanceUrl && (
+    <a class="lien-fleche ext pa-behance" href={behanceUrl} target="_blank" rel="noopener noreferrer">Voir sur Behance<span class="sr-only"> : {projet} (nouvel onglet)</span></a>
+  )}
+</p>
+<style>
+  .pa { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: baseline; }
+  .pa-etude::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .pa-behance { position: relative; z-index: 2; }
+  .pa a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+</style>

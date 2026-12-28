@@ -41,6 +41,6 @@ export const archive = {
 export const carnet = {
   id: "carnet",
   titre: "Carnet de voyage — Nice",
-  intro: "Un carnet illustré, de la couverture au dos : une promenade dans Nice, monument par monument. Cliquez sur une page pour le feuilleter.",
+  intro: "Un carnet illustré, de la couverture au dos : une promenade dans Nice, monument par monument. Il se feuillette seul ; tournez les pages avec les flèches, ou ouvrez-en une en grand.",
   pages: ["labo/carnet/cover.webp", ...Array.from({ length: 10 }, (_, i) => `labo/carnet/${i + 1}.webp`), "labo/carnet/back.webp"],
 };

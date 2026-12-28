@@ -21,7 +21,7 @@ const annee = new Date().getFullYear();
     <div class="pied-liens">
       <p class="mono texte-2">Ailleurs</p>
       <ul>
-        {liens.filter((l) => l.href).map((l) => <li><a href={l.href!} rel="me noopener">{l.label}</a></li>)}
+        {liens.filter((l) => l.href).map((l) => <li>{l.externe ? <a href={l.href!} target="_blank" rel="me noopener noreferrer">{l.label}<span class="sr-only"> (nouvel onglet)</span></a> : <a href={l.href!} rel="me noopener">{l.label}</a>}</li>)}
         <li><a href="/references/">Références et secrets du site</a></li>
         <li><a href="/accessibilite/">Accessibilité</a></li>
       </ul>

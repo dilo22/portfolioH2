@@ -1,0 +1,169 @@
+---
+/**
+ * Le carnet de voyage, à feuilleter.
+ * Ordinateur : la couverture seule, puis les doubles pages, puis le dos.
+ * Mobile : une page à la fois, au doigt. Chaque page s'ouvre en grand (Visionneuse).
+ * Défilement automatique toutes les 6 s, seulement visible, jamais avec
+ * « Réduire les animations » ; il s'arrête au survol, au focus et dès qu'on
+ * tourne une page soi-même. Sans JavaScript : une bande de pages à faire défiler.
+ */
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { pages: string[]; titre: string }
+const { pages, titre } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.{jpg,jpeg,png,webp}");
+const total = pages.length;
+const items = await Promise.all(
+  pages.map(async (src, i) => {
+    const img = (await all[`/src/assets/${src}`]()).default;
+    const grand = await getImage({ src: img, width: Math.min(1800, img.width), format: "webp", quality: 85 });
+    const alt = i === 0 ? `${titre} — couverture` : i === total - 1 ? `${titre} — quatrième de couverture` : `${titre} — page ${i}`;
+    return { img, grand: grand.src, alt };
+  }),
+);
+const nn = (n: number) => String(n).padStart(2, "0");
+---
+<div class="cc" data-cc role="region" aria-roledescription="carrousel" aria-label={`${titre}, à feuilleter`} style={`--ratio:${items[0].img.width}/${items[0].img.height}`}>
+  <div class="cc-scene" data-cc-scene>
+    <ol class="cc-piste" data-galerie="carnet">
+      {items.map((it, i) => (
+        <li class="cc-page" data-p={i} aria-roledescription="page" aria-label={`${nn(i + 1)} sur ${nn(total)}`}>
+          <a href={it.grand} data-i={i} data-alt={it.alt} data-titre={it.alt} aria-label={`${it.alt} — agrandir`}>
+            <Image src={it.img} alt={it.alt} widths={[420, 720, 1000]} sizes="(min-width: 900px) 36vw, 88vw" format="webp" quality={80} loading={i < 3 ? "eager" : "lazy"} decoding="async" draggable="false" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="cc-barre">
+    <button type="button" class="cc-fl" data-cc-prec><span aria-hidden="true">←</span><span class="sr-only">Page précédente</span></button>
+    <p class="mono cc-pag" data-cc-pag aria-live="off" aria-atomic="true">{nn(1)} / {nn(total)}</p>
+    <button type="button" class="cc-fl" data-cc-suiv><span aria-hidden="true">→</span><span class="sr-only">Page suivante</span></button>
+    <button type="button" class="cc-lecture mono" data-cc-lecture aria-pressed="false">Pause</button>
+  </div>
+</div>
+
+<script>
+  const nn = (n: number) => String(n).padStart(2, "0");
+  document.querySelectorAll<HTMLElement>("[data-cc]").forEach((root) => {
+    const scene = root.querySelector<HTMLElement>("[data-cc-scene]")!;
+    const pages = [...root.querySelectorAll<HTMLElement>(".cc-page")];
+    const pag = root.querySelector<HTMLElement>("[data-cc-pag]")!;
+    const btnL = root.querySelector<HTMLButtonElement>("[data-cc-lecture]")!;
+    const n = pages.length;
+    const large = matchMedia("(min-width: 761px)");
+    const reduit = () => document.documentElement.dataset.mouvement === "reduit";
+    // Les vues : couverture, doubles pages, dos (ordinateur) ou une page (mobile)
+    const vues = (): number[][] => {
+      if (!large.matches) return pages.map((_, i) => [i]);
+      const v: number[][] = [[0]];
+      for (let i = 1; i < n - 1; i += 2) v.push(i + 1 < n - 1 ? [i, i + 1] : [i]);
+      v.push([n - 1]);
+      return v;
+    };
+    let liste = vues();
+    let k = 0;
+    let lecture = !reduit();
+    let visible = false, survol = false, focus = false;
+    let minuteur = 0;
+
+    root.classList.add("actif");
+    const afficher = (nk: number, sens = 0) => {
+      k = (nk + liste.length) % liste.length;
+      const vue = liste[k];
+      pages.forEach((p, i) => {
+        const on = vue.includes(i);
+        p.hidden = !on;
+        p.classList.toggle("g", on && vue.length === 2 && i === vue[0]);
+        p.classList.toggle("d", on && vue.length === 2 && i === vue[1]);
+        p.classList.remove("av", "ar");
+        if (on && sens && !reduit()) { void p.offsetWidth; p.classList.add(sens > 0 ? "av" : "ar"); }
+        p.querySelector("a")!.tabIndex = on ? 0 : -1;
+      });
+      root.classList.toggle("double", vue.length === 2);
+      pag.textContent = vue.map((i) => nn(i + 1)).join(" — ") + ` / ${nn(n)}`;
+    };
+    const planifier = () => {
+      clearTimeout(minuteur);
+      btnL.setAttribute("aria-pressed", String(!lecture));
+      btnL.textContent = lecture ? "Pause" : "Lecture";
+      pag.setAttribute("aria-live", lecture ? "off" : "polite");
+      if (lecture && visible && !survol && !focus && !reduit() && !document.hidden) minuteur = window.setTimeout(() => { afficher(k + 1, 1); planifier(); }, 6000);
+    };
+    const manuel = (d: number) => { lecture = false; afficher(k + d, d); planifier(); };
+
+    root.querySelector("[data-cc-prec]")!.addEventListener("click", () => manuel(-1));
+    root.querySelector("[data-cc-suiv]")!.addEventListener("click", () => manuel(1));
+    btnL.addEventListener("click", () => { lecture = !lecture; planifier(); });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); manuel(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); manuel(1); }
+    });
+    scene.addEventListener("mouseenter", () => { survol = true; planifier(); });
+    scene.addEventListener("mouseleave", () => { survol = false; planifier(); });
+    root.addEventListener("focusin", () => { focus = true; planifier(); });
+    root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget as Node)) { focus = false; planifier(); } });
+
+    // Balayage horizontal ; un vrai glissé n'ouvre pas la page en grand
+    let x0 = 0, y0 = 0, glisse = false;
+    scene.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; glisse = false; });
+    scene.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { glisse = true; manuel(dx < 0 ? 1 : -1); }
+    });
+    scene.addEventListener("click", (e) => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } }, true);
+
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; planifier(); }, { threshold: 0.4 }).observe(scene);
+    document.addEventListener("visibilitychange", planifier);
+    addEventListener("h2:mouvement", () => { if (reduit()) lecture = false; planifier(); });
+    large.addEventListener("change", () => {
+      const p = liste[k][0];
+      liste = vues();
+      afficher(Math.max(0, liste.findIndex((v) => v.includes(p))));
+    });
+    afficher(0);
+    planifier();
+  });
+</script>
+
+<style>
+  .cc { --page-w: min(36vw, calc(78vh * var(--ratio))); }
+  .cc-piste { list-style: none; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .cc-page { flex: 0 0 min(70vw, 22rem); scroll-snap-align: center; }
+  .cc-page a { display: block; cursor: zoom-in; background: var(--papier); }
+  .cc-page :global(img) { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); -webkit-user-drag: none; user-select: none; }
+  .cc-barre { display: none; }
+
+  /* Avec JavaScript : une scène où l'on tourne les pages */
+  .cc.actif .cc-scene { display: grid; place-items: center; touch-action: pan-y; padding-block: clamp(0.5rem, 2vw, 1.5rem); }
+  .cc.actif .cc-piste { display: flex; justify-content: center; overflow: visible; gap: 0; padding: 0; perspective: 2200px; }
+  .cc.actif .cc-page { flex: 0 0 var(--page-w); }
+  .cc.actif .cc-page[hidden] { display: none; }
+  .cc.actif .cc-page a { box-shadow: 0 1px 2px rgb(23 23 23 / 0.12), 0 10px 28px -14px rgb(23 23 23 / 0.35); }
+  /* La reliure : une ombre légère sur les bords intérieurs */
+  .cc.actif .cc-page a { position: relative; }
+  .cc.actif .cc-page:is(.g, .d) a::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .cc.actif .cc-page.g a::after { box-shadow: inset -22px 0 22px -20px rgb(23 23 23 / 0.34); }
+  .cc.actif .cc-page.d a::after { box-shadow: inset 22px 0 22px -20px rgb(23 23 23 / 0.34); }
+  /* Tourner la page : la feuille pivote à peine autour de la reliure */
+  .cc-page.av { animation: cc-av 0.75s cubic-bezier(0.25, 0.7, 0.25, 1) both; transform-origin: left center; }
+  .cc-page.ar { animation: cc-ar 0.75s cubic-bezier(0.25, 0.7, 0.25, 1) both; transform-origin: right center; }
+  .cc-page.g.av { animation-name: cc-fondu; }
+  .cc-page.d.ar { animation-name: cc-fondu; }
+  @keyframes cc-av { from { opacity: 0; transform: rotateY(-14deg); } to { opacity: 1; transform: none; } }
+  @keyframes cc-ar { from { opacity: 0; transform: rotateY(14deg); } to { opacity: 1; transform: none; } }
+  @keyframes cc-fondu { from { opacity: 0; } to { opacity: 1; } }
+
+  .cc.actif .cc-barre { display: flex; align-items: center; justify-content: center; gap: clamp(0.75rem, 3vw, 2rem); margin-top: clamp(0.75rem, 2vw, 1.25rem); flex-wrap: wrap; }
+  .cc-fl { min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--encre); color: var(--encre); font-size: 1.1rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .cc-fl:hover { background: var(--encre); color: var(--ivoire); }
+  .cc-pag { min-width: 9.5ch; text-align: center; }
+  .cc-lecture { min-height: 44px; padding: 0.5rem 0.9rem; background: none; border: 0; border-bottom: 1px solid currentColor; color: var(--texte-2); cursor: pointer; font-size: var(--t-xs); }
+  .cc-lecture:hover { color: var(--texte); }
+  .cc :is(a, button):focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+  :global([data-mouvement="reduit"]) .cc-page { animation: none !important; }
+  @media (max-width: 760px) {
+    .cc { --page-w: min(86vw, calc(70vh * var(--ratio))); }
+    .cc-lecture { flex-basis: 100%; text-align: center; border: 0; text-decoration: underline; }
+  }
+</style>
