@@ -114,7 +114,7 @@ const horizons = [
           {contact.showPhone && <div><dt class="mono texte-2">Téléphone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></dd></div>}
           <div><dt class="mono texte-2">Ville</dt><dd>{contact.ville}</dd></div>
           <div><dt class="mono texte-2">CV</dt><dd>{contact.cv ? <a href={contact.cv} download>Télécharger le CV (PDF)</a> : <T v={contact.cvTodo} />}</dd></div>
-          <div><dt class="mono texte-2">Réseaux</dt><dd><ul class="c-reseaux">{liens.filter((l) => l.href || site.showDrafts).map((l) => <li>{l.href ? <a href={l.href} rel="me noopener">{l.label}</a> : <span>{l.label} <T v={{ todo: l.todo ?? "à renseigner" }} /></span>}</li>)}</ul></dd></div>
+          <div><dt class="mono texte-2">Réseaux</dt><dd><ul class="c-reseaux">{liens.filter((l) => l.href || site.showDrafts).map((l) => <li>{l.href ? (l.externe ? <a href={l.href} target="_blank" rel="me noopener noreferrer">{l.label}<span class="sr-only"> (nouvel onglet)</span></a> : <a href={l.href} rel="me noopener">{l.label}</a>) : <span>{l.label} <T v={{ todo: l.todo ?? "à renseigner" }} /></span>}</li>)}</ul></dd></div>
         </dl>
       </div>
 

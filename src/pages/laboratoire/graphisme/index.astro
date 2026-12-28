@@ -4,7 +4,9 @@ import type { ImageMetadata } from "astro";
 import Base from "../../../layouts/Base.astro";
 import PageHead from "../../../components/PageHead.astro";
 import LaboNav from "../../../components/LaboNav.astro";
-import Galerie from "../../../components/Galerie.astro";
+import CarnetCarrousel from "../../../components/CarnetCarrousel.astro";
+import SuiteNav from "../../../components/SuiteNav.astro";
+import HIEntree from "../../../components/hi/HIEntree.astro";
 import Visionneuse from "../../../components/Visionneuse.astro";
 import Logo from "../../../components/Logo.astro";
 import HCEntree from "../../../components/hc/HCEntree.astro";
@@ -12,7 +14,7 @@ import { selection, carnet } from "../../../data/graphisme";
 const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/labo/**/*.{jpg,png,webp}");
 const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img: (await all[`/src/assets/${p.src}`]()).default })));
 ---
-<Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; la charte de H² ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
+<Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; L'Héritage invisible, une exploration des langages silencieux de l'amour parental ; la charte de H² ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
   <PageHead k="2" label="La chambre noire" titre="Ce que je<br /><em>dessine</em>" inverse>
     <p>Des projets complets, de l'idée au dernier support. En tête : HORS CADRE, l'identité d'un festival de cinéma qui n'existe pas encore.</p>
   </PageHead>
@@ -23,6 +25,11 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
     <HCEntree />
   </section>
 
+  <section class="cadre une une-2" aria-label="Deuxième projet">
+    <p class="mono une-k"><span>Projet 02</span><span>Design éditorial</span></p>
+    <HIEntree />
+  </section>
+
   <section class="cadre autres" aria-labelledby="autres-t">
     <h2 id="autres-t" class="mono autres-t">Autres projets</h2>
 
@@ -31,7 +38,7 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
         <Logo decoratif class="charte-logo" />
       </a>
       <div class="projet-texte">
-        <p class="mono">Projet 02 · 2026 · Identité de ce portfolio</p>
+        <p class="mono">Projet 03 · 2026 · Identité de ce portfolio</p>
         <h3 class="display">La charte H²</h3>
         <p>Deux visages, un vase, un fil : le logo de ce site cache sept signes. Construction, zone de protection, couleurs et interdits.</p>
         <a class="lien-fleche" href="/laboratoire/charte/">Lire la charte</a>
@@ -40,18 +47,18 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
 
     <article id={carnet.id} class="projet projet-carnet" aria-labelledby="carnet-t">
       <div class="projet-texte">
-        <p class="mono">Projet 03 · Illustration et mise en page</p>
+        <p class="mono">Projet 04 · Illustration et mise en page</p>
         <h3 id="carnet-t" class="display">{carnet.titre}</h3>
         <p>{carnet.intro}</p>
       </div>
       <div class="projet-visuel">
-        <Galerie id="carnet" format="page" colonnes={6} items={carnet.pages.map((src, i) => ({ src, alt: i === 0 ? "Carnet de voyage — couverture" : i === carnet.pages.length - 1 ? "Carnet de voyage — dos" : `Carnet de voyage — page ${i}` }))} />
+        <CarnetCarrousel pages={carnet.pages} titre="Carnet de voyage — Nice" />
       </div>
     </article>
 
     <article id={selection.id} class="projet projet-commandes" aria-labelledby="cmd-t">
       <div class="projet-texte">
-        <p class="mono">Projet 04 · Commandes · 2019 — 2022</p>
+        <p class="mono">Projet 05 · Commandes · 2019 — 2022</p>
         <h3 id="cmd-t" class="display">{selection.titre}</h3>
         <p>{selection.intro}</p>
       </div>
@@ -68,13 +75,16 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
     </article>
   </section>
 
+  <SuiteNav precedent={{ href: "/laboratoire/", titre: "Programmes" }} suivant={{ href: "/laboratoire/charte/", titre: "La charte H²" }} indication="Découvrir la suite" />
+
   <Visionneuse />
 </Base>
 
 <style>
   .une { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
   .une-k { display: flex; justify-content: space-between; border-bottom: 1px solid var(--encre); padding-bottom: 0.75rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
-  .autres { padding-block: 0 clamp(4rem, 8vw, 7rem); }
+  .une-2 { padding-top: 0; }
+  .autres { padding-block: 0 clamp(2rem, 4vw, 3rem); }
   .autres-t { border-top: 1px solid var(--encre); padding-top: 0.75rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
   .projet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gouttiere); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--filet); }
   .projet h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; }
@@ -88,8 +98,7 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
   .charte-visuel:hover :global(.charte-logo) { transform: scale(1.03); }
   /* Le carnet : texte à gauche, pages à droite */
   .projet-carnet .projet-texte { grid-column: 1 / span 4; align-self: start; }
-  .projet-carnet .projet-visuel { grid-column: 5 / span 8; }
-  .projet-carnet :global(.galerie) { --cols: 4 !important; }
+  .projet-carnet .projet-visuel { grid-column: 1 / -1; min-width: 0; }
   /* Commandes : quelques pièces, tailles mêlées */
   .projet-commandes .projet-texte { grid-column: 1 / span 4; align-self: start; }
   .commandes { grid-column: 5 / span 8; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); align-items: end; }
@@ -99,7 +108,6 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
   .c-legende { margin-top: 0.5rem; font-size: var(--t-xs); color: var(--texte-2); }
   @media (max-width: 900px) {
     .projet > * { grid-column: 1 / -1 !important; }
-    .projet-carnet :global(.galerie) { --cols: 3 !important; }
     .commandes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

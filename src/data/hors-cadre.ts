@@ -13,6 +13,7 @@
  * Ne jamais déposer ici les sources lourdes (.ai, .psd, .aep).
  */
 
+/** Publication Behance (doublon pratique de meta.behanceUrl). */
 export const behance = "https://www.behance.net/gallery/260469249/HORS-CADRE-Film-Festival-Visual-Identity";
 
 /** Emplacements réservés visibles pour les ressources manquantes (version de travail). Passer à false pour les masquer. */
@@ -20,6 +21,7 @@ export const emplacementsVisibles = true;
 
 export const meta = {
   slug: "hors-cadre",
+  behanceUrl: "https://www.behance.net/gallery/260469249/HORS-CADRE-Film-Festival-Visual-Identity",
   url: "/laboratoire/graphisme/hors-cadre/",
   titre: "HORS CADRE",
   sousTitre: "Identité visuelle d'un festival de cinéma indépendant",

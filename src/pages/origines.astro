@@ -7,6 +7,7 @@ import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import Media from "../components/Media.astro";
 import Liaison from "../components/Liaison.astro";
+import SuiteNav from "../components/SuiteNav.astro";
 import Ref from "../components/Ref.astro";
 import { objets } from "../data/origines";
 import { site } from "../data/site";
@@ -135,6 +136,8 @@ const rubriques = [
   ))}
 
   <Liaison titre="Ce que ces objets sont devenus" />
+
+  <SuiteNav suivant={{ href: "/qui-suis-je/", titre: "Qui suis-je ?" }} />
 </Base>
 
 <style>
