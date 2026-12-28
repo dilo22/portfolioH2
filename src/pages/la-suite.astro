@@ -41,6 +41,7 @@ const horizons = [
   { t: "Innover là où le numérique exclut", d: "Concevoir des dispositifs qui rendent le numérique accessible : médiation, inclusion, culture, services publics." },
   { t: "Relier les métiers", d: "Faire dialoguer développeurs, designers, communicants et publics : parler les deux langues, informatique et communication." },
 ];
+import MagneticButton from "../components/MagneticButton.astro";
 ---
 <Base title="H∞ — La suite" description="Ambitions, master CIMPN, collaborations possibles, CV et contact de Hedil HIBA.">
   <section class="observatoire inverse" aria-labelledby="t-obs">
@@ -137,7 +138,7 @@ const horizons = [
           <label for="f-msg">Message</label>
           <textarea id="f-msg" name="message" rows="6" required></textarea>
         </div>
-        <button class="bouton plein-clair" type="submit">Préparer le message</button>
+        <MagneticButton type="submit" class="bouton plein-clair">Et si on créait ensemble ?<span class="sr-only"> Préparer le message</span> <span aria-hidden="true">→</span></MagneticButton>
       </form>
     </div>
   </section>
@@ -263,7 +264,8 @@ const horizons = [
   }
   .champ select option { color: var(--encre); }
   .champ input:focus, .champ select:focus, .champ textarea:focus { outline: none; border-bottom-color: var(--vermillon-clair); box-shadow: 0 1px 0 var(--vermillon-clair); }
-  .plein-clair { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); justify-self: start; }
-  .plein-clair:hover { background: var(--vermillon); border-color: var(--vermillon); color: var(--encre); }
+  .c-form :global(.mb) { justify-self: start; }
+  .c-form :global(.plein-clair) { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); justify-self: start; }
+  .c-form :global(.plein-clair:hover) { background: var(--vermillon); border-color: var(--vermillon); color: var(--encre); }
   @media (max-width: 900px) { .h-intro, .h-liste, .c-gauche, .c-form { grid-column: 1 / -1; } }
 </style>

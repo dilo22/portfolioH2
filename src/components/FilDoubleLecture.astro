@@ -1,0 +1,138 @@
+---
+/**
+ * Le fil à double lecture — passage des Programmes à la Création graphique.
+ * Deux compositions superposées et immobiles : « Je pense en algorithmes »
+ * (Plex Mono, encre sur crème) et « Je m'exprime en images » (Fraunces italique,
+ * crème sur encre). Un fil vermillon est leur frontière : seul le masque et le
+ * fil bougent. Le cercle au bout du fil se saisit (souris, doigt, clavier).
+ * Animations réduites ou sans JavaScript : les deux textes l'un sous l'autre.
+ */
+---
+<section class="fdl" data-fdl aria-labelledby="fdl-t">
+  <h2 id="fdl-t" class="sr-only">Je pense en algorithmes, je m’exprime en images</h2>
+  <div class="cadre">
+    <div class="fdl-scene" data-fdl-scene>
+      <p class="fdl-c fdl-a" aria-hidden="true"><span>Je pense en</span> <span>algorithmes</span></p>
+      <p class="fdl-c fdl-b" aria-hidden="true" data-fdl-b><span>Je m’exprime</span> <span>en <em>images</em></span></p>
+      <div class="fdl-fil" data-fdl-fil aria-hidden="true">
+        <svg class="fdl-ligne" width="2" height="100%" preserveAspectRatio="none"><line x1="1" x2="1" y1="0" y2="100%" /></svg>
+      </div>
+      <div class="fdl-poignee" data-fdl-poignee role="slider" tabindex="0" aria-label="Fil entre les deux phrases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Je pense en algorithmes">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const reduit = () => document.documentElement.dataset.mouvement === "reduit";
+  document.querySelectorAll<HTMLElement>("[data-fdl]").forEach((root) => {
+    const scene = root.querySelector<HTMLElement>("[data-fdl-scene]")!;
+    const b = root.querySelector<HTMLElement>("[data-fdl-b]")!;
+    const fil = root.querySelector<HTMLElement>("[data-fdl-fil]")!;
+    const poignee = root.querySelector<HTMLElement>("[data-fdl-poignee]")!;
+    // Le fil va du bord droit (premier texte) au bord gauche (second texte), puis revient
+    const A = 1, Z = 0, ALLER = 3400, TENUE = 1600, REPRISE = 5000;
+    const CYCLE = 2 * (ALLER + TENUE);
+    let p = A, cible = A, t0 = 0, horloge = 0, visible = false, raf = 0;
+    let manuel = false, glisse = false, finManuel = 0;
+
+    const poser = (v: number) => {
+      p = Math.min(A, Math.max(Z, v));
+      const x = `${(p * 100).toFixed(3)}%`;
+      b.style.clipPath = `inset(0 0 0 ${x})`;
+      fil.style.left = x;
+      poignee.style.left = x;
+      const lu = Math.round(((A - p) / (A - Z)) * 100);
+      poignee.setAttribute("aria-valuenow", String(lu));
+      poignee.setAttribute("aria-valuetext", lu > 50 ? "Je m’exprime en images" : "Je pense en algorithmes");
+    };
+    // Position automatique à l'instant t du cycle
+    const auto = (t: number) => {
+      const c = t % CYCLE;
+      if (c < ALLER) return A + (Z - A) * ease(c / ALLER);
+      if (c < ALLER + TENUE) return Z;
+      if (c < 2 * ALLER + TENUE) return Z + (A - Z) * ease((c - ALLER - TENUE) / ALLER);
+      return A;
+    };
+    // Reprendre le cycle à l'endroit le plus proche de la position laissée
+    const reprendre = (now: number) => {
+      let best = 0, d = 9;
+      for (let c = 0; c < CYCLE; c += 40) { const e = Math.abs(auto(c) - p); if (e < d) { d = e; best = c; } }
+      horloge = best; t0 = now;
+    };
+    const boucle = (now: number) => {
+      raf = 0;
+      if (!visible || reduit()) return;
+      if (manuel) {
+        poser(p + (cible - p) * 0.2); // inertie légère, sans rebond
+        if (!glisse && now > finManuel && Math.abs(cible - p) < 0.001) { manuel = false; reprendre(now); }
+      } else {
+        poser(auto(horloge + now - t0));
+      }
+      raf = requestAnimationFrame(boucle);
+    };
+    const lancer = () => { if (!raf && visible && !reduit()) { t0 = performance.now(); raf = requestAnimationFrame(boucle); } };
+    const arreter = () => { if (raf) cancelAnimationFrame(raf); raf = 0; horloge += performance.now() - t0; };
+
+    const versCible = (clientX: number) => {
+      const r = scene.getBoundingClientRect();
+      cible = Math.min(A, Math.max(Z, (clientX - r.left) / r.width));
+    };
+    const prendre = () => { manuel = true; finManuel = performance.now() + REPRISE; };
+    poignee.addEventListener("pointerdown", (e) => {
+      glisse = true; prendre(); poignee.setPointerCapture(e.pointerId); versCible(e.clientX); root.classList.add("tenu"); lancer();
+    });
+    poignee.addEventListener("pointermove", (e) => { if (glisse) { versCible(e.clientX); finManuel = performance.now() + REPRISE; } });
+    const lacher = () => { glisse = false; finManuel = performance.now() + REPRISE; root.classList.remove("tenu"); };
+    poignee.addEventListener("pointerup", lacher);
+    poignee.addEventListener("pointercancel", lacher);
+    poignee.addEventListener("keydown", (e) => {
+      const pas = e.shiftKey ? 0.2 : 0.06;
+      const k = { ArrowLeft: -pas, ArrowRight: pas, Home: Z - 1, End: A + 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault();
+      const base = manuel ? cible : p;
+      prendre();
+      cible = Math.min(A, Math.max(Z, base + k));
+      if (!raf) poser(cible); else lancer();
+    });
+
+    const appliquerMode = () => {
+      const statique = reduit();
+      root.classList.toggle("statique", statique);
+      if (statique) { arreter(); b.style.clipPath = ""; } else { poser(p); lancer(); }
+    };
+    root.classList.add("actif");
+    poser(A);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? lancer() : arreter(); }, { threshold: 0.25 }).observe(scene);
+    addEventListener("h2:mouvement", appliquerMode);
+    appliquerMode();
+  });
+</script>
+
+<style>
+  .fdl { padding-block: clamp(3rem, 8vw, 6rem) 1.5rem; overflow-x: clip; }
+  .fdl-scene { container-type: inline-size; position: relative; display: grid; gap: 0; border-block: 1px solid var(--encre); }
+  .fdl-c { margin: 0; display: grid; align-content: center; padding: clamp(1.5rem, 6cqi, 4.5rem) 6cqi; line-height: 0.92; }
+  .fdl-c span { display: block; }
+  .fdl-a { background: var(--ivoire); color: var(--encre); font-family: var(--f-mono); font-weight: 500; letter-spacing: -0.04em; font-size: 12.5cqi; }
+  .fdl-a span:first-child { font-size: 0.42em; letter-spacing: 0; margin-bottom: 0.15em; }
+  .fdl-b { background: var(--encre); color: var(--ivoire); font-family: var(--f-display); font-style: italic; font-weight: 400; letter-spacing: -0.02em; font-size: 13cqi; }
+  .fdl-b span:first-child { font-size: 0.48em; font-style: normal; letter-spacing: 0; margin-bottom: 0.1em; }
+  .fdl-b em { color: var(--vermillon); font-style: italic; }
+  .fdl-fil, .fdl-poignee { display: none; }
+
+  /* Superposés : les deux compositions occupent la même case, le fil est leur frontière */
+  .fdl.actif:not(.statique) .fdl-c { grid-area: 1 / 1; }
+  .fdl.actif:not(.statique) .fdl-b { clip-path: inset(0 0 0 100%); }
+  .fdl.actif:not(.statique) .fdl-fil { display: block; position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; pointer-events: none; }
+  .fdl-ligne { display: block; height: 100%; overflow: visible; }
+  .fdl-ligne line { stroke: var(--vermillon); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .fdl.actif:not(.statique) .fdl-poignee { display: grid; place-items: center; position: absolute; bottom: -22px; width: 44px; height: 44px; margin-left: -22px; cursor: grab; touch-action: none; border-radius: 50%; }
+  .fdl-poignee circle { fill: var(--vermillon); transition: r 0.25s var(--ease); }
+  .fdl-poignee:hover circle, .fdl.tenu .fdl-poignee circle { r: 8; }
+  .fdl.tenu .fdl-poignee { cursor: grabbing; }
+  .fdl-poignee:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+</style>
