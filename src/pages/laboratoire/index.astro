@@ -130,7 +130,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
                 <p class="carte-actions">
                   <a class="bouton plein" href={`/laboratoire/${p.slug}/`}>Carnet<span class="sr-only"> de {p.title}</span></a>
                   {p.githubUrl && <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>}
-                  {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Démo<span class="sr-only"> de {p.title}</span></a>}
+                  {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Visiter<span class="sr-only"> {p.title}</span></a>}
                 </p>
               </li>
             ))}
