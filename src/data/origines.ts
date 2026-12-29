@@ -44,10 +44,10 @@ export const objets: Objet[] = [
     inv: "H⁰-01",
     objet: "Le foulard scout",
     titre: "De membre à guide",
-    periode: "2008 — guide en 2017",
+    periode: "2008 → 2020 — guide en 2017",
     matiere: "Responsabilité, encadrement, autonomie",
     glyph: "foulard",
-    accroche: "J’ai noué mon premier foulard en 2008. Neuf ans plus tard, c’était à moi d’encadrer les plus jeunes.",
+    accroche: "J’ai noué mon premier foulard en 2008. Neuf ans plus tard, c’était à moi d’encadrer les plus jeunes. J’ai arrêté en 2020, mais scout un jour, scout toujours.",
     citation: "J’y ai appris qu’être guide, ce n’est pas seulement donner des ordres : c’est accompagner l’équipe vers le sommet.",
     contexte:
       "J’ai commencé comme membre du groupe avant de devenir guide en 2017.",

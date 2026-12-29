@@ -18,7 +18,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
 ---
 <Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : dix-huit projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
   <PageHead k="2" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
-    <p>Quinze programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
+    <p>Dix-huit programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
   </PageHead>
   <LaboNav />
   <a class="cadre charte-bande" href="/laboratoire/charte/">
@@ -72,7 +72,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
           <select name="de">{atlas.sommets.map((s, i) => <option value={s.id} selected={s.id === "plus-court-chemin-geometrie-algorithmique"}>{s.label}</option>)}</select>
         </label>
         <label><span class="mono">Arrivée</span>
-          <select name="a">{atlas.sommets.map((s) => <option value={s.id} selected={s.id === "mioumarket-site-e-commerce-specialise"}>{s.label}</option>)}</select>
+          <select name="a">{atlas.sommets.map((s) => <option value={s.id} selected={s.id === "miaoumarket-site-e-commerce-specialise"}>{s.label}</option>)}</select>
         </label>
       </div>
       <div class="sortie" aria-live="polite" data-sortie><p class="mono texte-2">Le résultat s'affiche ici.</p></div>

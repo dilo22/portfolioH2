@@ -392,7 +392,7 @@ Le projet intègre également un système de suivi pour les QR codes dynamiques,
     tags: ["QR Code", "Web", "Personnalisation", "Tracking"]
   },
   {
-    title: "MiouMarket – Site e-commerce spécialisé",
+    title: "MiaouMarket – Site e-commerce spécialisé",
     category: "Web",
     shortDescription:
       "E-commerce accessoires chats + blog, catégories, contenu éditorial.",

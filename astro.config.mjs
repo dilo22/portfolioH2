@@ -12,6 +12,7 @@ export default defineConfig({
   image: { responsiveStyles: false },
   // Les anciennes adresses de « Projets » mènent au laboratoire, où les programmes ont été regroupés.
   redirects: {
+    "/laboratoire/mioumarket-site-e-commerce-specialise/": "/laboratoire/miaoumarket-site-e-commerce-specialise/",
     "/projets/": "/laboratoire/#programmes",
     "/projets/projet-on/": "/laboratoire/on/projet-on/",
     "/projets/la-balise/": "/laboratoire/on/la-balise/",

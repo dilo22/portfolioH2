@@ -11,8 +11,6 @@
  */
 export type Piece = string | { src: string; titre: string };
 
-const num = (prefix: string, ext: string, ids: string[]) => ids.map((n) => `${prefix}${n}.${ext}`);
-
 /** Commandes conservées : associatives, scoutes, professionnelles. */
 export const selection: { id: string; titre: string; intro: string; alt: string; pieces: { src: string; titre: string; format: "carre" | "portrait" | "paysage" }[] } = {
   id: "commandes",
@@ -32,15 +30,10 @@ export const selection: { id: string; titre: string; intro: string; alt: string;
 };
 
 /**
- * Non affichées (décembre 2026). Les fichiers restent dans src/assets/labo/.
- * Avant d'en réafficher une, vérifier les coordonnées visibles et les QR codes :
- * celui de poster-10 donne accès au Wi-Fi du restaurant.
+ * Les pièces non affichées sont dans archives/commandes/ (hors de src/, non publiées) :
+ * tout fichier laissé dans src/assets/ peut finir en ligne, même sans être affiché.
+ * Avant d'en réafficher une, vérifier les coordonnées visibles et les QR codes.
  */
-export const archive = {
-  logos: ["labo/logos/logo-01.jpg" /* MiaouMarket : la boutique figure parmi les programmes */, "labo/logos/logo-03.jpg", "labo/logos/logo-04.png"],
-  affiches: num("labo/affiches/poster-", "jpg", ["03", "07", "08", "10", "11", "12"]),
-  cartes: num("labo/cartes/carte", "jpg", Array.from({ length: 22 }, (_, i) => String(i).padStart(2, "0"))),
-};
 
 export const carnet = {
   id: "carnet",

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+archives/
 .astro/
 .DS_Store
 .env
