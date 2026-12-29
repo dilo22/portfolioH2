@@ -8,6 +8,7 @@ import CarnetCarrousel from "../../../components/CarnetCarrousel.astro";
 import SuiteNav from "../../../components/SuiteNav.astro";
 import HIEntree from "../../../components/hi/HIEntree.astro";
 import BBEntree from "../../../components/bb/BBEntree.astro";
+import InvEntree from "../../../components/inv/InvEntree.astro";
 import Visionneuse from "../../../components/Visionneuse.astro";
 import HCEntree from "../../../components/hc/HCEntree.astro";
 import { selection, carnet } from "../../../data/graphisme";
@@ -35,12 +36,17 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
     <BBEntree />
   </section>
 
+  <section class="cadre une une-2" aria-label="Quatrième projet">
+    <p class="mono une-k"><span>Projet 04</span><span>Identité et campagne</span></p>
+    <InvEntree />
+  </section>
+
   <section class="cadre autres" aria-labelledby="autres-t">
     <h2 id="autres-t" class="mono autres-t">Autres projets</h2>
 
     <article id={carnet.id} class="projet projet-carnet" aria-labelledby="carnet-t">
       <div class="projet-texte">
-        <p class="mono">Projet 04 · Illustration et mise en page</p>
+        <p class="mono">Projet 05 · Illustration et mise en page</p>
         <h3 id="carnet-t" class="display">{carnet.titre}</h3>
         <p>{carnet.intro}</p>
       </div>
@@ -51,7 +57,7 @@ const pieces = await Promise.all(selection.pieces.map(async (p) => ({ ...p, img:
 
     <article id={selection.id} class="projet projet-commandes" aria-labelledby="cmd-t">
       <div class="projet-texte">
-        <p class="mono">Projet 05 · Commandes · 2019 — 2022</p>
+        <p class="mono">Projet 06 · Commandes · 2019 — 2022</p>
         <h3 id="cmd-t" class="display">{selection.titre}</h3>
         <p>{selection.intro}</p>
       </div>
