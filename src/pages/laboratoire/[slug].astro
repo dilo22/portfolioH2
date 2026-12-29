@@ -24,7 +24,7 @@ const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.tri
       </div>
       <p class="f-actions">
         <a class="bouton" href="/laboratoire/">← L'atlas</a>
-        <a class="bouton plein" href={p.githubUrl} rel="noopener">GitHub</a>
+        {p.githubUrl && <a class="bouton plein" href={p.githubUrl} rel="noopener">GitHub</a>}
       </p>
     </header>
 
@@ -37,7 +37,7 @@ const paras = (t: string) => t.split(/\n\s*\n|\n(?=\s*[-•])/).map((x) => x.tri
         <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
         <div class="f-liens">
           {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Visiter le site</a>}
-          <a class="bouton plein" href={p.githubUrl} rel="noopener">Ouvrir sur GitHub</a>
+          {p.githubUrl && <a class="bouton plein" href={p.githubUrl} rel="noopener">Ouvrir sur GitHub</a>}
         </div>
       </aside>
     </div>

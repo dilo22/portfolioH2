@@ -15,7 +15,7 @@ export type DevProjet = {
   longDescription: string;
   extendedDescription?: string;
   tech: string[];
-  githubUrl: string;
+  githubUrl?: string;
   demoUrl?: string;
   imagePath: string;
   tags: string[];
@@ -383,6 +383,22 @@ Le projet intègre également un système de suivi pour les QR codes dynamiques,
     githubUrl: "https://github.com/dilo22/MiaouMarket",
     imagePath: "labo/apps/miaoumarket.png",
     tags: ["E-commerce", "Front-end", "Blog", "UI"]
+  },
+  {
+    title: "Repères – Histoire de France",
+    category: "Web",
+    shortDescription:
+      "Site de révision de l’histoire de France : recherche par date, dix époques, quiz corrigé.",
+    longDescription: `Site web pour réviser l’histoire de France à son rythme, de la Gaule antique à la période contemporaine. On y entre par une année, un personnage ou l’une des dix époques, puis on affine par période et par thématique.
+
+Chaque événement ouvre une fiche : le contexte, le déroulement, les conséquences, les personnages et l’essentiel à retenir. Si aucune date ne correspond à la recherche, le site propose les événements les plus proches.
+
+Un quiz par époque complète la lecture : chaque réponse est expliquée, et le bilan final permet de rejouer uniquement ses erreurs.`,
+    extendedDescription:
+      "Le site est écrit en HTML, CSS et JavaScript, sans framework. Les époques, les événements et les questions sont séparés de l’interface, dans des modules de données : le contenu peut donc s’enrichir sans toucher au reste du code. Cette première version compte vingt événements et vingt questions.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    imagePath: "labo/apps/reperes.png",
+    tags: ["Histoire", "Quiz", "Front-end", "UI"]
   }
 ];
 

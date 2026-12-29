@@ -16,7 +16,7 @@ const isoles = atlas.sommets.filter((s) => !atlas.aretes.some((e) => e.a === s.i
 const forme = { Technique: "rond", Web: "carre", "Cybersécurité": "losange" } as const;
 const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id: s.id, label: s.label })) };
 ---
-<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : quinze projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
+<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : seize projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
   <PageHead k="2" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
     <p>Quinze programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
   </PageHead>
@@ -40,7 +40,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
     <h2 id="t-carte" class="sr-only">Carte des projets</h2>
     <div class="planche">
       <svg viewBox={`0 0 ${ATLAS_L} ${ATLAS_H}`} role="group" aria-labelledby="t-svg" data-atlas>
-        <title id="t-svg">Graphe des quinze projets : {atlas.aretes.length} liens fondés sur des technologies communes{isoles.length ? `, ${isoles.length} projet(s) sans voisin` : ""}. La même information est disponible en liste.</title>
+        <title id="t-svg">Graphe des seize projets : {atlas.aretes.length} liens fondés sur des technologies communes{isoles.length ? `, ${isoles.length} projet(s) sans voisin` : ""}. La même information est disponible en liste.</title>
         <g class="aretes">
           {atlas.aretes.map((e) => {
             return <path d={corde(e.a, e.b)} pathLength="1" data-a={e.a} data-b={e.b} style={`stroke-width:${0.4 + e.communs.length * 0.35}`}><title>{etiquette(parSlug.get(e.a)!.title)} — {etiquette(parSlug.get(e.b)!.title)} : {e.communs.join(", ")} (poids {e.poids})</title></path>;
@@ -129,7 +129,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
                 <ul class="tags" aria-label="Technologies et thèmes">{p.tags.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
                 <p class="carte-actions">
                   <a class="bouton plein" href={`/laboratoire/${p.slug}/`}>Carnet<span class="sr-only"> de {p.title}</span></a>
-                  <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>
+                  {p.githubUrl && <a class="bouton" href={p.githubUrl} rel="noopener">GitHub<span class="sr-only"> de {p.title}</span></a>}
                   {p.demoUrl && <a class="bouton" href={p.demoUrl} rel="noopener">Démo<span class="sr-only"> de {p.title}</span></a>}
                 </p>
               </li>
