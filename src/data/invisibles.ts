@@ -15,6 +15,7 @@ export const meta = {
   /** Phrase du visuel 06. */
   accroche: "On reconnaît rarement leurs visages. On dépend quotidiennement de leurs gestes.",
   /** Supports présents dans le projet, d'après les visuels. */
+  behanceUrl: "https://www.behance.net/gallery/260641701/INVISIBLES",
   supports: ["Identité visuelle", "Affiches A2", "Affichage urbain", "Journal", "Proposition d’installation immersive"],
   seoTitre: "Invisibles — Identité et campagne graphique | Hedil HIBA",
   seoDescription:
