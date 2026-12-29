@@ -95,7 +95,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
         {sites.map((x) => (
           <li class="carte carte-site">
             <a class="carte-img" href={`/laboratoire/on/${slugSite(x.id)}/`} tabindex="-1" aria-hidden="true">
-              {x.captures[0] && <Media m={{ src: x.captures[0].src, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />}
+              {x.captures[0] && <Media m={{ src: x.captures[0].src, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" entier />}
             </a>
             <p class="mono carte-cat">Web · {x.statut}</p>
             <h3 class="display carte-titre"><a href={`/laboratoire/on/${slugSite(x.id)}/`}>{x.nom}</a></h3>
@@ -121,7 +121,7 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
             {liste.map((p) => (
               <li class="carte" data-id={p.slug} data-cat={p.category} data-texte={`${p.title} ${p.tech.join(" ")} ${p.tags.join(" ")}`.toLowerCase()}>
                 <a class="carte-img" href={`/laboratoire/${p.slug}/`} tabindex="-1" aria-hidden="true">
-                  <Media m={{ src: p.imagePath, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" />
+                  <Media m={{ src: p.imagePath, alt: "" }} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw" ratio="16/10" entier />
                 </a>
                 <p class="mono carte-cat">{p.category}</p>
                 <h3 class="display carte-titre"><a href={`/laboratoire/${p.slug}/`}>{p.title}</a></h3>
