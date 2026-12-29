@@ -1,0 +1,142 @@
+---
+/**
+ * Les commandes, en bande qui défile seule et sans fin.
+ * Le défilement ne tourne que si la bande est visible ; il s'arrête au survol,
+ * au focus, au toucher, avec le bouton Pause et avec « Réduire les animations ».
+ * Sans JavaScript : une bande à faire défiler. Chaque pièce s'ouvre en grand (Visionneuse).
+ */
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { pieces: { src: string; titre: string; format: "carre" | "portrait" | "paysage" }[]; titre: string }
+const { pieces, titre } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/labo/**/*.{jpg,png,webp}");
+const items = await Promise.all(
+  pieces.map(async (p) => {
+    const charger = all[`/src/assets/${p.src}`];
+    if (!charger) throw new Error(`Pièce introuvable : src/assets/${p.src}`);
+    const img = (await charger()).default;
+    const grand = await getImage({ src: img, width: Math.min(1600, img.width), format: "webp", quality: 85 });
+    return { ...p, img, grand: grand.src };
+  }),
+);
+---
+<div class="df" data-df role="region" aria-label={titre}>
+  <div class="df-fenetre" data-df-fenetre>
+    <ul class="df-piste" data-galerie="commandes" data-df-piste>
+      {items.map((p, i) => (
+        <li class:list={["df-piece", `df-${p.format}`]} style={`--r:${p.img.width / p.img.height}`}>
+          <a href={p.grand} data-i={i} data-alt={p.titre} data-titre={p.titre} aria-label={`${p.titre} — agrandir`}>
+            <Image src={p.img} alt={p.titre} widths={[360, 640, 960].filter((w, k) => k === 0 || w <= p.img.width)} sizes="(min-width: 900px) 34rem, 80vw" format="webp" quality={80} loading="lazy" decoding="async" draggable="false" />
+          </a>
+          <p class="mono-n df-legende">{p.titre}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="df-barre">
+    <button type="button" class="df-fl" data-df-prec><span aria-hidden="true">←</span><span class="sr-only">Pièces précédentes</span></button>
+    <button type="button" class="df-lecture mono" data-df-lecture>Pause</button>
+    <button type="button" class="df-fl" data-df-suiv><span aria-hidden="true">→</span><span class="sr-only">Pièces suivantes</span></button>
+  </div>
+</div>
+
+<script>
+  const VITESSE = 42; // pixels par seconde
+  document.querySelectorAll<HTMLElement>("[data-df]").forEach((root) => {
+    const fen = root.querySelector<HTMLElement>("[data-df-fenetre]")!;
+    const piste = root.querySelector<HTMLElement>("[data-df-piste]")!;
+    const btn = root.querySelector<HTMLButtonElement>("[data-df-lecture]")!;
+    const reduit = () => document.documentElement.dataset.mouvement === "reduit";
+    root.classList.add("actif");
+
+    // Une copie à la suite, pour boucler sans saut ; ignorée des lecteurs d'écran.
+    const copie = piste.cloneNode(true) as HTMLElement;
+    copie.removeAttribute("data-galerie");
+    copie.removeAttribute("data-df-piste");
+    copie.setAttribute("aria-hidden", "true");
+    const originaux = [...piste.querySelectorAll<HTMLAnchorElement>("a")];
+    copie.querySelectorAll<HTMLAnchorElement>("a").forEach((a, i) => {
+      a.tabIndex = -1;
+      a.addEventListener("click", (e) => { e.preventDefault(); originaux[i].click(); });
+    });
+    fen.append(copie);
+
+    let lecture = !reduit();
+    let visible = false, survol = false, focus = false, touche = false, glisse = false;
+    let pos = 0, avant = 0, image = 0, reprise = 0;
+    const tour = () => copie.offsetLeft - piste.offsetLeft;
+    const boucler = () => {
+      const t = tour();
+      if (t <= 0) return;
+      if (fen.scrollLeft >= t) fen.scrollLeft -= t;
+      pos = fen.scrollLeft;
+    };
+    const marche = () => lecture && visible && !survol && !focus && !touche && !glisse && !reduit() && !document.hidden && !document.querySelector("dialog[open]");
+    const pas = (t: number) => {
+      image = 0;
+      if (!marche()) return;
+      const dt = Math.min(64, t - avant);
+      avant = t;
+      pos += (VITESSE * dt) / 1000;
+      const w = tour();
+      if (w > 0 && pos >= w) pos -= w;
+      fen.scrollLeft = pos;
+      image = requestAnimationFrame(pas);
+    };
+    const relancer = () => {
+      btn.textContent = lecture ? "Pause" : "Lecture";
+      if (marche() && !image) { avant = performance.now(); pos = fen.scrollLeft; image = requestAnimationFrame(pas); }
+    };
+    const decaler = (sens: number) => {
+      glisse = true;
+      clearTimeout(reprise);
+      const w = tour();
+      if (sens < 0 && fen.scrollLeft < fen.clientWidth * 0.6) fen.scrollLeft += w;
+      else boucler();
+      fen.scrollBy({ left: sens * fen.clientWidth * 0.6, behavior: reduit() ? "auto" : "smooth" });
+      reprise = window.setTimeout(() => { boucler(); glisse = false; relancer(); }, 900);
+    };
+
+    root.querySelector("[data-df-prec]")!.addEventListener("click", () => decaler(-1));
+    root.querySelector("[data-df-suiv]")!.addEventListener("click", () => decaler(1));
+    btn.addEventListener("click", () => { lecture = !lecture; relancer(); });
+    fen.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { survol = true; } });
+    fen.addEventListener("pointerleave", () => { survol = false; boucler(); relancer(); });
+    fen.addEventListener("touchstart", () => { touche = true; clearTimeout(reprise); }, { passive: true });
+    fen.addEventListener("touchend", () => { reprise = window.setTimeout(() => { touche = false; boucler(); relancer(); }, 2000); });
+    fen.addEventListener("touchcancel", () => { touche = false; relancer(); });
+    // Le focus clavier fige la bande ; un clic de souris, non.
+    fen.addEventListener("focusin", (e) => { focus = (e.target as HTMLElement).matches(":focus-visible"); });
+    fen.addEventListener("focusout", () => { focus = false; relancer(); });
+    document.querySelector("dialog")?.addEventListener("close", () => setTimeout(relancer, 50));
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; relancer(); }, { threshold: 0.2 }).observe(fen);
+    document.addEventListener("visibilitychange", relancer);
+    addEventListener("h2:mouvement", () => { if (reduit()) lecture = false; relancer(); });
+    relancer();
+  });
+</script>
+
+<style>
+  .df { --h: clamp(15rem, 30vw, 25rem); }
+  .df-fenetre { display: flex; gap: var(--gouttiere); overflow-x: auto; scrollbar-width: none; padding-block: 3px; }
+  .df-fenetre::-webkit-scrollbar { display: none; }
+  .df-piste { list-style: none; display: flex; flex: none; gap: var(--gouttiere); margin: 0; padding: 0; }
+  .df-piece { flex: none; width: calc(var(--h) * var(--r)); display: grid; grid-template-rows: calc(var(--h) + 2px) auto; }
+  /* Les cartes de visite et les logos sont plus petits que les affiches, posés sur la même ligne */
+  .df-paysage { width: calc(var(--h) * 0.62 * var(--r)); }
+  .df-carre { width: calc(var(--h) * 0.72); }
+  .df-piece a { align-self: end; display: block; background: #fff; border: 1px solid var(--filet); cursor: zoom-in; }
+  .df-piece :global(img) { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+  .df-carre a { padding: 0.75rem; }
+  .df-carre :global(img) { aspect-ratio: 1; object-fit: contain; }
+  .df-legende { margin-top: 0.5rem; font-size: var(--t-xs); color: var(--texte-2); }
+  .df-piece a:focus-visible { outline: 3px solid var(--encre); outline-offset: -1px; }
+  .df-barre { display: none; }
+  .df.actif .df-barre { display: flex; align-items: center; justify-content: center; gap: clamp(0.75rem, 3vw, 2rem); margin-top: 1rem; }
+  .df-fl { min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--encre); color: var(--encre); font-size: 1.1rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .df-fl:hover { background: var(--encre); color: var(--ivoire); }
+  .df-lecture { min-width: 6rem; min-height: 44px; background: none; border: 0; border-bottom: 1px solid currentColor; color: var(--texte-2); cursor: pointer; font-size: var(--t-xs); }
+  .df-lecture:hover { color: var(--texte); }
+  .df-barre button:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+  :global([data-mouvement="reduit"]) .df-lecture { display: none; }
+</style>
