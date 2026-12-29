@@ -18,6 +18,8 @@ export type DevProjet = {
   githubUrl?: string;
   demoUrl?: string;
   imagePath: string;
+  /** Vignette : remplit le cadre (bords coupés) au lieu de montrer toute la capture. */
+  recadrer?: boolean;
   tags: string[];
 };
 
@@ -151,6 +153,7 @@ Ce travail met en avant plusieurs compétences techniques : programmation orient
   tech: ["C++", "SFML", "LibPhysics", "CMake"],
   githubUrl: "https://github.com/dilo22/bateau",
   imagePath: "labo/apps/bateau.png",
+  recadrer: true,
   tags: ["C++", "Simulation", "Physique", "SFML"]
 },
   {
