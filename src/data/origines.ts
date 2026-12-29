@@ -48,6 +48,7 @@ export const objets: Objet[] = [
     matiere: "Responsabilité, encadrement, autonomie",
     glyph: "foulard",
     accroche: "J’ai noué mon premier foulard en 2008. Neuf ans plus tard, c’était à moi d’encadrer les plus jeunes.",
+    citation: "J’y ai appris qu’être guide, ce n’est pas seulement donner des ordres : c’est accompagner l’équipe vers le sommet.",
     contexte:
       "J’ai commencé comme membre du groupe avant de devenir guide en 2017.",
     role: "Guide : responsable d'activités et d'une partie de l'organisation du groupe.",

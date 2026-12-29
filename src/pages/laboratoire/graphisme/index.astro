@@ -13,7 +13,8 @@ import HCEntree from "../../../components/hc/HCEntree.astro";
 import { selection, carnet } from "../../../data/graphisme";
 ---
 <Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; L'Héritage invisible, une exploration des langages silencieux de l'amour parental ; Bruit blanc, quand les notifications couvrent la conversation ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
-  <PageHead k="2" label="La chambre noire" titre="Ce que je<br /><em>dessine</em>" inverse>
+  <PageHead k="2" label="La chambre noire" titre="Ce que je dessine<br />défend <em>l’humain</em>" inverse>
+    <p>Créer, c’est aussi prendre parti. Chaque artiste a une cause à défendre : la mienne, c’est l’humain.</p>
     <p>Des projets complets, de l'idée au dernier support. En tête : HORS CADRE, l'identité d'un festival de cinéma qui n'existe pas encore.</p>
   </PageHead>
   <LaboNav />
@@ -54,7 +55,7 @@ import { selection, carnet } from "../../../data/graphisme";
 
     <article id={selection.id} class="projet projet-commandes" aria-labelledby="cmd-t">
       <div class="projet-texte">
-        <p class="mono">Projet 06 · Commandes · depuis 2019</p>
+        <p class="mono">Projet 06 · Commandes · depuis 2016</p>
         <h3 id="cmd-t" class="display">{selection.titre}</h3>
         <p>{selection.intro}</p>
       </div>
