@@ -1,5 +1,5 @@
 /**
- * L'atlas du laboratoire : les 16 projets de développement reliés par leurs
+ * L'atlas du laboratoire : les 18 projets de développement reliés par leurs
  * vrais points communs (technologies et étiquettes). Voir graphe.ts.
  */
 import { devProjets } from "../data/dev";

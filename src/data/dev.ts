@@ -324,6 +324,24 @@ Réalisé en Python, ce projet met en avant mes compétences en gestion de bases
     tags: ["Python", "Data", "Filtrage", "BDD"]
   },
 
+  {
+    title: "NOVATECH RH – Gestion des ressources humaines",
+    category: "Technique",
+    shortDescription:
+      "Logiciel RH de bureau avec assistant IA local : salariés, organisation, formations.",
+    longDescription: `Application de bureau pour consulter les données RH d’une entreprise : tableau de bord, salariés, organisation et formations.
+
+L’assistant répond aux questions posées en français, par exemple « Combien de salariés travaillent en Finance ? ». Les réponses sur le personnel viennent de requêtes écrites à l’avance sur la base de données, pas du modèle. Les questions générales passent par un modèle de langage installé sur l’ordinateur : rien n’est envoyé à un service extérieur.
+
+Les données visibles sur la capture sont fictives.`,
+    extendedDescription:
+      "L’interface est écrite en Python avec PySide6 et dialogue avec une API FastAPI reliée à une base PostgreSQL. Des scripts d’import avec pandas chargent les données (contrats, compétences, absences, rémunérations) et consignent les anomalies rencontrées. Le modèle de langage tourne en local avec Ollama. Des tests automatisés couvrent notamment les réponses de l’assistant.",
+    tech: ["Python", "PySide6", "FastAPI", "PostgreSQL", "Ollama"],
+    githubUrl: "https://github.com/dilo22/NOVATECH-RH",
+    imagePath: "labo/apps/novatech.png",
+    tags: ["RH", "IA locale", "PostgreSQL", "Data"]
+  },
+
   // Web
   {
   title: "DILO FUN",
@@ -399,6 +417,21 @@ Un quiz par époque complète la lecture : chaque réponse est expliquée, et le
     tech: ["HTML", "CSS", "JavaScript"],
     imagePath: "labo/apps/reperes.png",
     tags: ["Histoire", "Quiz", "Front-end", "UI"]
+  },
+  {
+    title: "Tunisie Éternelle – Découvrir la Tunisie",
+    category: "Web",
+    shortDescription:
+      "Site de découverte de la Tunisie : histoire, villes, culture, tourisme et nature.",
+    longDescription: `Site en six pages pour découvrir la Tunisie, de Carthage à aujourd’hui : son histoire, ses villes, sa culture, ses paysages et les informations utiles pour préparer un voyage.
+
+Une carte interactive situe les villes du pays : un clic ouvre une fiche avec la région, la population et les lieux à voir. La page des villes se filtre par zone, et l’accueil permet d’écouter l’hymne national.`,
+    extendedDescription:
+      "Le site est écrit en HTML, CSS et JavaScript, sans framework. La carte utilise la bibliothèque Leaflet et les fonds OpenStreetMap.",
+    tech: ["HTML", "CSS", "JavaScript", "Leaflet"],
+    githubUrl: "https://github.com/dilo22/tunisie",
+    imagePath: "labo/apps/tunisie.png",
+    tags: ["Histoire", "Culture", "Carte interactive", "Front-end"]
   }
 ];
 
