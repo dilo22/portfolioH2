@@ -39,7 +39,7 @@ export const liens: Lien[] = [
   { label: "GitHub", href: "https://github.com/dilo22" },
   { label: "Behance", href: "https://www.behance.net/dilohedil1", externe: true },
   { label: "Portfolio précédent", href: "https://dilo.homes" },
-  { label: "LinkedIn", href: null, todo: "URL du profil LinkedIn à renseigner" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hedil-hiba-797a623b5/" },
 ];
 
 /** Navigation par puissances — libellés explicites obligatoires. */
