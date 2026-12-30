@@ -46,7 +46,7 @@ export const liens: Lien[] = [
 export const puissances = [
   { exp: "⁰", key: "0", href: "/origines/", label: "Les origines", court: "Origines", resume: "Le cabinet de curiosités : six objets, six expériences qui m'ont construit." },
   { exp: "¹", key: "1", href: "/qui-suis-je/", label: "Qui suis-je ?", court: "Qui suis-je", resume: "Personnalité, parcours, manière de penser — et ce que je travaille encore." },
-  { exp: "²", key: "2", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Dix-huit programmes de développement, trois sites en ligne, la création graphique et la charte de H²." },
+  { exp: "²", key: "2", href: "/laboratoire/", label: "Le laboratoire", court: "Laboratoire", resume: "Dix-huit programmes de développement, cinq sites en ligne, la création graphique et la charte de H²." },
   { exp: "∞", key: "inf", href: "/la-suite/", label: "La suite", court: "La suite", resume: "L'observatoire : le master CIMPN, les ambitions, et le contact." },
 ] as const;
 

@@ -7,9 +7,10 @@ import { site, contact, liens } from "../data/site";
 import { evenements, forces, chantiers } from "../data/profil";
 import { sites } from "../data/sites";
 import { devProjets } from "../data/dev";
-const code = devProjets.filter((x) => /dilopass|raytracing|compilateur|facturation|plus-court-chemin/.test(x.slug));
+const demos = devProjets.filter((x) => x.demoUrl);
+const code = devProjets.filter((x) => !x.demoUrl && /dilopass|raytracing|compilateur|facturation|plus-court-chemin/.test(x.slug));
 const reperes = [
-  ["2008", "scout"], ["2017", "guide"], ["18 ans", "premier métier"], ["6 ans", "de licence d'informatique"], [String(devProjets.length), "programmes publiés"], [String(sites.length), "sites en ligne"],
+  ["2008", "scout"], ["2017", "guide"], ["18 ans", "premier métier"], ["6 ans", "de licence d'informatique"], [String(devProjets.length), "programmes publiés"], [String(sites.length + demos.length), "sites en ligne"],
 ];
 const formation = [
   ["2020", "Bac informatique"],
@@ -80,10 +81,21 @@ const experiences = [
       <section class="bloc" aria-labelledby="e5">
         <h2 id="e5" class="mono">Réalisations</h2>
         <ul class="tirets">
+          <li><a href="/laboratoire/on/projet-on/">Projet ON</a> — chef de projet · RéaCo 2026</li>
           {sites.map((x) => <li><a href={x.url}>{x.nom}</a> <span class="texte-2">— {x.urlAffichee}</span></li>)}
+          {demos.map((x) => <li><a href={x.demoUrl}>{x.title}</a> <span class="texte-2">— {new URL(x.demoUrl!).hostname}</span></li>)}
           {code.map((x) => <li><a href={`/laboratoire/${x.slug}/`}>{x.title.split(" – ")[0]}</a></li>)}
+          <li><a href="/laboratoire/graphisme/hors-cadre/">HORS CADRE</a> · <a href="/laboratoire/graphisme/l-heritage-invisible/">L’Héritage invisible</a></li>
+          <li><a href="/laboratoire/graphisme/bruit-blanc/">Bruit blanc</a> · <a href="/laboratoire/graphisme/invisibles/">Invisibles</a></li>
+          <li><a href="/laboratoire/graphisme/#carnet">Carnet de Nice</a> · <a href="/laboratoire/graphisme/#commandes">Affiches</a></li>
           <li><a href="/laboratoire/charte/">La charte du logo H²</a> <span class="texte-2">— identité, conçue et dessinée par moi</span></li>
         </ul>
+        <details>
+          <summary>Les {devProjets.length - code.length - demos.length} autres programmes</summary>
+          <ul class="tirets">
+            {devProjets.filter((x) => !x.demoUrl && !code.includes(x)).map((x) => <li><a href={`/laboratoire/${x.slug}/`}>{x.title.split(" – ")[0]}</a></li>)}
+          </ul>
+        </details>
       </section>
 
       <section class="bloc" aria-labelledby="e6">
@@ -124,6 +136,7 @@ const experiences = [
   .reperes .display { font-size: var(--t-xl); line-height: 1; }
   .reperes .mono { color: var(--texte-2); text-transform: none; }
   .ess-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gouttiere); }
+  .bloc summary { cursor: pointer; margin-top: .75rem; color: var(--accent-texte); }
   .bloc { border-top: 1px solid var(--encre); padding-top: 1rem; font-size: var(--t-s); }
   .bloc > .mono, .bloc h2.mono { margin-bottom: 1rem; color: var(--accent-texte); }
   .lignes > div { display: grid; grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--filet); }

@@ -15,7 +15,6 @@ import { selection, carnet } from "../../../data/graphisme";
 <Base title="Le laboratoire : création graphique" description="HORS CADRE, identité visuelle d'un festival de cinéma fictif ; L'Héritage invisible, une exploration des langages silencieux de l'amour parental ; Bruit blanc, quand les notifications couvrent la conversation ; un carnet de voyage illustré ; des pièces pour des associations. Par Hedil HIBA.">
   <PageHead k="2" label="La chambre noire" titre="Ce que je dessine<br />défend <em>l’humain</em>" inverse>
     <p>Créer, c’est aussi prendre parti. Chaque artiste a une cause à défendre : la mienne, c’est l’humain.</p>
-    <p>Des projets complets, de l'idée au dernier support. En tête : HORS CADRE, l'identité d'un festival de cinéma qui n'existe pas encore.</p>
   </PageHead>
   <LaboNav />
 
@@ -76,6 +75,7 @@ import { selection, carnet } from "../../../data/graphisme";
   .une-2 { padding-top: 0; }
   .autres { padding-block: 0 clamp(2rem, 4vw, 3rem); }
   .autres-t { border-top: 1px solid var(--encre); padding-top: 0.75rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .projet:last-child { border-bottom: 0; }
   .projet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gouttiere); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--filet); }
   .projet h3 { font-size: var(--t-xl); margin: 0.5rem 0 1rem; }
   .projet-texte .mono { color: var(--accent-texte); }

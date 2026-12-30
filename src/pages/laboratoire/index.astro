@@ -7,7 +7,7 @@ import Ref from "../../components/Ref.astro";
 import SuiteNav from "../../components/SuiteNav.astro";
 import FilDoubleLecture from "../../components/FilDoubleLecture.astro";
 import { devProjets, devCategories } from "../../data/dev";
-import { sites, contexteSites } from "../../data/sites";
+import { sites } from "../../data/sites";
 const slugSite = (id: string) => (id === "projet-on" ? "site-projet-on" : id);
 import { atlas, positions, etiquette, corde, ATLAS_L, ATLAS_H } from "../../lib/atlas";
 
@@ -16,16 +16,12 @@ const isoles = atlas.sommets.filter((s) => !atlas.aretes.some((e) => e.a === s.i
 const forme = { Technique: "rond", Web: "carre", "Cybersécurité": "losange" } as const;
 const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id: s.id, label: s.label })) };
 ---
-<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : dix-huit projets de développement cartographiés comme un graphe, trois sites en ligne, la création graphique et la charte de H².">
+<Base title="H² — Le laboratoire : l'atlas algorithmique" description="Le laboratoire de Hedil HIBA : dix-huit projets de développement cartographiés comme un graphe, cinq sites en ligne, la création graphique et la charte de H².">
   <PageHead k="2" label="Le laboratoire" titre="Un atlas<br /><em>de ce que je fabrique</em>" inverse>
-    <p>Dix-huit programmes. Trois sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
+    <p>Dix-huit programmes. Cinq sites en ligne. Chaque trait de la carte relie deux projets qui partagent une technologie. Aucun lien inventé.</p>
   </PageHead>
   <LaboNav />
-  <a class="cadre charte-bande" href="/laboratoire/charte/">
-    <span class="mono">Avant de commencer</span>
-    <span class="display">Le logo de ce site cache sept signes. Deux visages, un vase, un fil…</span>
-    <span class="lien-fleche">La charte H²</span>
-  </a>
+
 
   <div class="cadre outils-atlas">
     <label class="champ"><span class="mono">Rechercher</span><input type="search" data-recherche placeholder="Python, jeu, PHP…" /></label>
@@ -88,8 +84,11 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
     <h2 class="cadre liste-titre display">Tous les projets</h2>
     <section class="cat cadre" id="programmes" aria-labelledby="cat-on">
       <div class="cat-tete">
-        <h3 id="cat-on" class="display">Sites en ligne <span class="mono">{sites.length}</span></h3>
-        <p class="texte-2">{contexteSites} <a href="/laboratoire/on/projet-on/">Le dossier du projet</a>.</p>
+        <div class="reaco">
+          <h3 id="cat-on" class="display">Projet RéaCo <em>· L3 Info-Com</em> <span class="mono">2026 (en cours)</span></h3>
+          <p>Je suis chef de projet d’ON. À Toulon, nous donnons une seconde vie aux téléphones et accompagnons celles et ceux qui les reçoivent.</p>
+        </div>
+        <a class="bouton plein" href="/laboratoire/on/projet-on/">Voir le dossier du projet ON <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="cartes">
         {sites.map((x) => (
@@ -226,10 +225,6 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
   .compte { margin: 0 0 0 auto; text-transform: none; }
   :global(html:not(.js)) .outils-atlas { display: none; }
 
-  .charte-bande { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--filet); text-decoration: none; color: inherit; }
-  .charte-bande .mono { color: var(--accent-texte); }
-  .charte-bande .display { font-size: var(--t-l); font-style: italic; flex: 1 1 24rem; }
-  .charte-bande:hover .display { text-decoration: underline; text-decoration-thickness: 1px; }
   .carte-atlas { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 1fr); gap: var(--gouttiere); padding-block: 2rem 3rem; align-items: start; }
   .planche { border: 1px solid var(--encre); background: var(--papier); background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px); background-size: 20px 20px; padding: 0.5rem; }
   .planche svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -267,6 +262,9 @@ const donnees = { aretes: atlas.aretes, sommets: atlas.sommets.map((s) => ({ id:
 
   .cat { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--filet); }
   .cat-tete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid var(--encre); padding-bottom: 1rem; }
+  .reaco { flex: 1 1 36rem; min-width: 0; }
+  .reaco h3 .mono { display: block; margin: .75rem 0; }
+  .cat-tete .reaco p { max-width: 65ch; }
   .cat-tete h3 { font-size: var(--t-xl); }
   .cat-tete h3 .mono { color: var(--accent-texte); vertical-align: 0.6em; }
   .cat-tete p { margin: 0; max-width: 46ch; }

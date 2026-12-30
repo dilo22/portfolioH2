@@ -5,7 +5,7 @@
  *   1. les études de cas (src/data/etudes.ts) — HORS CADRE en tête ;
  *   2. la charte de ce site ;
  *   3. le carnet de voyage ;
- *   4. une sélection de commandes (affiches et logos), en bande défilante.
+ *   4. une sélection de commandes (affiches), en bande défilante.
  *
  * Pour nommer une pièce, remplacez la chaîne par { src, titre }.
  */
@@ -15,17 +15,13 @@ export type Piece = string | { src: string; titre: string };
 export const selection: { id: string; titre: string; intro: string; alt: string; pieces: { src: string; titre: string; format: "carre" | "portrait" | "paysage" }[] } = {
   id: "commandes",
   titre: "Pour des associations, des commerces et des lieux",
-  intro: "Affiches et logos conçus pour le scoutisme, une compétition de lecture, des commerces et mon lieu de travail. Je les garde pour ce qu'ils racontent du parcours.",
+  intro: "Du championnat de lecture à la cybersécurité, je commence chaque affiche par une question. Que doit-on lire en premier ?",
   alt: "Création graphique",
   pieces: [
     { src: "labo/affiches/poster-02.jpg", titre: "Affiche de sensibilisation à la cybersécurité, Auto-Techno", format: "portrait" },
     { src: "labo/affiches/poster-01.jpg", titre: "Affiche de la formation Photoshop en ligne, 2020", format: "portrait" },
-    { src: "labo/logos/logo-05.jpg", titre: "Logo du salon Le Parisien Coiff", format: "carre" },
     { src: "labo/affiches/poster-06.jpg", titre: "Affiche d'un championnat de lecture", format: "portrait" },
-    { src: "labo/logos/logo-02.jpg", titre: "Logo du musicien Monty", format: "carre" },
-    { src: "labo/logos/logo-06.jpg", titre: "Logo du cabinet Benhmiti Finance", format: "carre" },
     { src: "labo/affiches/poster-04.jpg", titre: "Tarifs de la consigne à bagages, Safe Bag", format: "portrait" },
-    { src: "labo/logos/logo-07.jpg", titre: "Logo du campement d'été scout, 2019", format: "carre" },
   ],
 };
 

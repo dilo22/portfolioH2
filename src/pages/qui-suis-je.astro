@@ -5,9 +5,7 @@ import PortraitMultiple from "../components/PortraitMultiple.astro";
 import T from "../components/T.astro";
 import Draft from "../components/Draft.astro";
 import Ref from "../components/Ref.astro";
-import Balance from "../components/Balance.astro";
 import SuiteNav from "../components/SuiteNav.astro";
-import { ref } from "../data/references";
 import { echelle, traits, methode, innovation, forces, chantiers } from "../data/profil";
 ---
 <Base title="H¹ — Qui suis-je ?" description="Personnalité, parcours, valeurs, manière de penser et axes de progression de Hedil HIBA, étudiant en Information-Communication à Ingémédia.">
@@ -112,31 +110,11 @@ import { echelle, traits, methode, innovation, forces, chantiers } from "../data
       <ol class="chantiers-liste">
         {chantiers.map((c, i) => (
           <li id={c.reference ? "choisir-mes-combats" : undefined}>
-            <details open={!!c.reference}>
-              <summary>
-                <span class="mono ch-num">{String(i + 1).padStart(2, "0")}</span>
-                <span class="display">{c.titre}</span>
-                <span class="ch-court">{c.court}</span>
-              </summary>
-              <div class="ch-texte">
-                <h3 class="mono">Mon constat</h3>
-                <p>{c.constat}</p>
-                {c.reference && (
-                  <>
-                    <p>{c.decouverte}<Ref id={c.reference} />. {c.recul}</p>
-                    <figure class="principe">
-                      <Balance />
-                      <figcaption>{ref(c.reference).explication}</figcaption>
-                    </figure>
-                  </>
-                )}
-                <h3 class="mono">Ce que j'essaie de changer</h3>
-                <p>{c.methode}</p>
-                {c.questions && <ul class="questions">{c.questions.map((q) => <li>{q}</li>)}</ul>}
-                {c.bilan && <p>{c.bilan}</p>}
-                {c.note && <p class="annotation">{c.note} <span>— Hedil</span></p>}
-              </div>
-            </details>
+            <span class="mono">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="display">{c.titre}</h3>
+              <p>{c.court}{c.reference && <Ref id={c.reference} />}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -191,8 +169,9 @@ import { echelle, traits, methode, innovation, forces, chantiers } from "../data
   .methode { border-block: 1px solid var(--encre); background: var(--papier); }
   .verbes { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); margin-top: 2rem; }
   .verbes li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 1rem; }
-  .verbe { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem); line-height: 1; }
-  .verbe { overflow-wrap: anywhere; }
+  .verbes li { container-type: inline-size; }
+  .verbe { font-size: min(15cqi, 3.4rem); line-height: 1.08; overflow-wrap: normal; }
+  @media (max-width: 1050px) { .verbes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .verbe-op { color: var(--vermillon-texte); font-size: 2rem; font-weight: 400; }
   .verbe-texte { grid-column: 1 / -1; font-size: var(--t-s); color: var(--texte-2); max-width: 30ch; }
   .verbes li:last-child .verbe { font-style: italic; color: var(--accent-texte); }
@@ -210,23 +189,10 @@ import { echelle, traits, methode, innovation, forces, chantiers } from "../data
   .chantiers-g { row-gap: 2rem; align-items: start; }
   .chantiers-t { grid-column: 1 / span 5; font-size: var(--t-xxl); position: sticky; top: calc(var(--header-h) + 2rem); }
   .chantiers-liste { grid-column: 6 / span 7; list-style: none; }
-  .chantiers-liste summary {
-    cursor: pointer; display: grid; grid-template-columns: 2rem 1fr 1.25rem;
-    column-gap: 0.5rem; border-top: 1px solid var(--filet); padding: 1.2rem 0;
-  }
-  .chantiers-liste summary::-webkit-details-marker { display: none; }
-  .chantiers-liste summary::after { content: "+"; color: var(--accent-texte); grid-area: 1 / 3; }
-  .chantiers-liste details[open] summary::after { content: "−"; }
+  .chantiers-liste li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding: 1.5rem 0; border-top: 1px solid var(--filet); align-items: baseline; }
   .chantiers-liste .mono { color: var(--accent-texte); }
-  .chantiers-liste .display { font-size: var(--t-l); line-height: 1.15; }
-  .ch-court { grid-column: 2; color: var(--texte-2); margin-top: 0.35rem; }
-  .ch-texte { padding: 0 0 1.5rem 2.5rem; }
-  .ch-texte h3 { margin: 0.75rem 0; }
-  .principe { margin-block: 1.5rem; padding-block: 1.25rem; border-block: 1px solid var(--filet); }
-  .principe figcaption { color: #cfcbc0; font-size: var(--t-s); }
-  .questions { margin: 0 0 1.25rem 1.25rem; }
-  .questions li::marker { color: var(--vermillon-clair); }
-  @media (max-width: 560px) { .ch-texte { padding-left: 0; } }
+  .chantiers-liste h3 { font-size: var(--t-l); }
+  .chantiers-liste p { margin: .5rem 0 0; max-width: 46ch; }
 
   @media (max-width: 900px) {
     .ouv-citation, .traits-titre, .traits-liste, .vision-col:first-child, .vision-col:last-child, .chantiers-t, .chantiers-liste { grid-column: 1 / -1; }

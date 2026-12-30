@@ -36,12 +36,12 @@ export const echelle = Array.from({ length: 2026 - 2000 + 1 }, (_, i) => {
 export const traits = [
   {
     titre: "L'humour",
-    texte: "Je suis assez allergique au protocole. J'arrive à glisser une touche d'humour à peu près partout, même dans un dossier de compétences qui va être noté. J'aime détendre l'atmosphère, créer une complicité et rappeler qu'on peut faire les choses sérieusement sans forcément se prendre au sérieux. Toujours avec bienveillance.",
+    texte: "Je suis assez allergique au protocole. J'arrive à glisser une touche d'humour à peu près partout. J'aime détendre l'atmosphère, créer une complicité et rappeler qu'on peut faire les choses sérieusement sans forcément se prendre au sérieux. Toujours avec bienveillance.",
     note: "C'est tout simplement ma raison d'être",
   },
   { titre: "L'engagement", texte: "J’ai commencé par aller chercher un repas. Aujourd’hui, je coordonne les groupes étudiants de La Garde et de Toulon.", note: "« Être présent, c'est bien. S'investir vraiment, c'est ce qui compte pour moi. »" },
-  { titre: "L'entraide", texte: "Même au travail, je préfère refuser les pourboires. Rendre service me fait déjà plaisir.", note: "Aider, c'est devenu un réflexe." },
-  { titre: "Le sens du détail", texte: "Pour ce portfolio, j’ai dessiné le logo et choisi d’en faire le paysage de la page d’accueil. Le sentier suit son tracé.", note: "Ce site : identité, mise en page et code, de A à Z." },
+  { titre: "L'entraide", texte: "J’ai appris à donner sans rien attendre en retour.", note: "Aider, c’est devenu un réflexe." },
+  { titre: "Le sens du détail", texte: "Pour ce portfolio, j’ai dessiné le logo et choisi d’en faire le paysage de la page d’accueil. Le sentier suit son tracé.", note: "Ce sont les détails qui font la différence." },
 ];
 
 export const methode = [
@@ -65,34 +65,17 @@ export const forces = [
 
 export const chantiers = [
   {
-    titre: "La patience dans le travail en équipe",
-    court: "Écouter avant de réagir",
-    constat: "J'aime m'investir et produire un travail de qualité, mais mon exigence peut me rendre impatient lorsque le groupe n'avance pas comme je l'espérais.",
-    methode: "Quand je sens l’impatience monter, j’essaie de laisser chacun aller au bout de sa proposition avant de répondre.",
+    titre: "Écouter",
+    court: "Laisser les autres finir leur idée avant de défendre la mienne.",
   },
   {
     titre: "Déléguer",
-    court: "Répartir, puis faire confiance",
-    constat: "En direction de projet, vouloir garantir soi-même chaque résultat devient une limite : cela retire de la place aux autres.",
-    methode: "Définir avec l'équipe une répartition claire des tâches et des échéances communes, puis faire confiance au cadre fixé ensemble.",
-  },
-  {
-    titre: "Accueillir d'autres façons de travailler",
-    court: "Demander des retours en cours de projet",
-    constat: "Je souhaite apprendre à mieux accueillir les méthodes différentes de la mienne et à exprimer mes désaccords sans créer de tensions.",
-    methode: "Demander des retours sur ma manière de collaborer, régulièrement, et pas seulement en fin de projet.",
+    court: "Décider ensemble qui fait quoi, puis faire confiance.",
   },
   {
     titre: "Choisir mes combats",
-    court: "Apprendre à ne pas répondre à tout ce qui mérite une réponse",
-    constat: "J'ai parfois du mal à laisser passer une information que je sais fausse. Je cherche, je vérifie, je rassemble des arguments et je finis par consacrer une énergie considérable à une affirmation qui n'a pris que quelques secondes à formuler.",
+    court: "Avant de corriger une erreur, je me demande si ça fera avancer la discussion.",
     reference: "brandolini",
-    decouverte: "Puis j'ai découvert la loi de Brandolini",
-    recul: "Et je me suis un peu reconnu dans le problème.",
-    methode: "Avant de me lancer dans une démonstration, j'essaie désormais de me poser trois questions.",
-    questions: ["Est-ce important ?", "Est-ce le bon moment ?", "Est-ce que cela fera réellement avancer la discussion ?"],
-    bilan: "J'apprends à mieux choisir où investir mon énergie, tout en conservant mon esprit critique.",
-    note: "Toutes les erreurs ne nécessitent pas une soutenance de vingt minutes",
   },
 ];
 
