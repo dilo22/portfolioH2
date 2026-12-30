@@ -1,10 +1,12 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
-// Les anciennes URL de /projets/ sont des redirections HTML produites par Astro.
-const routes = readdirSync(new URL("../dist/", import.meta.url), { recursive: true })
-  .filter((file) => file.endsWith(".html"))
-  .map((file) => "/" + file.replaceAll("\\", "/").replace(/index\.html$/, ""));
+// Les redirections déclarées dans astro.config sont des pages HTML de rafraîchissement
+// produites par Astro : on les reconnaît à leur balise meta, quelle que soit leur URL.
+const dist = new URL("../dist/", import.meta.url);
+const fichiers = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith(".html"));
+const url = (file) => "/" + file.replaceAll("\\", "/").replace(/index\.html$/, "");
+const estRedirection = (file) => /http-equiv="refresh"/i.test(readFileSync(new URL(file.replaceAll("\\", "/"), dist), "utf8"));
 
-export const pages = routes.filter((url) => !url.startsWith("/projets/"));
-export const redirects = routes.filter((url) => url.startsWith("/projets/"));
+export const pages = fichiers.filter((f) => !estRedirection(f)).map(url);
+export const redirects = fichiers.filter(estRedirection).map(url);
 if (!pages.includes("/")) throw new Error("Lancez npm run build avant la recette.");

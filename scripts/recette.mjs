@@ -61,7 +61,7 @@ try {
 
   for (const route of redirects) {
     await page.goto(base + route);
-    await page.waitForURL(base + "/laboratoire/**");
+    await page.waitForURL((u) => u.pathname !== route && u.pathname.startsWith("/laboratoire/"));
     const { pathname, hash } = new URL(page.url());
     if (!anchors.has(pathname) || (hash && !anchors.get(pathname).has(hash.slice(1)))) errors.push(`${route} → ${page.url()}`);
   }
