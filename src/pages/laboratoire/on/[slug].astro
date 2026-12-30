@@ -1,7 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import T from "../../../components/T.astro";
-import Qui from "../../../components/Qui.astro";
 import Statut from "../../../components/Statut.astro";
 import Media from "../../../components/Media.astro";
 import Exp from "../../../components/Exp.astro";
@@ -23,7 +22,7 @@ export function getStaticPaths() {
 const { p, s } = Astro.props as { p: Projet | null; s: Site | null };
 const norm = (it: Item) => (typeof it === "string" || isTodo(it) ? { t: it } : it);
 /** Scène : ce que le public voit. Coulisses : comment on y est arrivé. */
-const SCENE = new Set(["problematique", "objectifs", "publics", "demarche", "livrables", "resultats", "perspectives"]);
+const SCENE = new Set(["problematique", "objectifs", "publics", "demarche", "livrables", "perspectives"]);
 const sections = p ? p.sections.filter((x) => site.showDrafts || !(x.intro && isTodo(x.intro) && !x.items?.some((i) => !isTodo(norm(i).t)))) : [];
 const fiches = sites.map((x) => ({ href: `/laboratoire/on/${slugSite(x)}/`, nom: x.nom }));
 const titre = p ? `${p.titre} — étude de cas` : `${s!.nom} — fiche`;
@@ -59,16 +58,9 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
           <button type="button" aria-pressed="false" data-v="scene">Scène</button>
           <button type="button" aria-pressed="false" data-v="coulisses">Coulisses</button>
         </div>
-        <ul aria-label="Légende">
-          <li><span class="qui" data-who="moi">Moi</span></li>
-          <li><span class="qui" data-who="equipe">Nous</span></li>
-          {site.showDrafts && <li><span class="draft-mini">À faire</span> à compléter</li>}
-          <li><Statut s="Réalisé" /> fait</li>
-          <li><Statut s="Hypothèse" /> supposé</li>
-        </ul>
       </div>
     </div>
-    <p class="cadre vue-aide mono texte-2">Scène : ce que le public voit (le dispositif, les livrables, les résultats). Coulisses : comment l'équipe y est arrivée (recherches, décisions, difficultés, organisation).</p>
+    <p class="cadre vue-aide mono texte-2">Scène · Le parcours proposé aux habitants. Coulisses · Les choix de l’équipe.</p>
 
     <div class="cadre grille e-corps">
       <nav class="e-sommaire" aria-label="Sommaire de l'étude de cas">
@@ -143,11 +135,10 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
                 {s.items.map((raw) => {
                   const it = norm(raw);
                   return (
-                    <li class:list={{ moi: it.who === "moi" }}>
-                      {(it.who || it.statut) && (
+                    <li>
+                      {it.statut && (
                         <span class="item-tags">
-                          {it.who && <Qui who={it.who} />}
-                          {it.statut && <Statut s={it.statut} />}
+                          <Statut s={it.statut} />
                         </span>
                       )}
                       <span class="item-t"><T v={it.t} /></span>
@@ -195,7 +186,6 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
           <button type="button" aria-pressed="false" data-v="coulisses">Coulisses</button>
         </div>
         <ul aria-label="Légende">
-          <li><span class="qui" data-who="moi">Moi</span></li>
           {site.showDrafts && <li><span class="draft-mini">À faire</span> à compléter</li>}
           <li><Statut s={s.statut === "En ligne" ? "Réalisé" : "Prototype réalisé"} /> {s.statut.toLowerCase()}</li>
         </ul>
@@ -337,7 +327,6 @@ const description = p ? `${p.titre} : ${p.sousTitre} ${p.resume}` : `${s!.nom} (
   .equipe li { display: grid; gap: 0.25rem; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--filet); }
   .equipe li .display { font-size: var(--t-l); }
   .equipe li.moi .display { color: var(--accent-texte); font-style: italic; }
-  .equipe li.moi .mono::after { content: " — c'est moi"; color: var(--accent-texte); }
 
   .planches { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem var(--gouttiere); margin-top: 2rem; }
 

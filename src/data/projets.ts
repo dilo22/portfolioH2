@@ -1,4 +1,4 @@
-import { todo, type Txt, type Who, type MediaSlot } from "./types";
+import { type Txt, type Who, type MediaSlot } from "./types";
 
 /**
  * H² — De l'idée à l'action. Études de cas.
@@ -62,74 +62,27 @@ const on: Projet = {
   titre: "ON",
   sousTitre: "Rallumer un écran, rallumer un droit.",
   annee: "2026 — 2027",
-  cadre: "L3 Information-Communication, Ingémédia · Agence étudiante Com'Osé (groupe 5) · Commande du Conseil de développement de la Métropole TPM",
-  role: "Direction de projet",
-  tags: ["Inclusion numérique", "Pilotage de projet", "Diagnostic territorial", "Design de service", "Sites web", "Partenariats"],
+  cadre: "RéaCo · L3 Information-Communication à Ingémédia · Conseil de développement de la Métropole Toulon Provence Méditerranée",
+  role: "Chef de projet",
+  tags: ["Inclusion numérique", "Réemploi", "Design de service"],
   resume:
-    "Un dispositif d'inclusion numérique pour les habitants de la Métropole Toulon Provence Méditerranée en situation de précarité économique : collecter et redistribuer du matériel, accompagner en petits groupes, rendre autonome grâce à des tutoriels locaux.",
+    "À Toulon, ON propose de donner une seconde vie aux appareils inutilisés. Le projet associe un équipement gratuit, des ateliers en petit groupe et des tutoriels pour refaire seul les gestes du quotidien.",
   liens: [
     { label: "La Balise — labalise.info", href: "https://labalise.info" },
     { label: "Site Projet ON — on.labalise.info", href: "https://on.labalise.info" },
+    { label: "ON gère — prototype à accès réservé", href: "https://gestion.labalise.info" },
   ],
   couverture: { src: "projets/on/page-01.jpg", alt: "Couverture du dossier de conception ON : « Rallumer un écran, rallumer un droit. »", legende: "Dossier de conception, soutenance 2 — couverture." },
   complet: true,
   sections: [
     {
       id: "problematique",
-      titre: "Problématique",
-      intro:
-        "Comment faciliter l'accès aux services numériques essentiels des personnes en situation de précarité économique sur le territoire de TPM ?",
-    },
-    {
-      id: "contexte",
-      titre: "Contexte",
-      items: [
-        { t: "Le Conseil de développement de la Métropole TPM, instance consultative qui rend des avis aux élus, travaille en 2026-2027 sur l'inclusion numérique. Il nous pose trois questions : l'accès à la technologie, la confiance dans les usages, le risque que le numérique renforce les inégalités.", who: "equipe" },
-        { t: "Le commanditaire n'est ni financeur ni opérateur : son soutien ne vaut pas validation par la Métropole. ON est donc un circuit à contractualiser, pas une activité lancée.", who: "equipe" },
-        { t: "Notre angle : la précarité économique. Quand chaque euro compte, un ordinateur ou un forfait passe après l'essentiel. Territoire d'expérimentation : Toulon, avant d'étendre aux douze communes.", who: "equipe" },
-      ],
-      chiffres: [
-        { valeur: "16,6 %", label: "taux de pauvreté monétaire, Métropole TPM, 2019", source: "Insee-DGFiP-Cnaf-Cnav-CCMSA, Filosofi 2019" },
-        { valeur: "21,2 %", label: "taux de pauvreté monétaire, ville de Toulon, 2019", source: "Filosofi 2019" },
-        { valeur: "17 %", label: "des 15 ans ou plus en illectronisme, TPM (estimation, 2019)", source: "Insee Flash PACA n° 88, mars 2023" },
-        { valeur: "34 %", label: "des 16-74 ans aux compétences numériques faibles ou absentes, France, 2025", source: "Insee Focus n° 376, février 2026" },
-        { valeur: "61 %", label: "des 18-79 ans déclarent des difficultés dans leurs démarches, 2024", source: "Défenseur des droits, octobre 2025" },
-      ],
-    },
-    {
-      id: "objectifs",
-      titre: "Objectifs",
-      intro: "Vision : aucun habitant de TPM ne doit perdre l'accès à ses droits faute d'écran, de connexion ou de savoir-faire.",
-      items: [
-        { t: "300 appareils collectés en 6 mois, sur 5 points de collecte.", statut: "Hypothèse" },
-        { t: "120 Kits ON remis (hypothèse centrale ; prudente 60, ambitieuse 180).", statut: "Hypothèse" },
-        { t: "40 Escales : 2 ateliers par semaine sur 20 semaines, 6 à 8 personnes.", statut: "Hypothèse" },
-        { t: "Des objectifs de pilote présentés comme des objectifs, jamais comme des résultats.", who: "equipe" },
-      ],
-    },
-    {
-      id: "publics",
-      titre: "Publics concernés",
-      intro: "Des situations, pas des étiquettes. Personas fictifs et illustratifs, construits à partir du diagnostic : ce ne sont pas des témoignages.",
-      special: "personas",
-    },
-    {
-      id: "recherches",
-      titre: "Recherches préalables",
-      items: [
-        { t: "Diagnostic sourcé : chaque chiffre conservé avec son année, sa population et son territoire — et la mention qu'ils ne se comparent pas terme à terme.", who: "equipe", statut: "Réalisé" },
-        { t: "Benchmark des acteurs (ecosystem, Ecologic, Emmaüs Connect, NumériSud, L'ALTernativ', France Services) et carte de positionnement.", who: "equipe", statut: "Réalisé" },
-        { t: "Entretien avec NumériSud : coût réel du reconditionnement, effacement professionnel distinct de la réinstallation, besoin de financements.", who: "equipe", statut: "Réalisé" },
-        { t: "Questionnaire « ON écoute » : 12 réponses d'étudiants analysées (14-16 décembre 2026). Échantillon non représentatif : il oriente, il ne prouve rien.", who: "equipe", statut: "En cours" },
-        { t: "Carte d'empathie et analyse SWOT.", who: "equipe", statut: "Réalisé" },
-        { t: todo("Préciser ma part personnelle dans ces recherches (ex. entretien NumériSud, prises de contact)"), who: "moi" },
-      ],
-      medias: [{ src: "projets/on/page-11.jpg", alt: "Planche du dossier : carte de positionnement et analyse SWOT", legende: "Positionnement : équiper, accompagner, rendre autonome — à l'échelle locale." }],
+      titre: "Le point de départ",
+      intro: "Comment envoyer un justificatif quand on n’a plus de téléphone ou qu’on ne sait pas joindre un fichier ?",
     },
     {
       id: "demarche",
-      titre: "Démarche de conception",
-      intro: "Un concept — rallumer. OFF → ON : le moment où l'appareil se rallume est celui où la personne retrouve l'accès à ses droits.",
+      titre: "Du premier geste à l’autonomie",
       special: "volets",
       medias: [
         { src: "projets/on/page-19.jpg", alt: "Planche du dossier : les trois Kits ON", legende: "ON partage — trois kits, une même famille." },
@@ -137,14 +90,35 @@ const on: Projet = {
       ],
     },
     {
-      id: "choix",
-      titre: "Choix stratégiques",
+      id: "publics",
+      titre: "Pour qui ?",
+      intro: "Ces portraits fictifs illustrent les obstacles repérés dans la métropole toulonnaise.",
+      special: "personas",
+    },
+    {
+      id: "equipe",
+      titre: "L’équipe Com’Osé",
+      intro: "Je pilote le projet au sein de l’agence étudiante Com’Osé. Après la première soutenance, l’équipe a repris chaque remarque du jury pour en faire une décision concrète, jusqu’au chargeur à prévoir dans chaque kit.",
+      special: "equipe",
+    },
+    {
+      id: "recherches",
+      titre: "Ce que le terrain a changé",
+      intro: "En 2019, selon l’Insee, 17 % des habitants de 15 ans et plus de la métropole toulonnaise étaient en situation d’illectronisme (Insee Flash PACA, n° 88).",
       items: [
-        { t: "S'insérer dans l'écosystème local, pas remplacer les structures existantes.", who: "equipe" },
-        { t: "Non-stigmatisation : remise sur orientation d'une structure sociale, aucune question sur les revenus.", who: "equipe" },
-        { t: "Jamais d'information essentielle uniquement en ligne ou uniquement par QR code.", who: "equipe" },
-        { t: "La Balise dispose de sa propre identité (un phare) pour pouvoir vivre seule, sans le reste de ON.", who: "equipe" },
-        { t: "Règles d'honnêteté affichées : aucun chiffre, partenaire ou résultat inventé ; un acteur contacté n'est pas un partenaire.", who: "equipe" },
+        "Un appareil donné a un coût. NumériSud estime par exemple à 70 € le reconditionnement d’un ordinateur.",
+        "L’équipe a revu le budget et ajouté un contrôle de l’effacement des données, distinct de la réinstallation.",
+        "Les 12 réponses étudiantes au questionnaire « ON écoute » donnent de premières pistes, sans représenter toute la population.",
+      ],
+      medias: [{ src: "projets/on/page-11.jpg", alt: "Planche du dossier : carte de positionnement et analyse SWOT", legende: "Positionnement : équiper, accompagner, rendre autonome — à l'échelle locale." }],
+    },
+    {
+      id: "choix",
+      titre: "Les détails qui comptent",
+      items: [
+        "Un téléphone utilisable dès la remise, avec son chargeur et des appels en 4G vérifiés.",
+        "Une orientation par une structure sociale, sans demander aux bénéficiaires de justifier leurs revenus auprès de l’équipe.",
+        "Une version hors ligne de chaque information essentielle, pour que personne ne dépende d’un QR code.",
       ],
       medias: [
         { src: "projets/on/page-34.jpg", alt: "Planche du dossier : charte et design system de ON", legende: "Une charte qui devient un système." },
@@ -152,86 +126,12 @@ const on: Projet = {
       ],
     },
     {
-      id: "role",
-      titre: "Mon rôle",
-      items: [
-        { t: "Direction de projet au sein de l'agence Com'Osé.", who: "moi" },
-        { t: todo("Décrire concrètement : coordination de l'équipe, planning, arbitrages, relation commanditaire, prises de contact partenaires, prise de parole en soutenance…"), who: "moi" },
-        { t: todo("Préciser ma contribution technique éventuelle aux trois sites (La Balise, Projet ON, ON gère)"), who: "moi" },
-      ],
-    },
-    {
-      id: "equipe",
-      titre: "Composition de l'équipe",
-      special: "equipe",
-    },
-    {
-      id: "organisation",
-      titre: "Organisation du travail",
-      items: [
-        { t: "Un dossier structuré en sept questions, du contexte à la mise en œuvre, et une nomenclature de statuts partagée par toute l'équipe (réalisé, prototype, à tester, à valider, hypothèse…).", who: "equipe" },
-        { t: todo("Outils, rituels et répartition : réunions, outil de suivi, échéancier, gestion des désaccords"), who: "moi" },
-      ],
-    },
-    {
-      id: "contraintes",
-      titre: "Contraintes",
-      items: [
-        "Commanditaire consultatif : un circuit à contractualiser, pas une activité déjà lancée.",
-        "Agence étudiante : une structure porteuse doit recevoir les dons, signer, assurer.",
-        "Données personnelles (RGPD) : effacement vérifié, minimisation des données.",
-        "Batteries lithium : jamais de batterie abîmée dans un meuble ou un casier.",
-        "Aucun financement acquis : budget en hypothèses, à remplacer par des devis.",
-        "Public parfois éloigné du numérique.",
-      ],
-    },
-    {
-      id: "decisions",
-      titre: "Décisions prises",
-      items: [
-        { t: "Charte technique : smartphones 4G avec VoLTE vérifiée ; un appareil 3G seul n'est pas redistribué.", who: "equipe" },
-        { t: "Chargeur demandé au dépôt : jamais de kit sans l'accessoire indispensable.", who: "equipe" },
-        { t: "Le locker connecté reste une option, hors budget du pilote (9 600 à 23 000 € indicatifs, plus que toute la collecte).", who: "equipe" },
-        { t: "Remplacer les QR codes passant par un service tiers par des QR codes directs : aucune dépendance, aucun suivi des scans.", who: "equipe", statut: "À produire" },
-        { t: "Budget testé selon trois scénarios de redistribution (20, 40 et 60 %) avec 8 % d'imprévus.", who: "equipe" },
-      ],
-    },
-    {
-      id: "difficultes",
-      titre: "Difficultés rencontrées",
-      items: [
-        { t: "La première soutenance (11 décembre 2026) a validé l'idée mais pointé cinq sujets à approfondir : demande initiale, capacités techniques des appareils, chargeurs, diversité des publics, mise en œuvre.", who: "equipe" },
-        "Coût réel du reconditionnement, sous-estimé avant l'entretien avec un professionnel.",
-        "Aucune structure porteuse ni partenaire engagé à ce jour ; stock de matériel incertain.",
-        { t: todo("Difficultés humaines vécues en tant que directeur de projet, et ce qu'elles m'ont appris"), who: "moi" },
-      ],
-    },
-    {
-      id: "solutions",
-      titre: "Solutions apportées",
-      items: [
-        { t: "Chaque sujet du jury relié à une réponse et à une page du dossier.", who: "equipe" },
-        { t: "Budget confronté au repère de NumériSud (≈ 70 € par ordinateur reconditionné) : notre fourchette, ≈ 37 à 99 €, est cohérente.", who: "equipe" },
-        { t: "Plans de repli : pas de collecte publique avant accord avec une structure porteuse ; liste d'attente si la demande dépasse le stock.", who: "equipe" },
-      ],
-      medias: [{ src: "projets/on/page-47.jpg", alt: "Planche du dossier : planning du pilote, indicateurs et risques", legende: "Six mois pour tester, mesurer, ajuster." }],
-    },
-    {
       id: "livrables",
-      titre: "Livrables",
+      titre: "Trois sites, trois usages",
       items: [
-        { t: "Note d'intention, charte graphique, logo ON", statut: "Réalisé" },
-        { t: "Sites Projet ON et La Balise, en ligne", statut: "Réalisé" },
-        { t: "Espace de gestion interne « ON gère »", statut: "Prototype réalisé" },
-        { t: "Personas, carte d'empathie, cartographies, storyboard", statut: "Réalisé" },
-        { t: "Fiches pédagogiques des quatre Escales", statut: "Réalisé" },
-        { t: "Stratégie de communication, benchmark, charte éditoriale, moodboard", statut: "Réalisé" },
-        { t: "Budget prévisionnel du pilote", statut: "Réalisé" },
-        { t: "Maquettes des quatre campagnes", statut: "Prototype réalisé" },
-        { t: "Kits ON : habillage, guides courts, Passeports ON", statut: "Prototype réalisé" },
-        { t: "Tutoriels La Balise : 7 vidéos réalisées, suite en production", statut: "En cours" },
-        { t: "Prototypes physiques des kits", statut: "En cours" },
-        { t: "UI kit de La Balise", statut: "À produire" },
+        { t: "Projet ON permet de proposer un don, de demander de l’aide ou de prendre contact avec l’équipe.", statut: "Réalisé" },
+        { t: "La Balise rassemble 13 tutoriels et répertorie les lieux d’aide dans les 12 communes de la métropole.", statut: "Réalisé" },
+        { t: "ON gère permet à l’équipe de suivre chaque appareil, du dépôt à la remise.", statut: "Prototype réalisé" },
       ],
       medias: [
         { src: "projets/on/page-23.jpg", alt: "Planche du dossier : les trois sites — La Balise, Projet ON, ON gère", legende: "Trois sites, trois portes d'entrée." },
@@ -240,35 +140,22 @@ const on: Projet = {
       ],
     },
     {
-      id: "resultats",
-      titre: "Résultats disponibles",
-      intro: "Ce qui est fait, distingué de ce qui est prévu.",
+      id: "objectifs",
+      titre: "Six mois pour tester ON",
+      intro: "Le scénario central prévoit cinq points de collecte à Toulon. Ces chiffres restent des objectifs.",
       items: [
-        { t: "Première soutenance (11 décembre 2026) : l'idée est validée.", statut: "Réalisé" },
-        { t: "La Balise et le site Projet ON sont en ligne ; 13 tutoriels publiés, 12 communes couvertes par « Aide près de moi ».", statut: "Réalisé" },
-        { t: "Entretien réalisé avec NumériSud : ouvert à une collaboration éventuelle, aucun engagement formel.", statut: "Réalisé" },
-        { t: "Emmaüs Connect : intérêt exprimé, visioconférence le 6 janvier 2027.", statut: "Programmé" },
-        { t: "L'ALTernativ' (Ligue de l'enseignement du Var) : rendez-vous le 13 janvier 2027.", statut: "Programmé" },
-        { t: "Aucun test utilisateur réalisé à ce jour ; aucune conformité RGAA revendiquée sans audit.", statut: "À tester" },
+        { t: "Collecter 300 appareils et remettre 120 kits après contrôle et reconditionnement.", statut: "Hypothèse" },
+        { t: "Organiser 40 ateliers de 6 à 8 personnes, à raison de deux séances par semaine pendant 20 semaines.", statut: "Hypothèse" },
       ],
-    },
-    {
-      id: "enseignements",
-      titre: "Enseignements",
-      items: [
-        { t: "Un acteur contacté n'est pas un partenaire : afficher le statut de chaque information protège la crédibilité du projet.", who: "equipe" },
-        { t: "Le terrain corrige la conception : un seul entretien professionnel a modifié notre budget et nos protocoles.", who: "equipe" },
-        { t: todo("Ce que j'ai appris personnellement en dirigeant ce projet (délégation, patience, arbitrage…)"), who: "moi" },
-      ],
+      medias: [{ src: "projets/on/page-47.jpg", alt: "Planche du dossier : planning du pilote, indicateurs et risques", legende: "Six mois pour tester, mesurer, ajuster." }],
     },
     {
       id: "perspectives",
-      titre: "Perspectives",
+      titre: "Avant le premier don",
+      intro: "La collecte publique dépend encore d’un financement et d’un accord avec une structure capable de recevoir et d’assurer les dons.",
       items: [
-        { t: "Soutenance 2 le 5 janvier 2027, devant le Conseil de développement.", statut: "Programmé" },
-        { t: "Cahier des charges à partir du 12 février 2027 ; finale le 12 mars 2027.", statut: "Programmé" },
-        { t: "Premiers tests de La Balise avec des habitants, prototypes physiques des kits, choix de l'axe créatif.", statut: "À produire" },
-        { t: "Un temps fort imaginé pour lancer le pilote : le Grand Rallumage.", statut: "Proposition" },
+        { t: "Fabriquer les premiers kits et poursuivre le tournage des tutoriels.", statut: "En cours" },
+        { t: "Observer des habitants utiliser La Balise pour repérer les étapes où ils hésitent ou abandonnent.", statut: "À tester" },
       ],
     },
   ],
@@ -291,9 +178,9 @@ export const onJalons: { date: string; iso: string; quoi: string; statut: Statut
 
 /** Données spéciales du projet ON (rendues par des composants dédiés). */
 export const onVolets = [
-  { nom: "ON partage", verbe: "équipe", question: "Comment s'assurer que tout le monde ait accès à cette technologie ?", reponse: "Collecter, effacer, vérifier et remettre gratuitement un Kit ON, sur orientation sociale, en huit étapes du tiroir au kit." },
-  { nom: "ON apprend", verbe: "accompagne", question: "Comment créer de la confiance dans l'usage du numérique ?", reponse: "Les Escales : quatre ateliers de 1 h 30 pour 6 à 8 personnes, à suivre dans n'importe quel ordre, avec des Vigies — celui qui a appris hier montre aujourd'hui." },
-  { nom: "ON avance", verbe: "rend autonome", question: "Comment éviter que le numérique renforce les inégalités ?", reponse: "La Balise : des tutoriels courts qui parlent de TPM, gratuits, sans compte, sans cookie, avec réglages de lecture." },
+  { nom: "ON partage", verbe: "équipe", question: "Pas d’appareil ?", reponse: "Après contrôle et effacement des données, la personne reçoit gratuitement un kit sur orientation sociale." },
+  { nom: "ON apprend", verbe: "accompagne", question: "Besoin d’un coup de main ?", reponse: "Les Escales proposent quatre ateliers de 90 minutes en petit groupe, à suivre dans l’ordre de son choix." },
+  { nom: "ON avance", verbe: "rend autonome", question: "Et une fois chez soi ?", reponse: "Sur La Balise, chacun peut revoir un geste à son rythme, gratuitement et sans créer de compte." },
 ];
 
 export const onPersonas = [
@@ -316,7 +203,7 @@ export const onPersonasComplementaires = [
 export const onEquipe = {
   publierNoms: true,
   membres: [
-    { nom: "Hedil HIBA", role: "Direction de projet", moi: true },
+    { nom: "Hedil HIBA", role: "Chef de projet", moi: true },
     { nom: "Elen Poudoulec", role: "Communication" },
     { nom: "Charlène Liebisch Blumert", role: "Rédaction" },
     { nom: "Henrique Cintra", role: "Graphisme" },
