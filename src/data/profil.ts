@@ -39,9 +39,9 @@ export const traits = [
     texte: "Je suis assez allergique au protocole. J'arrive à glisser une touche d'humour à peu près partout, même dans un dossier de compétences qui va être noté. J'aime détendre l'atmosphère, créer une complicité et rappeler qu'on peut faire les choses sérieusement sans forcément se prendre au sérieux. Toujours avec bienveillance.",
     note: "C'est tout simplement ma raison d'être",
   },
-  { titre: "L'engagement", texte: "J’ai commencé par aller chercher un repas. Aujourd’hui, je coordonne les groupes étudiants de La Garde et de Toulon." },
-  { titre: "L'entraide", texte: "Même au travail, je préfère refuser les pourboires. Rendre service me fait déjà plaisir." },
-  { titre: "Le sens du détail", texte: "Pour ce portfolio, j’ai dessiné le logo et choisi d’en faire le paysage de la page d’accueil. Le sentier suit son tracé." },
+  { titre: "L'engagement", texte: "J’ai commencé par aller chercher un repas. Aujourd’hui, je coordonne les groupes étudiants de La Garde et de Toulon.", note: "« Être présent, c'est bien. S'investir vraiment, c'est ce qui compte pour moi. »" },
+  { titre: "L'entraide", texte: "Même au travail, je préfère refuser les pourboires. Rendre service me fait déjà plaisir.", note: "Aider, c'est devenu un réflexe." },
+  { titre: "Le sens du détail", texte: "Pour ce portfolio, j’ai dessiné le logo et choisi d’en faire le paysage de la page d’accueil. Le sentier suit son tracé.", note: "Ce site : identité, mise en page et code, de A à Z." },
 ];
 
 export const methode = [

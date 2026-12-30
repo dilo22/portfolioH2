@@ -59,7 +59,7 @@ import { echelle, traits, methode, innovation, forces, chantiers } from "../data
       <h2 id="traits-titre" class="display traits-titre">Ce qu'on remarque<br /><em>en premier</em></h2>
       <div class="traits-liste">
         {traits.map((t, i) => (
-          <article class:list={["trait-item", { humour: t.note }]} data-reveal>
+          <article class:list={["trait-item", { humour: i === 0 }]} data-reveal>
             <p class="mono texte-2">0{i + 1}</p>
             <h3 class="display">{t.titre}</h3>
             <p>{t.texte}</p>
