@@ -132,7 +132,7 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
             })}
             {s.cle && <span class="nuee" aria-hidden="true">{positionsNuee.map(([x, y], n) => <span style={`--x:${x}%;--y:${y}%;--d:${n * 0.16}s`}>{NUEE.ar}</span>)}</span>}
           </p>
-          {s.echo && <span class="marge echo" aria-hidden="true" lang="ar" dir="rtl" style={`--pos:${(j * 37) % 70}%`}>لن أملّ</span>}
+          {s.echo && <span class="marge echo" aria-hidden="true" lang="ar" dir="rtl" style={`--pos:${(j * 37) % 70}%`}>{p.echo ?? "لن أملّ"}</span>}
           {s.glose && (
             <span class="marge glose" aria-hidden="true"><span lang="ar" dir="rtl">{s.glose.ar}</span><span>{s.glose.fr}</span></span>
           )}
@@ -145,7 +145,7 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
       ))}
     </article>
 
-    {p.mise === "fenetre" && (
+    {p.slug === "j-observe-de-loin" && (
       <aside class="cadre passerelle" aria-label="Voir aussi">
         <p class="fr-l">Regarder ceux qu’on croise sans les voir : c’est aussi le sujet d’<a href="/laboratoire/graphisme/invisibles/">Invisibles</a>, une campagne graphique du laboratoire.</p>
       </aside>

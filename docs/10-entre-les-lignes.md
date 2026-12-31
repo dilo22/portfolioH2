@@ -1,6 +1,6 @@
 # Entre les lignes — ما بين السطور
 
-Rubrique bilingue des textes écrits en arabe. Branche `feature/entre-les-lignes`, non fusionnée, non déployée.
+Rubrique bilingue des textes écrits en arabe : 13 poèmes publiés. Développée sur `feature/entre-les-lignes`, fusionnée dans main.
 
 ## Où sont les choses
 
@@ -12,7 +12,7 @@ Rubrique bilingue des textes écrits en arabe. Branche `feature/entre-les-lignes
 | Modes de lecture, immersif, déclencheurs | `src/scripts/entre-les-lignes.ts` |
 | Styles communs (papier, polices, pli) | `src/styles/entre-les-lignes.css` |
 | Feuille pliée de l'accueil | `src/components/monde/Feuille.astro` (+ feuille au sol dans `Pupitre.astro`) |
-| Brouillons (11 textes) | `docs/entre-les-lignes/brouillons.md`, **local, ignoré par git** |
+| Brouillons (4 textes) | `docs/entre-les-lignes/brouillons.md`, **local, ignoré par git** |
 
 Polices : Amiri (arabe courant), Aref Ruqaa (titre seulement), Cormorant Garamond (français), IBM Plex Mono (repères). Aucun interlettrage sur l'arabe ; les mots arabes ne sont jamais découpés.
 
@@ -55,8 +55,44 @@ Les traductions françaises sont des propositions : elles ne sont attribuées à
 - « ديسم » (ourson) : lecture incertaine.
 - « جبل أنزل عليه القرآن » et la Pierre noire : images religieuses à valider.
 
+### 07 · كانت رسالتك قصيرة — Ton message était court
+- لم أعد → **لم أعُدّ** (« je n'ai pas compté ») ; ابتسم → أبتسم.
+- « وتراوحت على المحادثة » : verbe inhabituel (ترددت ?), conservé, traduit « je suis revenu tant de fois à notre conversation ».
+- Écho de marge : « قرأتها ».
+
+### 08 · ألغوا جنسيتي — Annulez ma nationalité
+- قلته → **قِلّته** (son manque) ; لحيا → **ليحيا** ; hamzas et tanwīn ajoutés.
+- Références à valider : hadith « الحياء شعبة من الإيمان », « كبيركم » (Pharaon, Coran), la caverne (sourate 18), l'hymne tunisien détourné (« نموت نموت ويحيا الوطن »), « يسقط النظام ». Les notes de bas de page les nomment.
+- Texte politique publié à la demande de l'autrice.
+
+### 09 · أطفأت الخيام نيرانها — Les tentes ont éteint leurs feux
+- Sujet de « وأطفأت » ambigu (les tentes / tu / elle) : traduit avec les tentes pour sujet.
+- « قطتي » : chat réel ou mot tendre ? traduit « mon chaton ». « حصتي » traduit « ma part ».
+- « والموت تأخذني » : الموت au féminin, conservé (même usage dans le poème 10).
+- Mise en scène : la fenêtre (02), sans le lien vers Invisibles, réservé au poème 02.
+
+### 10 · في مرحلة من العمر — À un certain âge
+- وتتسائل → وتتساءل ; علي → عليّ ; انتهي → أنتهي ; الا → إلا.
+- « وما من فناء » : cour ou anéantissement ? traduit « sans même une cour », à confirmer.
+- « لا يشتري الهواء » traduit littéralement (« il n'achète pas l'air »).
+- « نون، والموت لا تنتظرون » : sens de « نون » incertain (lettre coranique ? fin du mot précédent ?), translittéré « Noun ».
+- La date de la note (11 avril 2025) n'est pas affichée : rien ne dit que c'est la date d'écriture.
+
+### 11 · أخي — Mon frère
+- Titre proposé (le texte n'en a pas). على عتقه → **على عاتقه**.
+- « مظالم » (pour مظاليم, opprimés) conservé. « القضاء » : la justice ou le destin ? traduit « la justice ».
+- Le frère n'est pas nommé ; aucun détail de l'affaire n'est ajouté.
+
+### 12 · بين المستمعين والقراء — Ceux qui écoutent, ceux qui lisent
+- Titre proposé. اسوء → أسوأ ; المالوف → المألوف.
+- Commence par « و » : peut-être la suite d'un autre texte.
+- « تفقد بلاغة الكلمات » lu comme « font perdre aux mots leur éloquence ».
+
+### 13 · مجهول ربما — Un inconnu, peut-être
+- Hamzas, tanwīn ; قلم → قلمًا ; « فقلي » → **فقُل لي** ; لما → لِمَ.
+
 ### Brouillons
-Onze textes restent hors du site (A à K dans le fichier local). Trois engagent des tiers : un père nommé, un frère emprisonné, deux textes politiques. Rien n'en est publié ni versionné.
+Quatre textes restent hors du site (A à D dans le fichier local). B nomme le père de l'autrice. Rien n'en est publié ni versionné.
 
 ## Ce qui reste caché tant que le contenu n'existe pas
 Manuscrits scannés, photo d'archive, voix de l'autrice, prix scolaire en image : les champs `manuscrit`, `audio`, `date` et le tableau `archives` sont vides, donc rien ne s'affiche. Aucune voix ni écriture manuscrite n'est simulée.

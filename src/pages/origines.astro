@@ -27,6 +27,7 @@ const rubriques = [
   ["difficultes", "Difficultés rencontrées"],
   ["actions", "Actions réalisées"],
 ] as const;
+import Feuille from "../components/monde/Feuille.astro";
 ---
 <Base title="H⁰ — Les origines" description="Scoutisme, animation, théâtre, poésie, gestion, engagement solidaire, premières créations graphiques : six objets, six expériences qui ont construit les compétences de Hedil HIBA.">
   <PageHead k="0" label="Les origines" titre="Six objets<br /><em>qui parlent</em>">
@@ -74,6 +75,7 @@ const rubriques = [
           {o.tampon && (
             <p class="tampon"><span class="mono tampon-date">{o.tampon.date}</span><span class="tampon-texte">{o.tampon.texte}</span></p>
           )}
+          {o.id === "microphone" && <Feuille />}
           {o.signes && (
             <figure class="salut">
               <svg viewBox={SALUT_VIEWBOX} role="img" aria-label="Dessin d'une main faisant le salut scout"><path d={salut} /></svg>
@@ -225,4 +227,5 @@ const rubriques = [
     .tirage { flex-basis: calc(var(--r) * 9rem); }
   }
   @media (max-width: 520px) { .vitrine { grid-template-columns: 1fr; } }
+  :global(.fiche-corps .feuille) { margin-bottom: 1.6rem; }
 </style>

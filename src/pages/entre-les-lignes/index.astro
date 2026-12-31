@@ -3,7 +3,7 @@
  * ما بين السطور — ENTRE LES LIGNES · le sommaire.
  * L'arabe part de la droite, le français de la gauche : la phrase d'ouverture
  * se rejoint au pli central, puis le sommaire se lit comme les premières pages
- * d'un recueil. Aucune carte : six lignes, chacune à sa hauteur.
+ * d'un recueil. Aucune carte : une ligne par texte, chacune à sa hauteur.
  */
 import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri/arabic-700.css";
@@ -21,7 +21,7 @@ const decalages = [0, 18, 6, 26, 10, 2];
 ---
 <Base
   title="Entre les lignes — ما بين السطور"
-  description="Ma bayna as-soutour, Entre les lignes : six textes écrits en arabe par Hedil HIBA, traduits en français. L'arabe se lit de droite à gauche, le français de gauche à droite ; les deux langues se rejoignent au centre."
+  description={`Ma bayna as-soutour, Entre les lignes : ${publies.length} textes écrits en arabe par Hedil HIBA, traduits en français. L'arabe se lit de droite à gauche, le français de gauche à droite ; les deux langues se rejoignent au centre.`}
   image="/og-entre-les-lignes.jpg"
   imageAlt="ما بين السطور, Entre les lignes : la phrase « J'inventerai des dictionnaires entiers, mais je n'inventerai jamais des sentiments » en arabe et en français, de part et d'autre d'un pli central"
   classe="page-ell"
@@ -45,7 +45,7 @@ const decalages = [0, 18, 6, 26, 10, 2];
     </section>
 
     <section class="cadre ell-intro" aria-label="Présentation">
-      <p class="fr-l">Six textes écrits en arabe, traduits en français. L’arabe se lit de droite à gauche, le français de gauche à droite : sur ces pages, les deux langues avancent l’une vers l’autre et se rejoignent au milieu.</p>
+      <p class="fr-l">{publies.length} textes écrits en arabe, traduits en français. L’arabe se lit de droite à gauche, le français de gauche à droite : sur ces pages, les deux langues avancent l’une vers l’autre et se rejoignent au milieu.</p>
     </section>
 
     <section class="cadre ell-sommaire" aria-labelledby="ell-som-t">

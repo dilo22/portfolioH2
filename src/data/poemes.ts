@@ -14,8 +14,8 @@
  * - Le texte corrigé complet et la traduction complète se déduisent des strophes
  *   (voir `texteCorrige` et `traduction` plus bas).
  *
- * Seuls les textes au statut « publie » sont construits. Les autres textes
- * fournis restent en brouillon, hors du site et hors de git (fichier local ignoré).
+ * Seuls les textes au statut « publie » sont construits. Les brouillons restent
+ * hors du site et hors de git (docs/entre-les-lignes/brouillons.md, fichier ignoré).
  *
  * Aucune date, aucun lieu, aucun contexte d'écriture n'a été fourni : les champs
  * `date`, `audio` et `manuscrit` restent vides et rien ne s'affiche à leur place.
@@ -50,6 +50,8 @@ export type Poeme = {
   strophes: Strophe[];
   theme: string;
   mise: Mise;
+  /** Mot qui revient dans la marge aux strophes marquées `echo` (par défaut « لن أملّ »). */
+  echo?: string;
   /** Fragment authentique montré au survol du sommaire. */
   fragment: { ar: string; fr: string };
   statut: "publie" | "brouillon";
@@ -440,6 +442,352 @@ export const poemes: Poeme[] = [
     notes: [
       { renvoi: "Vivante, tu l'es", texte: "En arabe, ḥayya signifie à la fois « serpent » et « vivante » : le poème passe d'un sens à l'autre." },
       { renvoi: "comme la Pierre noire", texte: "Selon la tradition, la Pierre noire de la Kaaba est descendue du paradis." },
+    ],
+  },
+  {
+    id: "p07",
+    n: "07",
+    slug: "ton-message-etait-court",
+    titreAr: "كانت رسالتك قصيرة",
+    titreFr: "Ton message était court",
+    theme: "Amour, lecture, répétition",
+    mise: "repetition",
+    echo: "قرأتها",
+    statut: "publie",
+    fragment: { ar: "قرأتها بكل اللغات / قرأتها بكل حواسي", fr: "Je l'ai lu dans toutes les langues, avec tous mes sens." },
+    original: `كانت رسالتك قصيرة
+لكن كانت أطول رسالة
+قرأتها في حياتي
+لم أعد كم مرة قرأتها
+قرأتها بكل الطرق
+قرأتها بصوتك
+وأنت تنطقين
+كل حرف فيها
+قرأتها بأصابعك وانت
+تكتبين كل حرف فيها
+قرأتها بكل اللغات
+قرأتها بكل حواسي
+قرأتها بقلبي
+فقد عجزت عيني
+عن قراءة كلامك الجميل
+قرأتها حتى حفظتها
+و تراوحت على المحادثة كثيرا
+ابتسم فقط لرؤية اسمك
+فما بالك برسالة منك`,
+    strophes: [
+      { ar: ["كانت رسالتك قصيرة", "لكن كانت أطول رسالة", "قرأتها في حياتي"],
+        fr: ["Ton message était court,", "et pourtant c'est le plus long message", "que j'aie lu de ma vie."] },
+      { ar: ["لم أعُدّ كم مرة قرأتها", "قرأتها بكل الطرق"],
+        fr: ["Je n'ai pas compté combien de fois je l'ai lu,", "je l'ai lu de toutes les manières."] },
+      { echo: true,
+        ar: ["قرأتها بصوتك", "وأنتِ تنطقين", "كل حرف فيها"],
+        fr: ["Je l'ai lu avec ta voix,", "toi prononçant", "chacune de ses lettres."] },
+      { ar: ["قرأتها بأصابعك وأنتِ", "تكتبين كل حرف فيها"],
+        fr: ["Je l'ai lu avec tes doigts,", "toi écrivant chacune de ses lettres."] },
+      { echo: true,
+        ar: ["قرأتها بكل اللغات", "قرأتها بكل حواسي", "قرأتها بقلبي"],
+        fr: ["Je l'ai lu dans toutes les langues,", "je l'ai lu avec tous mes sens,", "je l'ai lu avec mon cœur,"] },
+      { ar: ["فقد عجزت عيني", "عن قراءة كلامك الجميل"],
+        fr: ["car mes yeux n'ont pas suffi", "à lire tes mots si beaux."] },
+      { ar: ["قرأتها حتى حفظتها", "وتراوحت على المحادثة كثيرًا"],
+        fr: ["Je l'ai lu jusqu'à le savoir par cœur,", "je suis revenu tant de fois à notre conversation."] },
+      { echo: true,
+        ar: ["أبتسم فقط لرؤية اسمك", "فما بالك برسالة منك"],
+        fr: ["Je souris rien qu'à voir ton nom :", "alors, un message de toi…"] },
+    ],
+  },
+  {
+    id: "p08",
+    n: "08",
+    slug: "annulez-ma-nationalite",
+    titreAr: "ألغوا جنسيتي",
+    titreFr: "Annulez ma nationalité",
+    theme: "Pays, liberté, colère",
+    mise: "tension",
+    statut: "publie",
+    fragment: { ar: "خُلقت حرًّا وسأظل", fr: "Je suis né libre et je le resterai." },
+    original: `ألغوا جنسيتي
+في وطن اتعب نفسيتي
+في وطني ابحث عن وطنيتي
+ابحث عن سبب يجعلني
+لا ألغي جنسيتي
+الحياء شعبة من الايمان
+وفي وطني قلته شعبة من النظام
+فتبا للنظام وكبيركم
+وتبا لكهنة المعبد
+وحارس السجن العظيم
+خلقت حرا وسأظل
+حتى يأخذ المولى أمانته
+الفقراء الفقر يريدونه
+لانهم صاروا دونه
+ألغوا النظام والجمهورية
+سنعيش في الكهف
+عيش الكرماء
+نموت نموت لحيا النظام
+فتبا له حتى موت العظام
+يسقط النظام ويسقط العظماء
+حتى يعود الشعب حرا
+يتنفس الهواء`,
+    strophes: [
+      { temp: "tiede",
+        ar: ["ألغوا جنسيتي", "في وطن أتعب نفسيتي"],
+        fr: ["Annulez ma nationalité,", "dans un pays qui m'a épuisé l'âme."] },
+      { temp: "froid",
+        ar: ["في وطني أبحث عن وطنيتي", "أبحث عن سبب يجعلني", "لا ألغي جنسيتي"],
+        fr: ["Dans mon pays, je cherche mon patriotisme,", "je cherche une raison", "de ne pas renoncer à ma nationalité."] },
+      { temp: "froid",
+        ar: ["الحياء شعبة من الإيمان", "وفي وطني قِلّته شعبة من النظام"],
+        fr: ["La pudeur est une branche de la foi ;", "dans mon pays, son manque est une branche du régime."] },
+      { temp: "feu",
+        ar: ["فتبًّا للنظام وكبيركم", "وتبًّا لكهنة المعبد", "وحارس السجن العظيم"],
+        fr: ["Maudits soient le régime et votre grand maître,", "maudits les prêtres du temple", "et le grand gardien de la prison."] },
+      { temp: "tiede",
+        ar: ["خُلقت حرًّا وسأظل", "حتى يأخذ المولى أمانته"],
+        fr: ["Je suis né libre et je le resterai", "jusqu'à ce que le Seigneur reprenne ce qu'Il m'a confié."] },
+      { temp: "froid",
+        ar: ["الفقراء الفقر يريدونه", "لأنهم صاروا دونه"],
+        fr: ["Les pauvres veulent la pauvreté,", "car ils sont tombés plus bas qu'elle."] },
+      { temp: "feu",
+        ar: ["ألغوا النظام والجمهورية", "سنعيش في الكهف", "عيش الكرماء"],
+        fr: ["Abolissez le régime et la république :", "nous vivrons dans la caverne", "une vie digne."] },
+      { temp: "feu",
+        ar: ["نموت نموت ليحيا النظام", "فتبًّا له حتى موت العظام"],
+        fr: ["« Nous mourrons, nous mourrons, pour que vive le régime » :", "maudit soit-il, jusqu'à ce que meurent les os."] },
+      { temp: "tiede",
+        ar: ["يسقط النظام ويسقط العظماء", "حتى يعود الشعب حرًّا", "يتنفس الهواء"],
+        fr: ["Que tombe le régime, que tombent les grands,", "jusqu'à ce que le peuple redevienne libre", "et respire l'air."] },
+    ],
+    notes: [
+      { renvoi: "La pudeur est une branche de la foi", texte: "Reprise d'un hadith connu : « الحياء شعبة من الإيمان »." },
+      { renvoi: "votre grand maître", texte: "Kabīrukum : le mot rappelle le Coran, où Pharaon accuse les magiciens d'obéir à « leur grand maître »." },
+      { renvoi: "nous vivrons dans la caverne", texte: "Écho possible des Gens de la Caverne (sourate 18), qui s'y réfugient pour rester libres." },
+      { renvoi: "« Nous mourrons, nous mourrons, pour que vive le régime »", texte: "Détournement de l'hymne national tunisien : « نموت نموت ويحيا الوطن », « nous mourrons, nous mourrons, et que vive la patrie »." },
+    ],
+  },
+  {
+    id: "p09",
+    n: "09",
+    slug: "les-tentes-ont-eteint-leurs-feux",
+    titreAr: "أطفأت الخيام نيرانها",
+    titreFr: "Les tentes ont éteint leurs feux",
+    theme: "Absence, regard, séparation",
+    mise: "fenetre",
+    statut: "publie",
+    fragment: { ar: "وفي المرآة بالكاد أراني", fr: "Dans le miroir, je me vois à peine." },
+    original: `أطفأت الخيام نيرانها
+وأطفأت لقلبي شرارته
+لفترة لم أعد أرى غيرها
+وفي المرآة بالكاد أراني
+لا أرى الأنا ولا غيره
+ولا أراك وان كنت أمامي
+ولا أراك حتى في طريقي
+ولا أراك تعاتبينني
+ولا تراني أشتاق لك
+ولا أراني أجبر خاطرك
+ولا أراني أمضي سبيلي
+لا أراك مهجتي
+ولا اراك ولن أراك
+لن اراك ولا قطتي
+لن أراك حصتي
+لن أراك ورؤيتك تتعبني
+لن أراك بجانبي
+لن أراك والموت تأخذني`,
+    strophes: [
+      { ar: ["أطفأت الخيام نيرانها", "وأطفأت لقلبي شرارته"],
+        fr: ["Les tentes ont éteint leurs feux,", "et ont éteint l'étincelle de mon cœur."] },
+      { ar: ["لفترة لم أعد أرى غيرها", "وفي المرآة بالكاد أراني", "لا أرى الأنا ولا غيره"],
+        fr: ["Un temps, je n'ai plus rien vu d'autre qu'elle ;", "dans le miroir, je me vois à peine,", "je ne vois ni le moi ni rien d'autre."] },
+      { ar: ["ولا أراكِ وإن كنتِ أمامي", "ولا أراكِ حتى في طريقي", "ولا أراكِ تعاتبينني"],
+        fr: ["Et je ne te vois pas, même devant moi,", "je ne te vois pas, même sur mon chemin,", "je ne te vois pas me faire des reproches,"] },
+      { ar: ["ولا تراني أشتاق لكِ", "ولا أراني أجبر خاطركِ", "ولا أراني أمضي سبيلي"],
+        fr: ["et tu ne me vois pas me languir de toi,", "je ne me vois pas te consoler,", "je ne me vois pas suivre mon chemin."] },
+      { ar: ["لا أراكِ مهجتي", "ولا أراكِ ولن أراكِ"],
+        fr: ["Je ne te vois pas, mon âme,", "je ne te vois pas et ne te verrai plus."] },
+      { ar: ["لن أراكِ ولا قطتي", "لن أراكِ حصتي", "لن أراكِ ورؤيتكِ تتعبني"],
+        fr: ["Je ne te verrai plus, ni toi ni mon chaton,", "je ne te verrai plus, toi, ma part,", "je ne te verrai plus, et te voir m'épuise."] },
+      { ar: ["لن أراكِ بجانبي", "لن أراكِ والموت تأخذني"],
+        fr: ["Je ne te verrai plus à mes côtés,", "je ne te verrai plus quand la mort m'emportera."] },
+    ],
+  },
+  {
+    id: "p10",
+    n: "10",
+    slug: "a-un-certain-age",
+    titreAr: "في مرحلة من العمر",
+    titreFr: "À un certain âge",
+    theme: "Existence, mort, choix",
+    mise: "scenario",
+    statut: "publie",
+    fragment: { ar: "كحصة تلفزية / أنتهي بتغيير القناة", fr: "Comme une émission de télévision, je prends fin quand on change de chaîne." },
+    original: `وفي مرحلة من العمر
+تستوعب حقيقة الحياة
+وتتسائل أحقا تستحق؟
+أحقا تستحق هذا العناء؟
+أو علي تشييد البناء؟
+وأنا عابر وما من فناء
+كحصة تلفزية
+انتهي بتغيير القناة
+وكما في النهر تعبر المياه
+بلا ذخيرة لا جدوى من السلاح
+والمهاجر يحجز فندقا
+لا يشتري الهواء
+كذلك لا تستحق الحياة
+هي زائفة....
+ونحن زائفون وزائلون
+نون،  والموت لا تنتظرون
+لا ينفع الحداد
+لا تخيف الا من هو
+ليس على استعداد
+أبيض أو أسود
+لا وجود للحياد`,
+    strophes: [
+      { ar: ["وفي مرحلة من العمر", "تستوعب حقيقة الحياة", "وتتساءل أحقًّا تستحق؟"],
+        fr: ["Et à un certain âge,", "on saisit la vérité de la vie,", "et on se demande : en vaut-elle vraiment la peine ?"] },
+      { ar: ["أحقًّا تستحق هذا العناء؟", "أو عليّ تشييد البناء؟", "وأنا عابر وما من فناء"],
+        fr: ["Vaut-elle vraiment toute cette peine ?", "Dois-je vraiment élever l'édifice,", "moi qui ne fais que passer, sans même une cour ?"] },
+      { ar: ["كحصة تلفزية", "أنتهي بتغيير القناة", "وكما في النهر تعبر المياه"],
+        fr: ["Comme une émission de télévision,", "je prends fin quand on change de chaîne,", "comme l'eau qui passe dans le fleuve."] },
+      { ar: ["بلا ذخيرة لا جدوى من السلاح", "والمهاجر يحجز فندقًا", "لا يشتري الهواء", "كذلك لا تستحق الحياة"],
+        fr: ["Sans munitions, l'arme ne sert à rien ;", "l'émigré réserve un hôtel,", "il n'achète pas l'air :", "de même, la vie n'en vaut pas la peine."] },
+      { ar: ["هي زائفة....", "ونحن زائفون وزائلون", "نون، والموت لا تنتظرون"],
+        fr: ["Elle est fausse…", "et nous sommes faux, et nous passerons.", "Noun. Et la mort, vous ne l'attendez pas."] },
+      { ar: ["لا ينفع الحداد", "لا تخيف إلا من هو", "ليس على استعداد", "أبيض أو أسود", "لا وجود للحياد"],
+        fr: ["Le deuil ne sert à rien ;", "elle n'effraie que celui", "qui n'est pas prêt.", "Blanc ou noir :", "il n'y a pas de neutralité."] },
+    ],
+  },
+  {
+    id: "p11",
+    n: "11",
+    slug: "mon-frere",
+    titreAr: "أخي",
+    titreFr: "Mon frère",
+    theme: "Fraternité, injustice, fierté",
+    mise: "matin",
+    statut: "publie",
+    fragment: { ar: "ربما أغلق عليك بابًا / لكنك فعلت صوابًا", fr: "Peut-être a-t-on fermé une porte sur toi, mais tu as bien agi." },
+    original: `الشباب في الأوطان حضورهم
+و في وطني مساجين هم
+أو به يهددونهم
+مظالم ما بمجرمين هم
+وأخي عزيزٌ عليهم
+كلما زاد حزني عليه
+زاد فخري به
+على عتقه وضع كل شيء
+وأخي ليس بواشٍ
+ستخرج يوما
+وسترى ان رجولتك
+لا يستحقونها
+ربما أغلق عليك بابًا
+لكنك فعلت صوابًا
+تهمتك عرفتها
+قبل موعدها
+ثقة في الأصدقاء
+تبا لهم وللقضاء
+وللناس جمعاء
+سألعن أي شيء
+حتى يعود كل شيء`,
+    strophes: [
+      { ar: ["الشباب في الأوطان حضورهم", "وفي وطني مساجين هم", "أو به يهددونهم", "مظالم ما بمجرمين هم"],
+        fr: ["Ailleurs, la jeunesse est présente dans son pays ;", "dans le mien, les jeunes sont prisonniers,", "ou menacés de l'être :", "des opprimés, pas des criminels."] },
+      { ar: ["وأخي عزيزٌ عليهم", "كلما زاد حزني عليه", "زاد فخري به"],
+        fr: ["Et mon frère, ils y tiennent beaucoup :", "plus ma peine pour lui grandit,", "plus je suis fier de lui."] },
+      { ar: ["على عاتقه وضع كل شيء", "وأخي ليس بواشٍ"],
+        fr: ["Il a tout porté sur ses épaules,", "et mon frère n'est pas un délateur."] },
+      { ar: ["ستخرج يومًا", "وسترى أن رجولتك", "لا يستحقونها"],
+        fr: ["Tu sortiras un jour,", "et tu verras que ton courage d'homme,", "ils ne le méritent pas."] },
+      { ar: ["ربما أغلق عليك بابًا", "لكنك فعلت صوابًا"],
+        fr: ["Peut-être a-t-on fermé une porte sur toi,", "mais tu as bien agi."] },
+      { ar: ["تهمتك عرفتها", "قبل موعدها", "ثقة في الأصدقاء"],
+        fr: ["Ton chef d'accusation, je le connaissais", "avant même son heure :", "avoir fait confiance à tes amis."] },
+      { ar: ["تبًّا لهم وللقضاء", "وللناس جمعاء"],
+        fr: ["Maudits soient-ils, maudite la justice,", "et maudits tous les autres."] },
+      { ar: ["سألعن أي شيء", "حتى يعود كل شيء"],
+        fr: ["Je maudirai n'importe quoi", "jusqu'à ce que tout revienne."] },
+    ],
+  },
+  {
+    id: "p12",
+    n: "12",
+    slug: "ceux-qui-ecoutent-ceux-qui-lisent",
+    titreAr: "بين المستمعين والقراء",
+    titreFr: "Ceux qui écoutent, ceux qui lisent",
+    theme: "Poésie, chanson, langue",
+    mise: "tension",
+    statut: "publie",
+    fragment: { ar: "وبين الباحثين عن المعاجم في الرفوف", fr: "et ceux qui cherchent les dictionnaires sur les étagères" },
+    original: `والالحان تفقد بلاغة الكلمات
+والشعر يفقد وقاره في الغناء
+وشتان بين المستمعين والقراء
+فرق شاسع كالفضاء
+بين المستمتعين بتفاهة العبارات
+تخرج اسوء نسخة للغات
+وبين الباحثين عن المعاجم في الرفوف
+ويحاولون الخروج عن المالوف`,
+    strophes: [
+      { temp: "tiede",
+        ar: ["والألحان تفقد بلاغة الكلمات", "والشعر يفقد وقاره في الغناء"],
+        fr: ["Et les mélodies font perdre aux mots leur éloquence,", "et la poésie perd sa dignité dans la chanson."] },
+      { temp: "froid",
+        ar: ["وشتان بين المستمعين والقراء", "فرق شاسع كالفضاء"],
+        fr: ["Quel écart entre ceux qui écoutent et ceux qui lisent :", "une distance immense, comme l'espace,"] },
+      { temp: "froid",
+        ar: ["بين المستمتعين بتفاهة العبارات", "تخرج أسوأ نسخة للغات"],
+        fr: ["entre ceux qui se délectent de phrases creuses,", "d'où sort la pire version des langues,"] },
+      { temp: "tiede",
+        ar: ["وبين الباحثين عن المعاجم في الرفوف", "ويحاولون الخروج عن المألوف"],
+        fr: ["et ceux qui cherchent les dictionnaires sur les étagères", "et tentent de sortir de l'ordinaire."] },
+    ],
+  },
+  {
+    id: "p13",
+    n: "13",
+    slug: "un-inconnu-peut-etre",
+    titreAr: "مجهول ربما",
+    titreFr: "Un inconnu, peut-être",
+    theme: "Rupture, reproche, oubli",
+    mise: "rature",
+    statut: "publie",
+    fragment: { ar: "ومحوت ذاكرة وانطلقت بدونك", fr: "J'ai effacé une mémoire et je suis parti sans toi." },
+    original: `مجهول ربما
+وصمت ابدي دوما
+وضوضاء تسكنني كلما
+اشعلت سيجارتي ليلا
+تلومني علام...؟
+اوجدتني افضل حالا؟
+ام انك اعرتني يوما قلم
+اخاطبك فقلي لما؟
+ام انك تجيب مكاني فلماذا
+دعك... واترك مكانك
+اليك عني... وبالله عليك قلي
+اهاتفتك يوما فلم تزرني
+ام انني احتجت لك
+فظهرك ادرت
+كفاك لعبا...
+لم نعد اطفالا
+واكرم لحيتك
+وكن رجلا...
+اتذكر اياما خلت... ؟
+لانني نسيت يوما قضيته معك
+ومحوت ذاكرة وانطلقت بدونك`,
+    strophes: [
+      { glose: { ar: "ضوضاء", fr: "vacarme" },
+        ar: ["مجهول ربما", "وصمت أبدي دومًا", "وضوضاء تسكنني كلما", "أشعلت سيجارتي ليلًا"],
+        fr: ["Un inconnu, peut-être,", "un silence éternel, toujours,", "et un vacarme qui m'habite chaque fois", "que j'allume ma cigarette, la nuit."] },
+      { glose: { ar: "علام", fr: "de quoi" },
+        ar: ["تلومني علام...؟", "أوجدتني أفضل حالًا؟", "أم أنك أعرتني يومًا قلمًا", "أخاطبك فقُل لي لِمَ؟"],
+        fr: ["Tu me reproches quoi… ?", "M'as-tu trouvé en meilleur état ?", "Ou m'as-tu un jour prêté une plume ?", "Je te parle : dis-moi pourquoi ?"] },
+      { glose: { ar: "مكانك", fr: "ta place" },
+        ar: ["أم أنك تجيب مكاني فلماذا", "دعك... واترك مكانك", "إليك عني... وبالله عليك قُل لي"],
+        fr: ["Ou bien réponds-tu à ma place ? Alors pourquoi…", "laisse… et quitte ta place.", "Éloigne-toi de moi… et, par Dieu, dis-moi :"] },
+      { glose: { ar: "ظهرك", fr: "ton dos" },
+        ar: ["أهاتفتك يومًا فلم تزرني", "أم أنني احتجت لك", "فظهرك أدرت"],
+        fr: ["t'ai-je un jour appelé sans que tu viennes me voir ?", "ou ai-je eu besoin de toi", "pour que tu me tournes le dos ?"] },
+      { glose: { ar: "أطفالًا", fr: "des enfants" },
+        ar: ["كفاك لعبًا...", "لم نعد أطفالًا", "وأكرم لحيتك", "وكن رجلًا..."],
+        fr: ["Assez joué…", "nous ne sommes plus des enfants.", "Fais honneur à ta barbe,", "sois un homme…"] },
+      { glose: { ar: "محوت", fr: "effacé" },
+        ar: ["أتذكر أيامًا خلت... ؟", "لأنني نسيت يومًا قضيته معك", "ومحوت ذاكرة وانطلقت بدونك"],
+        fr: ["Te souviens-tu des jours passés… ?", "Moi, j'ai oublié chaque jour passé avec toi,", "j'ai effacé une mémoire et je suis parti sans toi."] },
     ],
   },
 ];

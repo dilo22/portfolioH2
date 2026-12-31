@@ -9,6 +9,7 @@
  * même pli (sauf si le mouvement est réduit).
  */
 import "@fontsource/amiri/arabic-400.css";
+import { publies } from "../../data/poemes";
 ---
 <a class="feuille" href="/entre-les-lignes/" data-feuille>
   <span class="feuille-ombre" aria-hidden="true"></span>
@@ -28,7 +29,7 @@ import "@fontsource/amiri/arabic-400.css";
   </svg>
   <span class="feuille-l">
     <span class="feuille-ar" lang="ar" dir="rtl">ما بين السطور</span>
-    <span class="feuille-fr">Entre les lignes : six textes écrits en arabe</span>
+    <span class="feuille-fr">Entre les lignes : {publies.length} textes écrits en arabe</span>
   </span>
 </a>
 
