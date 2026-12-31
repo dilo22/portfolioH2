@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Monde from "../components/monde/Monde.astro";
 import Ref from "../components/Ref.astro";
+import Feuille from "../components/monde/Feuille.astro";
 import { site, puissances } from "../data/site";
 import { chapitres } from "../data/chapitres";
 import { devProjets } from "../data/dev";
@@ -129,6 +130,7 @@ const donnees = {
           <h2 id="t-4" class="display">Mes poèmes quittent le cahier.</h2>
           <p class="fort"><em>En face,</em> une salle qui écoute.</p>
           <a class="lien-fleche" href="/origines/#microphone">Le micro</a>
+          <Feuille />
         </article>
       </div>
     </section>
