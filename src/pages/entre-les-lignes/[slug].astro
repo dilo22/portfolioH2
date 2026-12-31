@@ -1,0 +1,357 @@
+---
+/**
+ * ما بين السطور — une page de lecture.
+ * Ordinateur : le français à gauche, l'arabe à droite, chacun aligné vers le pli
+ * central ; une strophe = une rangée, donc les strophes restent alignées quel que
+ * soit leur nombre de lignes. Mobile : une langue à la fois, ou chaque strophe
+ * arabe suivie de sa traduction.
+ * Chaque texte a sa mise en scène (data-mise), toujours au service des mots :
+ * aucun mot arabe n'est découpé, aucun vers n'est caché au lecteur.
+ */
+import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/amiri/arabic-700.css";
+import "@fontsource/aref-ruqaa/arabic-700.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "../../styles/entre-les-lignes.css";
+import Base from "../../layouts/Base.astro";
+import { publies, type Poeme } from "../../data/poemes";
+
+export function getStaticPaths() {
+  return publies.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+interface Props { p: Poeme; i: number }
+const { p, i } = Astro.props;
+const prec = publies[i - 1];
+const suiv = publies[i + 1];
+const total = String(publies.length).padStart(2, "0");
+const chiffresAr = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
+
+/* 01 : le mot qui reste seul après la nuée des dictionnaires */
+const MOTS_CLES = { ar: "المشاعر", fr: "sentiments" };
+const NUEE = { ar: "المعاجم", fr: "dictionnaires" };
+const decoupe = (l: string, mot: string) => {
+  const k = l.indexOf(mot);
+  return k < 0 ? null : [l.slice(0, k), mot, l.slice(k + mot.length)];
+};
+const positionsNuee = [[4, -38], [58, -62], [22, 112], [70, 96], [38, -88], [86, 18], [10, 64], [48, 140]];
+
+/* 02 : chaque observation à sa place dans la fenêtre */
+const places = [0, 34, 12, 52, 22, 6, 44, 28, 58, 16];
+let k02 = 0;
+
+/* 06 : la dernière phrase, seule */
+const derniere = p.strophes.length - 1;
+const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j === derniere;
+---
+<Base
+  title={`${p.titreFr} — ${p.titreAr} · Entre les lignes`}
+  description={`« ${p.titreFr} » (${p.titreAr}), texte écrit en arabe par Hedil HIBA, à lire en arabe, en français ou dans les deux langues. ${p.theme}.`}
+  image="/og-entre-les-lignes.jpg"
+  type="article"
+  classe="page-ell page-lecture"
+>
+  <div class="ell-deplie">
+    <nav class="cadre ell-fil" aria-label="Fil d'Ariane">
+      <a class="ell-retour" href="/entre-les-lignes/"><span aria-hidden="true">←</span> Sommaire <span lang="ar" dir="rtl">ما بين السطور</span></a>
+      <a class="ell-retour" href="/#poesie">Le sentier</a>
+    </nav>
+
+    <header class="cadre ell-lt">
+      <p class="ell-k"><span>{p.n} / {total}</span> · <span>{p.theme}</span></p>
+      <h1 class="ell-lt-titre">
+        <span class="ell-lt-ar" lang="ar" dir="rtl">{p.titreAr}</span>
+        <span class="ell-lt-fr fr-l">{p.titreFr}</span>
+      </h1>
+    </header>
+
+    <div class="ell-outils" data-outils hidden>
+      <div class="cadre ell-outils-in">
+        <div class="ell-modes" role="group" aria-label="Langue de lecture">
+          <button type="button" data-mode-btn="ar" aria-pressed="false"><span lang="ar" dir="rtl">العربية</span></button>
+          <button type="button" data-mode-btn="fr" aria-pressed="false">Français</button>
+          <button type="button" data-mode-btn="bi" aria-pressed="true">Les deux</button>
+        </div>
+        <button type="button" class="ell-immersif" data-immersif aria-pressed="false"><span class="ell-imm-l">Lecture </span>immersive</button>
+      </div>
+    </div>
+
+    <article class:list={["lecture", `mise-${p.mise}`]} data-lecture data-mise={p.mise} data-mode="bi" aria-label={`${p.titreFr} — ${p.titreAr}`}>
+      {p.mise === "fenetre" && (
+        <div class="fenetre-w" aria-hidden="true">
+          <div class="fenetre-s">
+            <svg class="fenetre" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <rect x="1" y="1" width="98" height="98" /><path d="M50 1V99" />
+            </svg>
+            <div class="passants">
+              {[0, 1, 2, 3].map((n) => (
+                <svg class={`passant passant-${n}`} viewBox="0 0 12 30" style={`--d:${n * -11 - 3}s;--v:${46 + n * 9}s`}>
+                  <circle cx="6" cy="4" r="3" /><path d={n % 2 ? "M3 9h6l1 11H2zM4 20v9M8 20v9" : "M3.5 9h5l2 12h-9zM4.5 21l-1 8M7.5 21l1 8"} />
+                </svg>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {p.strophes.map((s, j) => (
+        <div
+          class:list={["strophe", { cle: s.cle, finale: finale(j), mer: s.mer }]}
+          id={`strophe-${j + 1}`}
+          data-strophe
+          data-temp={s.temp}
+        >
+          {p.mise === "scenario" && (
+            <p class="seq" aria-hidden="true">
+              <span>{finale(j) ? "Plan final" : `Séquence ${String(j + 1).padStart(2, "0")}`}</span>
+              <span lang="ar" dir="rtl">{finale(j) ? "المشهد الأخير" : `المشهد ${chiffresAr(j + 1)}`}</span>
+            </p>
+          )}
+          <p class="v fr fr-l" lang="fr">
+            {s.fr.map((l, n) => {
+              const c = s.cle ? decoupe(l, MOTS_CLES.fr) : null;
+              const x = p.mise === "fenetre" && j > 0 && j < 4 ? places[(n + j * 3) % places.length] : 0;
+              return (
+                <span class="vers" style={`--k:${n};--x:${x}`}>
+                  <span class="t">{c ? <>{c[0]}<span class="mot-cle">{c[1]}</span>{c[2]}</> : l}</span>
+                </span>
+              );
+            })}
+            {s.cle && <span class="nuee" aria-hidden="true">{positionsNuee.map(([x, y], n) => <span style={`--x:${x}%;--y:${y}%;--d:${n * 0.16}s`}>{NUEE.fr}</span>)}</span>}
+          </p>
+          <p class="v ar" lang="ar" dir="rtl">
+            {s.ar.map((l, n) => {
+              const c = s.cle ? decoupe(l, MOTS_CLES.ar) : null;
+              const x = p.mise === "fenetre" && j > 0 && j < 4 ? places[(n + j * 3 + 1) % places.length] : 0;
+              return (
+                <span class="vers" style={`--k:${n};--x:${x}`}>
+                  <span class="t">{c ? <>{c[0]}<span class="mot-cle">{c[1]}</span>{c[2]}</> : l}</span>
+                </span>
+              );
+            })}
+            {s.cle && <span class="nuee" aria-hidden="true">{positionsNuee.map(([x, y], n) => <span style={`--x:${x}%;--y:${y}%;--d:${n * 0.16}s`}>{NUEE.ar}</span>)}</span>}
+          </p>
+          {s.echo && <span class="marge echo" aria-hidden="true" lang="ar" dir="rtl" style={`--pos:${(j * 37) % 70}%`}>لن أملّ</span>}
+          {s.glose && (
+            <span class="marge glose" aria-hidden="true"><span lang="ar" dir="rtl">{s.glose.ar}</span><span>{s.glose.fr}</span></span>
+          )}
+          {s.mer && (
+            <svg class="marge vague" viewBox="0 0 24 200" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M12 0C22 18 2 32 12 50S22 82 12 100 2 132 12 150 22 182 12 200" />
+            </svg>
+          )}
+        </div>
+      ))}
+    </article>
+
+    {p.mise === "fenetre" && (
+      <aside class="cadre passerelle" aria-label="Voir aussi">
+        <p class="fr-l">Regarder ceux qu’on croise sans les voir : c’est aussi le sujet d’<a href="/laboratoire/graphisme/invisibles/">Invisibles</a>, une campagne graphique du laboratoire.</p>
+      </aside>
+    )}
+
+    <footer class="cadre ell-pied">
+      {p.notes && p.notes.length > 0 && (
+        <section class="ell-notes" aria-labelledby="ell-notes-t">
+          <h2 id="ell-notes-t" class="ell-k">Notes de traduction</h2>
+          <ol>{p.notes.map((n) => <li class="fr-l"><em>{n.renvoi}</em> — {n.texte}</li>)}</ol>
+        </section>
+      )}
+
+      {p.audio && (
+        <section class="ell-audio" aria-labelledby="ell-audio-t">
+          <h2 id="ell-audio-t" class="ell-k">À voix haute</h2>
+          <audio controls preload="none" src={p.audio}></audio>
+        </section>
+      )}
+      {p.manuscrit && (
+        <figure class="ell-manuscrit"><img src={p.manuscrit.src} alt={p.manuscrit.alt} loading="lazy" /><figcaption class="ell-k">Le manuscrit</figcaption></figure>
+      )}
+
+      <details class="ell-original">
+        <summary class="ell-k">Le texte tel qu’il a été tapé <span lang="ar" dir="rtl">النص الأصلي</span></summary>
+        <pre lang="ar" dir="rtl">{p.original}</pre>
+        <p class="ell-k ell-original-n">Sans correction. La version lue plus haut corrige seulement l’orthographe (hamza, tā’ marbūṭa, coquilles).</p>
+      </details>
+
+      <nav class="ell-suite" aria-label="Autres textes">
+        {prec ? <a href={`/entre-les-lignes/${prec.slug}/`} rel="prev"><span class="ell-k">← {prec.n}</span><span class="fr-l">{prec.titreFr}</span><span lang="ar" dir="rtl">{prec.titreAr}</span></a> : <span></span>}
+        <a href="/entre-les-lignes/" class="ell-suite-som ell-k">Sommaire</a>
+        {suiv ? <a href={`/entre-les-lignes/${suiv.slug}/`} rel="next" class="ell-suite-n"><span class="ell-k">{suiv.n} →</span><span class="fr-l">{suiv.titreFr}</span><span lang="ar" dir="rtl">{suiv.titreAr}</span></a> : <a href="/#poesie" class="ell-suite-n"><span class="ell-k">Retour →</span><span class="fr-l">Le sentier, étape 4</span></a>}
+      </nav>
+    </footer>
+
+    <button type="button" class="ell-quitter" data-quitter hidden>Quitter la lecture immersive <span class="ell-k">Échap</span></button>
+  </div>
+</Base>
+
+<script>
+  import { initLecture } from "../../scripts/entre-les-lignes";
+  initLecture();
+</script>
+
+<style>
+  .ell-fil { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; }
+  .ell-lt { display: grid; justify-items: center; text-align: center; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3rem); }
+  .ell-lt-titre { display: grid; gap: 0.2rem; margin-top: 1rem; font-weight: 400; }
+  .ell-lt-ar { font-weight: 700; font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem); line-height: 1.45; }
+  .ell-lt-fr { font-style: italic; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); color: var(--ell-bleu); line-height: 1.15; }
+
+  /* La barre de lecture */
+  .ell-outils { position: sticky; top: var(--header-h); z-index: 20; background: color-mix(in srgb, var(--ell-papier) 94%, transparent); border-block: 1px solid var(--filet); }
+  .ell-outils-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; }
+  .ell-modes { display: flex; border: 1px solid var(--ell-encre); }
+  .ell-modes button, .ell-immersif, .ell-quitter { font: inherit; font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.05em; background: none; color: var(--ell-encre); border: 0; padding: 0.55rem 0.9rem; cursor: pointer; min-height: 2.75rem; }
+  .ell-modes button + button { border-inline-start: 1px solid var(--ell-encre); }
+  .ell-modes button [lang="ar"] { font-size: 1.05rem; line-height: 1; text-transform: none; }
+  .ell-modes button[aria-pressed="true"] { background: var(--ell-encre); color: var(--ell-papier); }
+  .ell-immersif { border: 1px solid var(--ell-encre); }
+  .ell-immersif:hover, .ell-modes button:hover:not([aria-pressed="true"]) { color: var(--ell-rouge); }
+  .ell-modes button:focus-visible, .ell-immersif:focus-visible, .ell-quitter:focus-visible { outline: 3px solid var(--ell-rouge); outline-offset: 2px; }
+
+  /* La lecture */
+  .lecture { --ecart: var(--gouttiere-c); --col: minmax(0, 36rem); position: relative; max-width: var(--max); margin-inline: auto; padding: clamp(2rem, 6vw, 4.5rem) var(--marge) clamp(4rem, 10vw, 7rem); }
+  .strophe { position: relative; display: grid; grid-template-columns: 1fr var(--ecart) 1fr; align-items: start; padding-block: clamp(0.9rem, 2vw, 1.5rem); scroll-margin-top: calc(var(--header-h) + 4rem); }
+  .v { margin: 0; padding: 0.35rem 0.6rem; transition: background-color 0.35s; }
+  .vers { display: block; }
+  .fr { grid-column: 1; grid-row: 2; text-align: end; font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); line-height: 1.5; color: var(--ell-bleu); }
+  .ar { grid-column: 3; grid-row: 2; text-align: end; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.85; color: var(--ell-encre); }
+  .seq { grid-column: 1 / -1; grid-row: 1; }
+  .marge { grid-column: 2; grid-row: 2; }
+  /* Au survol d'une langue, l'autre se signale */
+  .strophe:has(.ar:hover) .fr, .strophe:has(.fr:hover) .ar { background-color: var(--ell-papier-2); }
+
+  .lecture[data-mode="ar"] .strophe, .lecture[data-mode="fr"] .strophe { grid-template-columns: 1fr var(--col) 1fr; }
+  .lecture[data-mode="ar"] .ar, .lecture[data-mode="fr"] .fr { grid-column: 2; text-align: start; }
+  .lecture[data-mode="ar"] .fr, .lecture[data-mode="fr"] .ar { display: none; }
+  .lecture[data-mode="ar"] .marge, .lecture[data-mode="fr"] .marge { grid-column: 3; justify-self: start; margin-inline-start: 1.5rem; }
+
+  /* Les annotations de marge */
+  .echo, .glose { align-self: start; justify-self: center; text-align: center; color: var(--ell-graphite); pointer-events: none; }
+  .echo { margin-top: var(--pos); font-size: 1.05rem; opacity: 0; transition: opacity 1.6s; }
+  :global(html:not(.js)) .echo, :global([data-mouvement="reduit"]) .echo, .strophe.vue .echo { opacity: 1; }
+  .glose { display: grid; gap: 0.1rem; font-family: var(--f-mono); font-size: 0.72rem; line-height: 1.3; color: var(--ell-rouge); border-top: 1px solid currentColor; padding-top: 0.3rem; max-width: 9rem; }
+  .glose [lang="ar"] { font-size: 1rem; line-height: 1.4; }
+
+  /* ── 01 · La répétition ── */
+  .mise-repetition .cle .v { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.3rem); }
+  .mise-repetition .cle .ar { font-size: clamp(1.9rem, 1.4rem + 1.7vw, 3rem); }
+  .mise-repetition .cle { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .v { position: relative; }
+  .nuee { position: absolute; inset: 0; pointer-events: none; }
+  .nuee span { position: absolute; inset-inline-start: var(--x); top: var(--y); white-space: nowrap; font-size: 0.8em; color: var(--ell-graphite); opacity: 0; }
+  @keyframes ell-nuee { 0% { opacity: 0; } 25%, 65% { opacity: 0.5; } 100% { opacity: 0; } }
+  :global(html.js:not([data-mouvement="reduit"])) .cle.vue .nuee span { animation: ell-nuee 3s var(--d) both; }
+  .mot-cle { transition: color 1.2s 2.4s; }
+  .cle.vue .mot-cle, :global([data-mouvement="reduit"]) .mot-cle, :global(html:not(.js)) .mot-cle { color: var(--ell-rouge); }
+
+  /* ── 02 · La fenêtre ── */
+  .mise-fenetre .v { text-align: start; }
+  .mise-fenetre .vers { padding-inline-start: calc(var(--x) * 0.6%); }
+  :global(html.js:not([data-mouvement="reduit"])) .mise-fenetre .strophe:not(.vue) .vers { opacity: 0.35; }
+  .mise-fenetre .vers { transition: opacity 0.9s calc(var(--k) * 0.45s); }
+  .fenetre-w { position: absolute; inset: 0; pointer-events: none; }
+  .fenetre-s { position: sticky; top: calc(var(--header-h) + 3.5rem); height: calc(100vh - var(--header-h) - 5rem); margin-inline: calc(var(--marge) * 0.35); }
+  .fenetre { width: 100%; height: 100%; fill: none; stroke: var(--filet); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .fenetre * { vector-effect: non-scaling-stroke; }
+  .passants { position: absolute; left: 0; right: 0; bottom: 1px; height: 4.2rem; overflow: hidden; }
+  .passant { position: absolute; bottom: 0; left: 0; width: 1.4rem; height: 3.5rem; fill: var(--ell-encre); fill-opacity: 0.16; stroke: none; transform: translateX(-3rem); }
+  .passant-1, .passant-3 { height: 3rem; }
+  @keyframes ell-passer { from { transform: translateX(-3rem); } to { transform: translateX(calc(100vw + 3rem)); } }
+  @keyframes ell-passer-r { from { transform: translateX(calc(100vw + 3rem)); } to { transform: translateX(-3rem); } }
+  :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant { animation: ell-passer var(--v) linear var(--d) infinite; }
+  :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant-1, :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant-2 { animation-name: ell-passer-r; }
+  :global([data-mouvement="reduit"]) .passants, :global(html:not(.js)) .passants { display: none; }
+  .passerelle { max-width: 44rem; margin-top: -2rem; margin-bottom: 3rem; text-align: center; }
+  .passerelle p { font-style: italic; font-size: 1.25rem; color: var(--ell-graphite); }
+  .passerelle a { color: var(--ell-encre); text-underline-offset: 0.2em; }
+
+  /* ── 03 · Le scénario ── */
+  .seq { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ell-graphite); border-top: 1px dashed var(--filet); padding-top: 0.5rem; margin: 0 0 0.6rem; }
+  .seq [lang="ar"] { font-size: 1rem; text-transform: none; letter-spacing: 0; }
+  .mise-scenario .strophe:not(.finale) .v::before { content: ""; position: absolute; top: 0; width: 0.8rem; height: 0.8rem; border-top: 1px solid var(--ell-graphite); }
+  .mise-scenario .strophe:not(.finale) .fr::before { left: 0; border-left: 1px solid var(--ell-graphite); }
+  .mise-scenario .strophe:not(.finale) .ar::before { right: 0; border-right: 1px solid var(--ell-graphite); }
+  .mise-scenario .finale { margin-top: clamp(3rem, 8vw, 6rem); margin-inline: calc(50% - 50vw); padding: clamp(6rem, 16vh, 10rem) calc(50vw - 50%); }
+  .mise-scenario .finale .seq { border-top-color: transparent; }
+  .mise-scenario .finale::before, .mise-scenario .finale::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: var(--ell-encre); transition: height 1.4s var(--ease); }
+  .mise-scenario .finale::before { top: 0; }
+  .mise-scenario .finale::after { bottom: 0; }
+  .mise-scenario .finale.vue::before, .mise-scenario .finale.vue::after, :global([data-mouvement="reduit"]) .mise-scenario .finale::before, :global([data-mouvement="reduit"]) .mise-scenario .finale::after, :global(html:not(.js)) .mise-scenario .finale::before, :global(html:not(.js)) .mise-scenario .finale::after { height: clamp(3rem, 11vh, 7rem); }
+  .mise-scenario .finale .vers:last-child { margin-top: 1.4em; font-size: 1.2em; }
+  :global(html.js:not([data-mouvement="reduit"])) .mise-scenario .finale:not(.vue) .vers:last-child { opacity: 0; }
+  .mise-scenario .finale .vers:last-child { transition: opacity 1.6s 1.6s; }
+
+  /* ── 04 · La guerre froide ── */
+  .mise-tension .strophe { transition: grid-template-columns 1.4s var(--ease); }
+  .mise-tension[data-temp="froid"] { --ecart: clamp(6rem, 22vw, 22rem); }
+  .mise-tension[data-temp="feu"] { --ecart: 1.5rem; }
+  .mise-tension .strophe[data-temp="froid"] .v { color: var(--ell-graphite); }
+  .mise-tension .strophe[data-temp="feu"] .ar { color: var(--ell-encre); }
+  .mise-tension .strophe[data-temp="feu"] .fr { color: var(--ell-bleu); }
+  .mise-tension[data-mode="ar"] .strophe[data-temp="froid"] .v, .mise-tension[data-mode="fr"] .strophe[data-temp="froid"] .v { padding-inline-start: clamp(1rem, 6vw, 5rem); }
+  :global([data-mouvement="reduit"]) .mise-tension .strophe { transition: none; }
+
+  /* ── 05 · Je veux écrire : ratures et caviardages qui cèdent à la lecture ── */
+  .mise-rature { --ecart: clamp(6rem, 11vw, 10rem); }
+  .mise-rature .t { transition: text-decoration-color 0.8s calc(0.3s + var(--k) * 0.35s), background-color 0.9s calc(0.3s + var(--k) * 0.35s), color 0.9s calc(0.3s + var(--k) * 0.35s); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  :global(html.js:not([data-mouvement="reduit"])) .mise-rature .strophe:not(.vue) .vers:nth-child(odd) .t { text-decoration: line-through 2px var(--ell-rouge); }
+  :global(html.js:not([data-mouvement="reduit"])) .mise-rature .strophe:not(.vue) .vers:nth-child(even) .t { background-color: var(--ell-encre); color: transparent; }
+  .mise-rature .strophe.vue .t { text-decoration: line-through 2px transparent; }
+
+  /* ── 06 · Le matin ── */
+  .mise-matin { --matin: color-mix(in oklab, #f8f6f0 calc(var(--aube, 1) * 100%), #d6d0bf); background: var(--matin); box-shadow: 0 0 0 100vmax var(--matin); clip-path: inset(0 -100vmax); }
+  .vague { width: 1.6rem; height: 100%; min-height: 8rem; fill: none; stroke: var(--ell-bleu); stroke-width: 1.2; vector-effect: non-scaling-stroke; justify-self: center; overflow: visible; }
+  .vague path { stroke-dasharray: 1; stroke-dashoffset: var(--trace, 0); }
+  .mise-matin .finale { grid-template-columns: 1fr; justify-items: center; min-height: 70vh; align-content: center; text-align: center; margin-top: 3rem; }
+  .mise-matin .finale .v { grid-column: 1; text-align: center; }
+  .mise-matin .finale .ar { grid-row: 2; font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); }
+  .mise-matin .finale .fr { grid-row: 3; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem); font-style: italic; }
+  .lecture[data-mode="ar"].mise-matin .finale .ar, .lecture[data-mode="fr"].mise-matin .finale .fr { grid-column: 1; }
+
+  /* Pied de page de la lecture */
+  .ell-pied { max-width: 56rem; display: grid; gap: 2.5rem; padding-bottom: clamp(4rem, 10vw, 7rem); }
+  .ell-notes ol { margin: 0.8rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.6rem; }
+  .ell-notes li { font-size: 1.15rem; line-height: 1.45; }
+  .ell-original { border-top: 1px solid var(--filet); padding-top: 1rem; }
+  .ell-original summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; }
+  .ell-original summary [lang="ar"] { font-size: 1.05rem; text-transform: none; }
+  .ell-original pre { white-space: pre-wrap; font-family: var(--f-ar); font-size: 1.25rem; line-height: 1.9; margin: 1.2rem 0 0; padding: 1.2rem 1.4rem; background: var(--ell-papier-2); color: var(--ell-encre); }
+  .ell-original-n { margin-top: 0.6rem; text-transform: none; letter-spacing: 0; }
+  .ell-suite { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1.5rem; border-top: 1px solid var(--ell-encre); padding-top: 1.4rem; }
+  .ell-suite a { text-decoration: none; display: grid; gap: 0.15rem; }
+  .ell-suite a:hover .fr-l { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ell-suite .fr-l { font-size: 1.3rem; font-style: italic; color: var(--ell-bleu); }
+  .ell-suite [lang="ar"] { font-size: 1.3rem; }
+  .ell-suite-som { align-self: center; text-decoration: underline !important; text-underline-offset: 0.25em; }
+  .ell-suite-n { text-align: end; justify-items: end; }
+
+  /* Lecture immersive : il ne reste que le texte */
+  :global(html.ell-immersif .site-header), :global(html.ell-immersif .site-footer), :global(html.ell-immersif .ell-fil), :global(html.ell-immersif .ell-outils), :global(html.ell-immersif .ell-pied), :global(html.ell-immersif .passerelle) { display: none !important; }
+  :global(html.ell-immersif) .lecture { padding-top: 3rem; }
+  :global(html.ell-immersif) .fenetre-s { top: 2rem; height: calc(100vh - 4rem); }
+  .ell-quitter[hidden] { display: none; }
+  .ell-quitter { position: fixed; top: 1rem; right: 1rem; z-index: 80; border: 1px solid var(--ell-encre); background: var(--ell-papier); display: inline-flex; gap: 0.6rem; align-items: baseline; }
+
+  @media (max-width: 760px) {
+    .strophe { display: flex; flex-direction: column; align-items: stretch; padding-block: 1rem; }
+    .seq { order: 0; } .ar { order: 1; } .fr { order: 2; } .marge { order: 3; }
+    .v { padding: 0.2rem 0; text-align: start !important; }
+    .lecture[data-mode="bi"] .fr { margin-top: 0.35rem; padding-inline-start: 0.9rem; border-inline-start: 1px solid var(--filet); }
+    .marge { display: block; margin: 0.6rem 0 0; max-width: none; justify-self: auto; text-align: start; }
+    .echo { display: none; }
+    .vague { display: none; }
+    .glose { grid-template-columns: auto auto; justify-content: start; gap: 0.75rem; }
+    .mise-fenetre .vers { padding-inline-start: calc(var(--x) * 0.3%); }
+    .mise-scenario .finale { margin-inline: calc(-1 * var(--marge)); padding: 5rem var(--marge); }
+    .mise-scenario .strophe:not(.finale) .v::before { display: none; }
+    .mise-matin .finale .v { text-align: center !important; }
+    .ell-outils-in { gap: 0.5rem; }
+    .ell-imm-l { display: none; }
+    .ell-modes button, .ell-immersif { padding-inline: 0.6rem; }
+    .ell-suite { grid-template-columns: 1fr 1fr; }
+    .ell-suite-som { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+    .fenetre-s { margin-inline: 0.5rem; }
+  }
+</style>

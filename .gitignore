@@ -6,3 +6,6 @@ archives/
 .env
 .env.*
 !.env.example
+
+# Brouillons de poèmes : textes privés, jamais versionnés
+docs/entre-les-lignes/brouillons.md

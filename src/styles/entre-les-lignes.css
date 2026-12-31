@@ -1,0 +1,43 @@
+/*
+ * ما بين السطور — ENTRE LES LIGNES
+ * Un carnet : le papier et l'encre de H², une encre bleue pour la traduction,
+ * le rouge de correction réservé aux annotations. L'arabe (Amiri) n'est jamais
+ * espacé ni découpé ; le français (Cormorant Garamond) lui répond en miroir.
+ */
+.page-ell {
+  --ell-papier: var(--ivoire);
+  --ell-papier-2: var(--papier);
+  --ell-encre: var(--encre);
+  --ell-bleu: #243d73;
+  --ell-graphite: var(--graphite);
+  --ell-rouge: var(--vermillon-texte);
+  --f-ar: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+  --f-ruqaa: "Aref Ruqaa", "Amiri", serif;
+  --f-fr: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
+  --gouttiere-c: clamp(2.5rem, 7vw, 8rem);
+  background: var(--ell-papier);
+}
+
+.page-ell [lang="ar"] { font-family: var(--f-ar); letter-spacing: 0; word-spacing: normal; font-feature-settings: normal; text-transform: none; }
+.page-ell .fr-l { font-family: var(--f-fr); }
+.ell-k { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ell-graphite); }
+.ell-k [lang="ar"] { font-size: 1.15rem; text-transform: none; }
+
+/* Le pli central : la marge où les deux langues se rencontrent */
+.ell-pli { position: relative; }
+.ell-pli::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+  background: var(--filet); pointer-events: none;
+}
+
+/* Retour au sentier, toujours à portée */
+.ell-retour { display: inline-flex; gap: 0.5em; align-items: baseline; font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; }
+.ell-retour:hover { color: var(--ell-rouge); }
+
+/* Déploiement du papier à l'arrivée (depuis la feuille de l'accueil) */
+@keyframes ell-deplier { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+html.js:not([data-mouvement="reduit"]) .ell-deplie { animation: ell-deplier 0.9s var(--ease) both; }
+
+@media (max-width: 760px) {
+  .ell-pli::before { display: none; }
+}

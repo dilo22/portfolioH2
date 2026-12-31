@@ -59,6 +59,9 @@ let petales = "";
 for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; petales += `M${F(RO[0])} ${F(RO[1])}L${F(RO[0] + Math.cos(a) * 0.4)} ${F(RO[1] + Math.sin(a) * 0.4)}`; }
 const rosette = { fond: cercle(RO[0], RO[1], 0.42), coeur: cercle(RO[0], RO[1], 0.17), petales, rubans: P([[RO[0] - 0.22, RO[1] + 0.25], [RO[0] - 0.06, RO[1] + 0.3], [RO[0] - 0.16, RO[1] + 1.2], [RO[0] - 0.3, RO[1] + 1.05], [RO[0] - 0.44, RO[1] + 1.16]]) + P([[RO[0] + 0.06, RO[1] + 0.3], [RO[0] + 0.22, RO[1] + 0.25], [RO[0] + 0.45, RO[1] + 1.1], [RO[0] + 0.3, RO[1] + 1.0], [RO[0] + 0.2, RO[1] + 1.16]]) };
 const tabouret = { assise: `M${F(MX - 9.4)} ${F(Y - 2.9)}h2.6`, pieds: `M${F(MX - 9.2)} ${F(Y)}L${F(MX - 9)} ${F(Y - 2.9)}M${F(MX - 6.9)} ${F(Y)}L${F(MX - 7.1)} ${F(Y - 2.9)}M${F(MX - 8.1)} ${F(Y - 0.2)}V${F(Y - 2.9)}M${F(MX - 9.05)} ${F(Y - 1.1)}h2.1` };
+// la feuille pliée, tombée au pied du pupitre (elle mène à « Entre les lignes »)
+const FX = LX + 2.4;
+const feuilleSol = { papier: P([[FX, Y], [FX + 0.8, Y - 0.95], [FX + 1.75, Y]]), pli: `M${F(FX + 0.8)} ${F(Y - 0.95)}L${F(FX + 0.92)} ${F(Y)}`, mots: `M${F(FX + 1.0)} ${F(Y - 0.55)}l0.45 0.32M${F(FX + 1.08)} ${F(Y - 0.3)}l0.4 0.25` };
 const verre = { forme: P([[MX - 8.7, Y - 2.95], [MX - 8.1, Y - 2.95], [MX - 8.18, Y - 3.95], [MX - 8.62, Y - 3.95]]), eau: `M${F(MX - 8.66)} ${F(Y - 3.5)}h0.52` };
 
 /* médaillon D : le livre ouvert et la rosette, de face */
@@ -90,7 +93,7 @@ const rosetteM = { petales: petM, fond: cercle(RC[0], RC[1], 1.02), coeur: cercl
     <path d={pupitre.tablette} class="bois-c" /><path d={pupitre.chant} class="fil-fin" />
     <path d={livre.couv} class="couv-livre" /><path d={livre.pages} class="toile contour-p" /><path d={livre.tranche + livre.signet + livre.feuillets} class="fil-fin" />
     <path d={rosette.rubans} class="vermillon-plein" /><path d={rosette.fond} class="toile contour-p" /><path d={rosette.petales} class="fil-fin" /><path d={rosette.coeur} class="vermillon-plein" />
-    <path d={tabouret.pieds + tabouret.assise} class="fil" /><path d={verre.forme} class="lanterne-verre" /><path d={verre.eau} class="fil-fin" />
+    <path d={tabouret.pieds + tabouret.assise} class="fil" /><path d={feuilleSol.papier} class="toile contour-p" /><path d={feuilleSol.pli + feuilleSol.mots} class="fil-fin" /><path d={verre.forme} class="lanterne-verre" /><path d={verre.eau} class="fil-fin" />
     <text class="legende-fig" x={MX - 4} y={Y + 2.6}>fig. 5 — le micro</text>
   </g>
 ) : (
