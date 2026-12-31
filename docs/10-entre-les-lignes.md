@@ -24,10 +24,10 @@ Les traductions françaises sont des propositions : elles ne sont attribuées à
 ### 01 · لن أملّ — Je ne me lasserai pas
 - كم أؤمن → **كما** أؤمن ; لا عرف → **لا أعرف**.
 - « كيف الحب » : sens incertain (كيف أحب ?), laissé tel quel, traduit prudemment.
-- Strophe sur Israël, Jérusalem, le Dôme du Rocher et « أستوطن » : conservée intégralement, à confirmer pour une publication.
+- Strophe sur Israël, Jérusalem et le Dôme du Rocher : conservée, à confirmer.
+- Retirés à la demande de l'autrice (texte original compris) : la strophe « سأكافح حتى أُقبّل شفاهك… وأستوطن فيه » et la strophe « سهران.. سهرت الليالي… وأهملت دراستي.. ».
 - « قيس » : Qays (Majnûn Laylâ) ou allusion à « التطبيع خيانة عظمى » ? Traduit par Qays seul ; rien n'est affirmé publiquement.
 - « تركك شرك » (te quitter serait du shirk) : image religieuse forte, conservée.
-- Vers intimes (lèvres, « نهديك ») : conservés, à confirmer.
 
 ### 02 · أنظر من بعيد — J'observe de loin
 - وعاشقين → **وعاشقان** (grammaire, facultatif).
@@ -38,6 +38,7 @@ Les traductions françaises sont des propositions : elles ne sont attribuées à
 - Échos coraniques (« إن مع العسر يسرا », اللوح المحفوظ) : traduits sans commentaire ; le « scénariste » final est rendu avec une majuscule respectueuse.
 
 ### 04 · الحرب الباردة — La guerre froide
+- « والسجائر لا تضر / إذا لم تحترق » : traduit « tant qu'on ne les allume pas » (sens validé par l'autrice : sans être allumées, elles ne font pas de mal).
 - **« دار » → « نار » (feu), aux 3 occurrences : correction de sens, la plus importante à valider.**
 - تشعلين → تشعلي ; يملئها → يملؤها ; كان تقول → كأن تقول.
 - تتجمد : genre ambigu (toi au féminin / elle), conservé.

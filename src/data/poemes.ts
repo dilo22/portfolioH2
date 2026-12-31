@@ -62,7 +62,7 @@ export type Poeme = {
 /** Phrase d'ouverture de la rubrique (poème 01). */
 export const ouverture = {
   ar: ["سأختلق المعاجم", "لكنني لن أختلق المشاعر"],
-  fr: ["J'inventerai des dictionnaires entiers,", "mais je n'inventerai jamais mes sentiments."],
+  fr: ["J'inventerai des dictionnaires entiers,", "mais je n'inventerai jamais des sentiments."],
 };
 
 /**
@@ -82,7 +82,7 @@ export const poemes: Poeme[] = [
     theme: "Persévérance, amour, répétition",
     mise: "repetition",
     statut: "publie",
-    fragment: { ar: "سأختلق المعاجم / لكنني لن أختلق المشاعر", fr: "J'inventerai des dictionnaires entiers, mais je n'inventerai jamais mes sentiments." },
+    fragment: { ar: "سأختلق المعاجم / لكنني لن أختلق المشاعر", fr: "J'inventerai des dictionnaires entiers, mais je n'inventerai jamais des sentiments." },
     original: `لن أمل مادام القلب ينبض
 لن أمل مادمت أستيقظ صباحا
 لن أمل مادام الربّ في الوجود
@@ -103,10 +103,6 @@ export const poemes: Poeme[] = [
 لكنني لن اختلق المشاعر
 وان كانت الكلمات بلا جدوى
 لما كان القرآن اعظم ما في الوجود
-ساكافح حتى اقبل شفاهك من جديد
-ساواصل حتى اداعب نهديك
-سأحارب حتى اسكن قلبك
-وأستوطن فيه
 ان كنت إسرائيل
 فسأحتل قدسك كله
 وارفع علمي في قبة الصخرة
@@ -131,9 +127,6 @@ export const poemes: Poeme[] = [
 التطبيع خيانة عظمى
 فساقول تركك شرك
 أعوذ بالله
-سهران.. سهرت الليالي
-نقص وزني..
-واهملت دراستي..
 انت من اراك..
 انت من اريد..
 ولن أملّ...
@@ -152,11 +145,9 @@ export const poemes: Poeme[] = [
         fr: ["Je crois en toi", "comme je crois au renouveau.", "Si rien ne pouvait se réparer,", "Dieu n'aurait pas pardonné à Adam."] },
       { cle: true,
         ar: ["سأحارب بالكلمات", "سأكتب لآخر النفس", "سأختلق المعاجم", "لكنني لن أختلق المشاعر"],
-        fr: ["Je me battrai avec des mots,", "j'écrirai jusqu'au dernier souffle.", "J'inventerai des dictionnaires entiers,", "mais je n'inventerai jamais mes sentiments."] },
+        fr: ["Je me battrai avec des mots,", "j'écrirai jusqu'au dernier souffle.", "J'inventerai des dictionnaires entiers,", "mais je n'inventerai jamais des sentiments."] },
       { ar: ["وإن كانت الكلمات بلا جدوى", "لَما كان القرآن أعظم ما في الوجود"],
         fr: ["Et si les mots ne servaient à rien,", "le Coran ne serait pas ce qui existe de plus grand."] },
-      { ar: ["سأكافح حتى أُقبّل شفاهك من جديد", "سأواصل حتى أداعب نهديك", "سأحارب حتى أسكن قلبك", "وأستوطن فيه"],
-        fr: ["Je lutterai jusqu'à embrasser de nouveau tes lèvres,", "je continuerai jusqu'à caresser tes seins,", "je me battrai jusqu'à habiter ton cœur", "et m'y implanter."] },
       { ar: ["إن كنتِ إسرائيل", "فسأحتل قدسك كله", "وأرفع علمي في قبة الصخرة"],
         fr: ["Si tu étais Israël,", "j'occuperais ta Jérusalem tout entière", "et je hisserais mon drapeau sur le Dôme du Rocher."] },
       { ar: ["إن قال مارسيل خليفة", "أحنّ إلى خبز أمي", "فأنا أحنّ إلى لمسة منك", "أحنّ إلى ابتسامتك", "أحنّ إلى عناقك"],
@@ -172,8 +163,6 @@ export const poemes: Poeme[] = [
         fr: ["Je t'ai enfin trouvée, je ne chercherai plus.", "Même à mon dernier souffle, je réessaierai avec toi."] },
       { ar: ["إن قال قيس في الثواني المتبقية...", "التطبيع خيانة عظمى", "فسأقول تركك شرك", "أعوذ بالله"],
         fr: ["Si Qays, dans les dernières secondes, a dit…", "« La normalisation est une haute trahison »,", "moi je dirai : te quitter serait de l'idolâtrie.", "Dieu m'en préserve."] },
-      { ar: ["سهران.. سهرت الليالي", "نقص وزني..", "وأهملت دراستي.."],
-        fr: ["Éveillé… j'ai passé des nuits blanches,", "j'ai maigri…", "j'ai délaissé mes études…"] },
       { echo: true,
         ar: ["أنت من أراك..", "أنت من أريد..", "ولن أملّ...", "لن أملّ.."],
         fr: ["C'est toi que je vois…", "c'est toi que je veux…", "et je ne me lasserai pas…", "je ne me lasserai pas…"] },
@@ -310,7 +299,7 @@ export const poemes: Poeme[] = [
         fr: ["Mais garde-toi d'allumer un feu sans fin :", "le feu, à lui seul, dévore tout,", "et il est si grand qu'il n'a pas d'ombre."] },
       { temp: "feu",
         ar: ["والسجائر لا تضر", "إذا لم تحترق"],
-        fr: ["Et les cigarettes ne font aucun mal", "tant qu'elles ne brûlent pas."] },
+        fr: ["Et les cigarettes ne font aucun mal", "tant qu'on ne les allume pas."] },
       { temp: "tiede",
         ar: ["دعي الأجواء معتدلة", "لا إفراط ولا تفريط"],
         fr: ["Laisse le climat tempéré :", "ni trop, ni trop peu."] },
