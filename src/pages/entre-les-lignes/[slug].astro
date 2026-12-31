@@ -11,9 +11,9 @@
 import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri/arabic-700.css";
 import "@fontsource/aref-ruqaa/arabic-700.css";
-import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/eb-garamond/400.css";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/eb-garamond/400-italic.css";
 import "../../styles/entre-les-lignes.css";
 import Base from "../../layouts/Base.astro";
 import { publies, type Poeme } from "../../data/poemes";
@@ -213,7 +213,7 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
   /* La lecture */
   .lecture { --ecart: var(--gouttiere-c); --col: minmax(0, 36rem); position: relative; max-width: var(--max); margin-inline: auto; padding: clamp(2rem, 6vw, 4.5rem) var(--marge) clamp(4rem, 10vw, 7rem); }
   .strophe { position: relative; display: grid; grid-template-columns: 1fr var(--ecart) 1fr; align-items: start; padding-block: clamp(0.9rem, 2vw, 1.5rem); scroll-margin-top: calc(var(--header-h) + 4rem); }
-  .v { margin: 0; padding: 0.35rem 0.6rem; transition: background-color 0.35s; }
+  .v { margin: 0; padding: 0.35rem 0.6rem; }
   .vers { display: block; }
   .fr { grid-column: 1; grid-row: 2; text-align: end; font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); line-height: 1.5; color: var(--ell-bleu); }
   .ar { grid-column: 3; grid-row: 2; text-align: end; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.85; color: var(--ell-encre); }
@@ -229,8 +229,7 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
 
   /* Les annotations de marge */
   .echo, .glose { align-self: start; justify-self: center; text-align: center; color: var(--ell-graphite); pointer-events: none; }
-  .echo { margin-top: var(--pos); font-size: 1.05rem; opacity: 0; transition: opacity 1.6s; }
-  :global(html:not(.js)) .echo, :global([data-mouvement="reduit"]) .echo, .strophe.vue .echo { opacity: 1; }
+  .echo { margin-top: var(--pos); font-size: 1.05rem; }
   .glose { display: grid; gap: 0.1rem; font-family: var(--f-mono); font-size: 0.72rem; line-height: 1.3; color: var(--ell-rouge); border-top: 1px solid currentColor; padding-top: 0.3rem; max-width: 9rem; }
   .glose [lang="ar"] { font-size: 1rem; line-height: 1.4; }
 
@@ -240,17 +239,10 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
   .mise-repetition .cle { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   .v { position: relative; }
   .nuee { position: absolute; inset: 0; pointer-events: none; }
-  .nuee span { position: absolute; inset-inline-start: var(--x); top: var(--y); white-space: nowrap; font-size: 0.8em; color: var(--ell-graphite); opacity: 0; }
-  @keyframes ell-nuee { 0% { opacity: 0; } 25%, 65% { opacity: 0.5; } 100% { opacity: 0; } }
-  :global(html.js:not([data-mouvement="reduit"])) .cle.vue .nuee span { animation: ell-nuee 3s var(--d) both; }
-  .mot-cle { transition: color 1.2s 2.4s; }
-  .cle.vue .mot-cle, :global([data-mouvement="reduit"]) .mot-cle, :global(html:not(.js)) .mot-cle { color: var(--ell-rouge); }
+  .nuee { display: none; }
+  .mot-cle { color: var(--ell-rouge); }
 
   /* ── 02 · La fenêtre ── */
-  .mise-fenetre .v { text-align: start; }
-  .mise-fenetre .vers { padding-inline-start: calc(var(--x) * 0.6%); }
-  :global(html.js:not([data-mouvement="reduit"])) .mise-fenetre .strophe:not(.vue) .vers { opacity: 0.35; }
-  .mise-fenetre .vers { transition: opacity 0.9s calc(var(--k) * 0.45s); }
   .fenetre-w { position: absolute; inset: 0; pointer-events: none; }
   .fenetre-s { position: sticky; top: calc(var(--header-h) + 3.5rem); height: calc(100vh - var(--header-h) - 5rem); margin-inline: calc(var(--marge) * 0.35); }
   .fenetre { width: 100%; height: 100%; fill: none; stroke: var(--filet); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -258,11 +250,7 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
   .passants { position: absolute; left: 0; right: 0; bottom: 1px; height: 4.2rem; overflow: hidden; }
   .passant { position: absolute; bottom: 0; left: 0; width: 1.4rem; height: 3.5rem; fill: var(--ell-encre); fill-opacity: 0.16; stroke: none; transform: translateX(-3rem); }
   .passant-1, .passant-3 { height: 3rem; }
-  @keyframes ell-passer { from { transform: translateX(-3rem); } to { transform: translateX(calc(100vw + 3rem)); } }
-  @keyframes ell-passer-r { from { transform: translateX(calc(100vw + 3rem)); } to { transform: translateX(-3rem); } }
-  :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant { animation: ell-passer var(--v) linear var(--d) infinite; }
-  :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant-1, :global(html.js:not([data-mouvement="reduit"])) .lecture.en-vue .passant-2 { animation-name: ell-passer-r; }
-  :global([data-mouvement="reduit"]) .passants, :global(html:not(.js)) .passants { display: none; }
+  .passants { display: none; }
   .passerelle { max-width: 44rem; margin-top: -2rem; margin-bottom: 3rem; text-align: center; }
   .passerelle p { font-style: italic; font-size: 1.25rem; color: var(--ell-graphite); }
   .passerelle a { color: var(--ell-encre); text-underline-offset: 0.2em; }
@@ -275,35 +263,21 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
   .mise-scenario .strophe:not(.finale) .ar::before { right: 0; border-right: 1px solid var(--ell-graphite); }
   .mise-scenario .finale { margin-top: clamp(3rem, 8vw, 6rem); margin-inline: calc(50% - 50vw); padding: clamp(6rem, 16vh, 10rem) calc(50vw - 50%); }
   .mise-scenario .finale .seq { border-top-color: transparent; }
-  .mise-scenario .finale::before, .mise-scenario .finale::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: var(--ell-encre); transition: height 1.4s var(--ease); }
+  .mise-scenario .finale::before, .mise-scenario .finale::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: var(--ell-encre); height: clamp(3rem, 11vh, 7rem); }
   .mise-scenario .finale::before { top: 0; }
   .mise-scenario .finale::after { bottom: 0; }
-  .mise-scenario .finale.vue::before, .mise-scenario .finale.vue::after, :global([data-mouvement="reduit"]) .mise-scenario .finale::before, :global([data-mouvement="reduit"]) .mise-scenario .finale::after, :global(html:not(.js)) .mise-scenario .finale::before, :global(html:not(.js)) .mise-scenario .finale::after { height: clamp(3rem, 11vh, 7rem); }
   .mise-scenario .finale .vers:last-child { margin-top: 1.4em; font-size: 1.2em; }
-  :global(html.js:not([data-mouvement="reduit"])) .mise-scenario .finale:not(.vue) .vers:last-child { opacity: 0; }
-  .mise-scenario .finale .vers:last-child { transition: opacity 1.6s 1.6s; }
 
   /* ── 04 · La guerre froide ── */
-  .mise-tension .strophe { transition: grid-template-columns 1.4s var(--ease); }
-  .mise-tension[data-temp="froid"] { --ecart: clamp(6rem, 22vw, 22rem); }
-  .mise-tension[data-temp="feu"] { --ecart: 1.5rem; }
   .mise-tension .strophe[data-temp="froid"] .v { color: var(--ell-graphite); }
   .mise-tension .strophe[data-temp="feu"] .ar { color: var(--ell-encre); }
   .mise-tension .strophe[data-temp="feu"] .fr { color: var(--ell-bleu); }
-  .mise-tension[data-mode="ar"] .strophe[data-temp="froid"] .v, .mise-tension[data-mode="fr"] .strophe[data-temp="froid"] .v { padding-inline-start: clamp(1rem, 6vw, 5rem); }
-  :global([data-mouvement="reduit"]) .mise-tension .strophe { transition: none; }
 
   /* ── 05 · Je veux écrire : ratures et caviardages qui cèdent à la lecture ── */
   .mise-rature { --ecart: clamp(6rem, 11vw, 10rem); }
-  .mise-rature .t { transition: text-decoration-color 0.8s calc(0.3s + var(--k) * 0.35s), background-color 0.9s calc(0.3s + var(--k) * 0.35s), color 0.9s calc(0.3s + var(--k) * 0.35s); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  :global(html.js:not([data-mouvement="reduit"])) .mise-rature .strophe:not(.vue) .vers:nth-child(odd) .t { text-decoration: line-through 2px var(--ell-rouge); }
-  :global(html.js:not([data-mouvement="reduit"])) .mise-rature .strophe:not(.vue) .vers:nth-child(even) .t { background-color: var(--ell-encre); color: transparent; }
-  .mise-rature .strophe.vue .t { text-decoration: line-through 2px transparent; }
 
   /* ── 06 · Le matin ── */
-  .mise-matin { --matin: color-mix(in oklab, #f8f6f0 calc(var(--aube, 1) * 100%), #d6d0bf); background: var(--matin); box-shadow: 0 0 0 100vmax var(--matin); clip-path: inset(0 -100vmax); }
   .vague { width: 1.6rem; height: 100%; min-height: 8rem; fill: none; stroke: var(--ell-bleu); stroke-width: 1.2; vector-effect: non-scaling-stroke; justify-self: center; overflow: visible; }
-  .vague path { stroke-dasharray: 1; stroke-dashoffset: var(--trace, 0); }
   .mise-matin .finale { grid-template-columns: 1fr; justify-items: center; min-height: 70vh; align-content: center; text-align: center; margin-top: 3rem; }
   .mise-matin .finale .v { grid-column: 1; text-align: center; }
   .mise-matin .finale .ar { grid-row: 2; font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); }
@@ -343,7 +317,6 @@ const finale = (j: number) => (p.mise === "matin" || p.mise === "scenario") && j
     .echo { display: none; }
     .vague { display: none; }
     .glose { grid-template-columns: auto auto; justify-content: start; gap: 0.75rem; }
-    .mise-fenetre .vers { padding-inline-start: calc(var(--x) * 0.3%); }
     .mise-scenario .finale { margin-inline: calc(-1 * var(--marge)); padding: 5rem var(--marge); }
     .mise-scenario .strophe:not(.finale) .v::before { display: none; }
     .mise-matin .finale .v { text-align: center !important; }

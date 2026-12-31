@@ -8,9 +8,9 @@
 import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri/arabic-700.css";
 import "@fontsource/aref-ruqaa/arabic-700.css";
-import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/eb-garamond/400.css";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/eb-garamond/400-italic.css";
 import "../../styles/entre-les-lignes.css";
 import Base from "../../layouts/Base.astro";
 import { publies, ouverture, archives } from "../../data/poemes";
@@ -90,10 +90,6 @@ const decalages = [0, 18, 6, 26, 10, 2];
   .ell-ouv-fr { text-align: end; font-size: clamp(1.35rem, 0.9rem + 1.9vw, 2.6rem); line-height: 1.2; color: var(--ell-bleu); font-style: italic; padding-inline-start: var(--marge); }
   .ell-ouv-ar { text-align: end; font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.8rem); line-height: 1.55; color: var(--ell-encre); padding-inline-start: var(--marge); }
   .o-l { display: block; }
-  @keyframes ell-vers-droite { from { transform: translateX(-28vw); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes ell-vers-gauche { from { transform: translateX(28vw); opacity: 0; } to { transform: none; opacity: 1; } }
-  :global(html.js:not([data-mouvement="reduit"])) .ell-ouv-fr .o-l { animation: ell-vers-droite 1.6s var(--ease) calc(0.5s + var(--i) * 0.35s) both; }
-  :global(html.js:not([data-mouvement="reduit"])) .ell-ouv-ar .o-l { animation: ell-vers-gauche 1.6s var(--ease) calc(0.5s + var(--i) * 0.35s) both; }
   .ell-ouv-src { margin-top: 2rem; text-align: center; }
   .ell-ouv-src a { text-underline-offset: 0.2em; }
 

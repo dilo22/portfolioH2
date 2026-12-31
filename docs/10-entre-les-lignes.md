@@ -14,7 +14,7 @@ Rubrique bilingue des textes écrits en arabe : 13 poèmes publiés. Développé
 | Feuille pliée de l'accueil | `src/components/monde/Feuille.astro` (+ feuille au sol dans `Pupitre.astro`) |
 | Brouillons (4 textes) | `docs/entre-les-lignes/brouillons.md`, **local, ignoré par git** |
 
-Polices : Amiri (arabe courant), Aref Ruqaa (titre seulement), Cormorant Garamond (français), IBM Plex Mono (repères). Aucun interlettrage sur l'arabe ; les mots arabes ne sont jamais découpés.
+Polices : Amiri (arabe courant), Aref Ruqaa (titre seulement), EB Garamond (français), IBM Plex Mono (repères). Aucun interlettrage sur l'arabe ; les mots arabes ne sont jamais découpés. Aucune animation liée au défilement : chaque mise en scène est une composition fixe (marges, cadres, couleurs).
 
 ## Passages à valider
 
@@ -66,8 +66,8 @@ Les traductions françaises sont des propositions : elles ne sont attribuées à
 - Texte politique publié à la demande de l'autrice.
 
 ### 09 · أطفأت الخيام نيرانها — Les tentes ont éteint leurs feux
-- Sujet de « وأطفأت » ambigu (les tentes / tu / elle) : traduit avec les tentes pour sujet.
-- « قطتي » : chat réel ou mot tendre ? traduit « mon chaton ». « حصتي » traduit « ma part ».
+- « وأطفأت » : sujet « tu » (choix de l'autrice) : « et toi, tu m'as éteint l'étincelle du cœur ».
+- Vers « لن أراكِ ولا قطتي » retiré à la demande de l'autrice (texte original compris). « حصتي » traduit « ma part ».
 - « والموت تأخذني » : الموت au féminin, conservé (même usage dans le poème 10).
 - Mise en scène : la fenêtre (02), sans le lien vers Invisibles, réservé au poème 02.
 
@@ -75,10 +75,11 @@ Les traductions françaises sont des propositions : elles ne sont attribuées à
 - وتتسائل → وتتساءل ; علي → عليّ ; انتهي → أنتهي ; الا → إلا.
 - « وما من فناء » : cour ou anéantissement ? traduit « sans même une cour », à confirmer.
 - « لا يشتري الهواء » traduit littéralement (« il n'achète pas l'air »).
-- « نون، والموت لا تنتظرون » : sens de « نون » incertain (lettre coranique ? fin du mot précédent ?), translittéré « Noun ».
+- « نون، والموت لا تنتظرون » : rendu « Pas… et la mort, vous ne l'attendez pas » (choix de l'autrice, pour la rime en français).
 - La date de la note (11 avril 2025) n'est pas affichée : rien ne dit que c'est la date d'écriture.
 
 ### 11 · أخي — Mon frère
+- Dernier distique : « Je maudirai tout / jusqu'à ce que tout revienne » (choix de l'autrice).
 - Titre proposé (le texte n'en a pas). على عتقه → **على عاتقه**.
 - « مظالم » (pour مظاليم, opprimés) conservé. « القضاء » : la justice ou le destin ? traduit « la justice ».
 - Le frère n'est pas nommé ; aucun détail de l'affaire n'est ajouté.

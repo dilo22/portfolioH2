@@ -2,7 +2,7 @@
  * ما بين السطور — ENTRE LES LIGNES
  * Un carnet : le papier et l'encre de H², une encre bleue pour la traduction,
  * le rouge de correction réservé aux annotations. L'arabe (Amiri) n'est jamais
- * espacé ni découpé ; le français (Cormorant Garamond) lui répond en miroir.
+ * espacé ni découpé ; le français (EB Garamond) lui répond en miroir.
  */
 .page-ell {
   --ell-papier: var(--ivoire);
@@ -13,7 +13,7 @@
   --ell-rouge: var(--vermillon-texte);
   --f-ar: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
   --f-ruqaa: "Aref Ruqaa", "Amiri", serif;
-  --f-fr: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
+  --f-fr: "EB Garamond", Garamond, Georgia, serif;
   --gouttiere-c: clamp(2.5rem, 7vw, 8rem);
   background: var(--ell-papier);
 }
@@ -35,8 +35,6 @@
 .ell-retour:hover { color: var(--ell-rouge); }
 
 /* Déploiement du papier à l'arrivée (depuis la feuille de l'accueil) */
-@keyframes ell-deplier { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
-html.js:not([data-mouvement="reduit"]) .ell-deplie { animation: ell-deplier 0.9s var(--ease) both; }
 
 @media (max-width: 760px) {
   .ell-pli::before { display: none; }

@@ -587,14 +587,13 @@ export const poemes: Poeme[] = [
 ولا أراني أمضي سبيلي
 لا أراك مهجتي
 ولا اراك ولن أراك
-لن اراك ولا قطتي
 لن أراك حصتي
 لن أراك ورؤيتك تتعبني
 لن أراك بجانبي
 لن أراك والموت تأخذني`,
     strophes: [
       { ar: ["أطفأت الخيام نيرانها", "وأطفأت لقلبي شرارته"],
-        fr: ["Les tentes ont éteint leurs feux,", "et ont éteint l'étincelle de mon cœur."] },
+        fr: ["Les tentes ont éteint leurs feux,", "et toi, tu m'as éteint l'étincelle du cœur."] },
       { ar: ["لفترة لم أعد أرى غيرها", "وفي المرآة بالكاد أراني", "لا أرى الأنا ولا غيره"],
         fr: ["Un temps, je n'ai plus rien vu d'autre qu'elle ;", "dans le miroir, je me vois à peine,", "je ne vois ni le moi ni rien d'autre."] },
       { ar: ["ولا أراكِ وإن كنتِ أمامي", "ولا أراكِ حتى في طريقي", "ولا أراكِ تعاتبينني"],
@@ -603,8 +602,8 @@ export const poemes: Poeme[] = [
         fr: ["et tu ne me vois pas me languir de toi,", "je ne me vois pas te consoler,", "je ne me vois pas suivre mon chemin."] },
       { ar: ["لا أراكِ مهجتي", "ولا أراكِ ولن أراكِ"],
         fr: ["Je ne te vois pas, mon âme,", "je ne te vois pas et ne te verrai plus."] },
-      { ar: ["لن أراكِ ولا قطتي", "لن أراكِ حصتي", "لن أراكِ ورؤيتكِ تتعبني"],
-        fr: ["Je ne te verrai plus, ni toi ni mon chaton,", "je ne te verrai plus, toi, ma part,", "je ne te verrai plus, et te voir m'épuise."] },
+      { ar: ["لن أراكِ حصتي", "لن أراكِ ورؤيتكِ تتعبني"],
+        fr: ["Je ne te verrai plus, toi, ma part,", "je ne te verrai plus, et te voir m'épuise."] },
       { ar: ["لن أراكِ بجانبي", "لن أراكِ والموت تأخذني"],
         fr: ["Je ne te verrai plus à mes côtés,", "je ne te verrai plus quand la mort m'emportera."] },
     ],
@@ -650,7 +649,7 @@ export const poemes: Poeme[] = [
       { ar: ["بلا ذخيرة لا جدوى من السلاح", "والمهاجر يحجز فندقًا", "لا يشتري الهواء", "كذلك لا تستحق الحياة"],
         fr: ["Sans munitions, l'arme ne sert à rien ;", "l'émigré réserve un hôtel,", "il n'achète pas l'air :", "de même, la vie n'en vaut pas la peine."] },
       { ar: ["هي زائفة....", "ونحن زائفون وزائلون", "نون، والموت لا تنتظرون"],
-        fr: ["Elle est fausse…", "et nous sommes faux, et nous passerons.", "Noun. Et la mort, vous ne l'attendez pas."] },
+        fr: ["Elle est fausse…", "et nous sommes faux, et nous passerons.", "Pas… et la mort, vous ne l'attendez pas."] },
       { ar: ["لا ينفع الحداد", "لا تخيف إلا من هو", "ليس على استعداد", "أبيض أو أسود", "لا وجود للحياد"],
         fr: ["Le deuil ne sert à rien ;", "elle n'effraie que celui", "qui n'est pas prêt.", "Blanc ou noir :", "il n'y a pas de neutralité."] },
     ],
@@ -702,7 +701,7 @@ export const poemes: Poeme[] = [
       { ar: ["تبًّا لهم وللقضاء", "وللناس جمعاء"],
         fr: ["Maudits soient-ils, maudite la justice,", "et maudits tous les autres."] },
       { ar: ["سألعن أي شيء", "حتى يعود كل شيء"],
-        fr: ["Je maudirai n'importe quoi", "jusqu'à ce que tout revienne."] },
+        fr: ["Je maudirai tout", "jusqu'à ce que tout revienne."] },
     ],
   },
   {
