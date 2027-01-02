@@ -1,0 +1,121 @@
+---
+/**
+ * MOTIF DU DÉPART — série d'affiches.
+ * Même ossature que les autres études (fil d'Ariane, ouverture, métadonnées, filets) ;
+ * l'identité reste celle du projet : kraft, rouge, bleu, capitales condensées, arabe.
+ * Chaque pièce garde son format carré ; aucune animation.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Base from "../../../layouts/Base.astro";
+import Exp from "../../../components/Exp.astro";
+import { meta, couverture, pieces } from "../../../data/motif-du-depart";
+import "@fontsource/anton/400.css";
+import "@fontsource/amiri/400.css";
+
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/motif-du-depart/*.jpg");
+const img = async (f: string) => {
+  const l = all[`/src/assets/motif-du-depart/${f}`];
+  if (!l) throw new Error(`Visuel introuvable : src/assets/motif-du-depart/${f}`);
+  return (await l()).default;
+};
+const couv = await img(couverture.image);
+const suite = await Promise.all(pieces.map(async (p) => ({ ...p, img: await img(p.image) })));
+---
+<Base
+  titreComplet={meta.seoTitre}
+  description={meta.seoDescription}
+  image="/og-motif-du-depart.jpg"
+  imageAlt="MOTIF DU DÉPART : chemise cartonnée kraft, portrait tramé en bleu, tampon « En attente »"
+  type="article"
+  classe="page-md"
+>
+  <nav class="md-fil" aria-label="Fil d'Ariane">
+    <div class="cadre md-fil-in">
+      <p class="mono"><a href="/laboratoire/"><Exp k="2" /> Le laboratoire</a> / <a href="/laboratoire/graphisme/">Création graphique</a> / <span aria-current="page">Motif du départ</span></p>
+      <a class="mono" href="/laboratoire/graphisme/">← Retour aux créations</a>
+    </div>
+  </nav>
+
+  <header class="cadre md-ouv">
+    <p class="mono md-k"><span>Dossier en attente</span><span>Série d’affiches</span></p>
+    <div class="md-ouv-g">
+      <figure class="md-couv">
+        <Image src={couv} alt={couverture.alt} widths={[640, 1000, 1616]} sizes="(min-width: 1000px) 58vw, 100vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </figure>
+      <div class="md-tete">
+        <h1 class="md-titre"><span>Motif</span> <span>du départ</span></h1>
+        <p class="md-q"><span lang="ar" dir="rtl">{meta.accrocheAr}</span> <span class="md-q-fr">{meta.accrocheFr}</span></p>
+        <dl class="md-dl">
+          <div><dt class="mono">Supports</dt><dd>{meta.supports.join(" · ")}</dd></div>
+        </dl>
+        <p><a class="lien-fleche ext" href={meta.behanceUrl} target="_blank" rel="noopener noreferrer">Voir sur Behance<span class="sr-only"> (nouvel onglet)</span></a></p>
+      </div>
+    </div>
+  </header>
+
+  {suite.map((p) => (
+    <section class="cadre md-p" id={`piece-${p.n}`} aria-labelledby={`piece-${p.n}-t`}>
+      <div class="md-p-k">
+        <p class="mono md-n">Pièce n° {p.n}</p>
+        <h2 id={`piece-${p.n}-t`} class="md-p-t">{p.titre}</h2>
+        <p class="md-p-ar" lang="ar" dir="rtl">{p.ar}</p>
+      </div>
+      <figure class="md-fig">
+        <Image src={p.img} alt={p.alt} widths={[640, 1000, 1400, 2000]} sizes="(min-width: 1000px) 66vw, 100vw" format="webp" quality={82} loading="lazy" decoding="async" />
+      </figure>
+    </section>
+  ))}
+
+  <nav class="cadre md-fin" aria-label="Après Motif du départ">
+    <a class="md-fin-l" href="/laboratoire/graphisme/"><span aria-hidden="true">←</span> Retour aux créations graphiques</a>
+    <a class="md-fin-l" href={meta.behanceUrl} target="_blank" rel="noopener noreferrer">Voir toute la série sur Behance <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
+    <a class="md-fin-l md-fin-suiv" href="/laboratoire/graphisme/hors-cadre/"><span class="mono">Projet suivant</span> HORS CADRE <span aria-hidden="true">→</span></a>
+  </nav>
+</Base>
+
+<style>
+  :global(.page-md) { --md-rouge: #b3202a; --md-bleu: #1f3f9a; --md-kraft: #c9a46c; --md-cond: "Anton", "Barlow Condensed", "Archivo Narrow", sans-serif; --md-ar: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif; }
+  [lang="ar"] { font-family: var(--md-ar); letter-spacing: 0; word-spacing: normal; text-transform: none; }
+
+  .md-fil { background: var(--ivoire); border-bottom: 1px solid var(--encre); }
+  .md-fil-in { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 0.7rem; }
+  .md-fil p { margin: 0; }
+  .md-fil a { text-decoration: none; }
+  .md-fil a:hover { text-decoration: underline; }
+
+  .md-ouv { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem); border-bottom: 1px solid var(--encre); }
+  .md-k { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; border-bottom: 1px solid var(--encre); padding-bottom: 0.75rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); color: var(--texte-2); }
+  .md-ouv-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .md-couv { margin: 0; line-height: 0; }
+  .md-couv :global(img) { display: block; width: 100%; height: auto; }
+  .md-titre { font-family: var(--md-cond); font-weight: 400; text-transform: uppercase; font-size: clamp(3rem, 1rem + 6.5vw, 7.5rem); line-height: 1.1; letter-spacing: 0; margin: 0 0 1.25rem; }
+  .md-titre span { display: block; }
+  .md-q { display: grid; gap: 0.35rem; margin-bottom: 1.75rem; }
+  .md-q [lang="ar"] { color: var(--md-rouge); font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem); line-height: 1.5; text-align: left; }
+  .md-q-fr { font-size: var(--t-l); color: var(--texte-2); }
+  .md-dl { display: grid; gap: 0.9rem; margin: 0 0 1.5rem; }
+  .md-dl dt { color: var(--texte-2); }
+  .md-dl dd { margin: 0.15rem 0 0; }
+
+  /* Chaque pièce : sa fiche à gauche, l'affiche carrée à droite */
+  .md-p { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gouttiere); padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--filet); }
+  .md-p-k { grid-column: 1 / span 4; align-self: start; position: sticky; top: calc(var(--header-h) + 1.5rem); border-top: 3px solid var(--encre); padding-top: 0.85rem; }
+  .md-n { color: var(--md-rouge); margin-bottom: 0.6rem; }
+  .md-p-t { font-family: var(--md-cond); font-weight: 400; text-transform: uppercase; font-size: var(--t-xl); line-height: 1; margin: 0 0 0.6rem; }
+  .md-p-ar { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1.6; color: var(--md-bleu); text-align: left; }
+  .md-fig { grid-column: 5 / -1; margin: 0; line-height: 0; }
+  .md-fig :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+
+  .md-fin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2.5rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 9vw, 7rem); }
+  .md-fin-l { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 0.15em; font-size: var(--t-l); }
+  .md-fin-l:hover { color: var(--md-rouge); }
+  .md-fin-suiv .mono { flex-basis: 100%; color: var(--texte-2); font-size: var(--t-xs); }
+
+  @media (max-width: 900px) {
+    .md-ouv-g { grid-template-columns: 1fr; }
+    .md-p-k, .md-fig { grid-column: 1 / -1; }
+    .md-p-k { position: static; }
+    .md-fin { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/**
+ * Entrée de MOTIF DU DÉPART dans la galerie : la couverture (miniature Behance)
+ * à gauche, la question en arabe à droite. Même grille que les autres entrées ;
+ * seuls le rouge, l'arabe et le condensé du titre appartiennent au projet.
+ */
+import { Image } from "astro:assets";
+import { meta } from "../../data/motif-du-depart";
+import couverture from "../../assets/motif-du-depart/01-couverture.jpg";
+import ProjetActions from "../ProjetActions.astro";
+import "@fontsource/anton/400.css";
+import "@fontsource/amiri/400.css";
+---
+<article class="mde" aria-labelledby="mde-t">
+  <div class="mde-grille">
+    <div class="mde-scene">
+      <Image src={couverture} alt="" widths={[640, 1000, 1616]} sizes="(min-width: 1000px) 62vw, 100vw" format="webp" quality={80} loading="eager" />
+    </div>
+    <div class="mde-texte">
+      <p class="mono mde-k">Étude de cas · Série d’affiches</p>
+      <h2 id="mde-t" class="mde-t">Motif du départ</h2>
+      <p class="mde-q" lang="ar" dir="rtl">{meta.accrocheAr}</p>
+      <dl class="mde-dl">
+        <div><dt class="mono">Supports</dt><dd>{meta.supports.join(" · ")}</dd></div>
+      </dl>
+      <ProjetActions etude={meta.url} behanceUrl={meta.behanceUrl} projet="Motif du départ" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .mde { --md-rouge: #b3202a; position: relative; }
+  .mde-grille { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: end; }
+  .mde-scene { aspect-ratio: 16 / 10; overflow: hidden; background: #d9c6a0; }
+  .mde-scene :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .mde:is(:hover, :focus-within) .mde-scene :global(img) { transform: scale(1.025); }
+  .mde-k { color: var(--accent-texte); margin-bottom: 0.75rem; }
+  .mde-t { font-family: "Anton", "Barlow Condensed", "Archivo Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 5rem); line-height: 1.1; margin-bottom: 0.6rem; }
+  .mde-q { font-family: "Amiri", "Noto Naskh Arabic", serif; letter-spacing: 0; color: var(--md-rouge); font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem); line-height: 1.5; text-align: left; }
+  .mde-dl { display: grid; gap: 0.75rem; margin: 1rem 0 1.5rem; }
+  .mde-dl dt { color: var(--texte-2); }
+  .mde-dl dd { margin: 0.15rem 0 0; font-size: var(--t-s); }
+  .mde:hover .mde-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1em; text-decoration-color: var(--md-rouge); }
+  :global([data-mouvement="reduit"]) .mde-scene :global(img) { transition: none; transform: none !important; }
+  @media (max-width: 900px) { .mde-grille { grid-template-columns: 1fr; } }
+</style>

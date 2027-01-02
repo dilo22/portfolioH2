@@ -2,8 +2,8 @@
 import { devProjets } from "../data/dev";
 import { sites } from "../data/sites";
 const path = Astro.url.pathname;
-// HORS CADRE, L'Héritage invisible, la charte H², le carnet de voyage, les commandes
-const nbGraph = 6;
+// Motif du départ, HORS CADRE, L'Héritage invisible, Bruit blanc, Invisibles, le carnet de voyage, les commandes
+const nbGraph = 7;
 const onglets = [
   { href: "/laboratoire/", label: "Programmes", n: devProjets.length + sites.length, actif: !path.startsWith("/laboratoire/graphisme") && !path.startsWith("/laboratoire/charte") },
   { href: "/laboratoire/graphisme/", label: "Création graphique", n: nbGraph, actif: path.startsWith("/laboratoire/graphisme") },
